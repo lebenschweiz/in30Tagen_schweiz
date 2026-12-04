@@ -23,13 +23,16 @@
   // ===== Webinar-Einstellungen: hier anpassen =====
   window.WEBINAR = {
     // Termin (Schweizer Zeit). PLATZHALTER, bis der Termin mit dem Recruiter fix ist.
-    start: "2026-12-09T18:00:00+01:00",
+    start: "2026-12-21T19:00:00+01:00",
     durationMin: 75,
     // Anmeldung: Ziel-URL des Brevo-Formulars (Brevo > Formulare > Formular-URL "action").
     // Leer = Testmodus, die Anmeldung wird nur angezeigt, nicht gespeichert.
     formEndpoint: "",
     // Link zur Telegram-Community (optional, erscheint nach der Anmeldung)
-    telegramUrl: "",
+    telegramUrl: "https://t.me/+cY61Ux9mP_4zZTdk",
+    // Video (z.B. "media/webinar-video.mp4"). Leer = Video-Abschnitt bleibt unsichtbar.
+    video: "",
+    videoPoster: "",
     // Echte Kundengeschichten. Abschnitt bleibt unsichtbar, solange die Liste leer ist.
     // Nur mit schriftlicher Zustimmung der Person und nur echte Angaben eintragen. Beispiel:
     // { name: "Anna, 34", beruf: "Pflegefachfrau", vorher: "Klinik in Köln", nachher: "Spital im Kanton Aargau",
@@ -143,7 +146,7 @@ p { margin: 0; }
 @keyframes rise { from { transform: translateY(18px); opacity: .001; } }
 
 /* Gepinnte Etappen */
-.stages { position: relative; height: 460vh; background: var(--ink); }
+.stages { position: relative; height: 580vh; background: var(--ink); }
 .stages-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .stages canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stages-grid { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px; align-items: center; gap: 24px; }
@@ -235,6 +238,23 @@ p { margin: 0; }
 .motive h3 { font-size: 24px; }
 .motive p { color: var(--muted); font-size: 15.5px; }
 
+/* Schweiz-Galerie (eigene Aufnahmen, ohne Personen) */
+.ch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 230px; gap: 14px; margin-top: 56px; }
+.ch-tile { position: relative; margin: 0; border-radius: 22px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); }
+.ch-tile img, .ch-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.ch-tile:hover img, .ch-tile:hover video { transform: scale(1.04); }
+.ch-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,11,9,0) 55%, rgba(12,11,9,.72)); pointer-events: none; }
+.ch-tile figcaption { position: absolute; left: 18px; bottom: 14px; right: 18px; z-index: 1; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #f0dca0; }
+.ch-big { grid-column: span 2; grid-row: span 2; }
+.ch-tall { grid-row: span 2; }
+.ch-wide { grid-column: span 2; }
+.ch-note { margin-top: 18px; color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) {
+  .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 10px; }
+  .ch-tile { border-radius: 16px; }
+  .ch-tile figcaption { left: 12px; bottom: 10px; font-size: 10px; letter-spacing: .12em; }
+}
+
 /* Kundengeschichten */
 .stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; margin-top: 48px; }
 .story { border: 1px solid var(--line); border-radius: 22px; background: var(--ink-2); padding: 26px; display: grid; gap: 16px; align-content: start; }
@@ -246,6 +266,35 @@ p { margin: 0; }
 .story .who { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
 .story .who b { color: var(--text); }
 .story .who span:last-child { color: var(--gold-hi); font-family: var(--f-mono); font-size: 12.5px; }
+
+/* Ankommen-Animation */
+.arrive { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; opacity: 0; pointer-events: none; padding-inline: 20px; }
+.lp-mark { width: clamp(120px, 16vw, 190px); height: auto; overflow: visible; filter: drop-shadow(0 0 24px rgba(203,166,92,.45)); }
+.lp-mark path { fill: none; stroke: url(#lpGold); stroke-width: 15; stroke-linecap: square; stroke-linejoin: miter; }
+.arrive-word { width: clamp(170px, 22vw, 260px); height: auto; opacity: 0; transform: translateY(10px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.arrive-t { font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.03em; opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease) .1s, transform .8s var(--ease) .1s; }
+.arrive-t, .arrive-s { text-shadow: 0 0 18px var(--ink), 0 0 36px var(--ink); }
+.arrive-s { color: var(--muted); max-width: 440px; opacity: 0; transition: opacity .8s var(--ease) .25s; }
+.arrive.done .arrive-word, .arrive.done .arrive-t { opacity: 1; transform: none; }
+.arrive.done .arrive-s { opacity: 1; }
+.arrive.done .lp-mark { animation: lpGlow 2.6s ease-in-out infinite; }
+@keyframes lpGlow { 50% { filter: drop-shadow(0 0 40px rgba(240,220,160,.75)); } }
+.stages-grid { transition: none; }
+
+/* Video */
+.vid-sec { padding-top: clamp(60px, 8vw, 100px); padding-bottom: 0; }
+.vid-head { text-align: center; }
+.vid-head .h2 { margin-bottom: 30px; }
+.vid-frame { max-width: 960px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 30px 80px -30px rgba(203,166,92,.35); background: #000; }
+.vid-frame video { width: 100%; height: auto; max-height: 80vh; }
+.vid-frame.portrait { max-width: 400px; }
+
+/* Gründerfoto */
+.host-photo { grid-column: span 2; padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.host-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+.host-photo .txt { padding: 28px; display: grid; gap: 12px; align-content: center; }
+@media (max-width: 900px) { .host-photo { grid-column: auto; grid-template-columns: minmax(0, 1fr); } .host-photo img { aspect-ratio: 4 / 3; object-position: center 20%; } }
+.socials { display: flex; gap: 18px; flex-wrap: wrap; }
 
 /* Helles Band */
 .band-cream { background: var(--cream); color: var(--on-cream); }
@@ -353,10 +402,10 @@ footer a:hover { color: var(--text); }
   <section class="hero">
     <div class="hero-poster" aria-hidden="true"></div>
     <video id="heroVideo" muted loop playsinline preload="none" aria-hidden="true"
-      data-src="media/hero.mp4" data-src-portrait="media/hero_portrait.mp4"></video>
+      data-src="media/hero_mix.mp4" data-src-portrait="media/hero_mix_portrait.mp4"></video>
     <div class="wrap hero-inner">
       <div class="hero-copy hero-load">
-        <a class="live-badge" href="#anmeldung"><span class="pulse" aria-hidden="true"></span>Live am <b data-date="short">Mi., 9. Dezember · 18:00 Uhr</b> <span aria-hidden="true">→</span></a>
+        <a class="live-badge" href="#anmeldung"><span class="pulse" aria-hidden="true"></span>Live am <b data-date="short">Mo., 21. Dezember · 19:00 Uhr</b> <span aria-hidden="true">→</span></a>
         <span class="eyebrow">Kostenloses Livewebinar · Dein Neustart in der Schweiz</span>
         <h1>Mehr vom Leben. <span class="line2 gold">Dein Neustart in der Schweiz.</span></h1>
         <p class="lead">Ein Lohn, der am Monatsende mehr übrig lässt. Berge und Seen vor der Haustür. Eine sichere Zukunft für deine Familie. Im kostenlosen Livewebinar zeigen dir Johannes und Eugen, wie der Weg dorthin heute konkret aussieht und was in der Schweiz für dich möglich ist.</p>
@@ -375,6 +424,19 @@ footer a:hover { color: var(--text); }
   </section>
 
 
+  <!-- Video (aus WEBINAR.video, sonst unsichtbar) -->
+  <section class="section vid-sec" id="video" hidden>
+    <div class="wrap">
+      <div class="vid-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Kurz erklärt</span>
+        <h2 class="h2">Darum geht es im Webinar.</h2>
+      </div>
+      <div class="vid-frame reveal">
+        <video id="mainVideo" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </section>
+
   <!-- Kaufmotive -->
   <section class="section" id="motive">
     <div class="wrap">
@@ -392,6 +454,28 @@ footer a:hover { color: var(--text); }
         <article class="motive reveal"><span class="ico" aria-hidden="true">◎</span><h3>Sicherheit für die Familie</h3><p>Stabile Wirtschaft, gute Schulen und ein planbarer Alltag. Eine Grundlage, auf der du langfristig aufbauen kannst.</p></article>
         <article class="motive reveal"><span class="ico" aria-hidden="true">✓</span><h3>Teure Fehler vermeiden</h3><p>Falsche Bewerbung, falsche Bewilligung, falsche Wohnung: Wer die Reihenfolge kennt, spart Zeit, Geld und Nerven.</p></article>
         <article class="motive reveal"><span class="ico" aria-hidden="true">+</span><h3>Ein Neuanfang mit Plan</h3><p>Statt jahrelang zu überlegen, weisst du nach dem Webinar, was dein nächster konkreter Schritt ist.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eigene Aufnahmen aus der Schweiz -->
+  <section class="section" id="schweiz" style="padding-top:0">
+    <div class="wrap">
+      <div class="split reveal">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Unsere Schweiz</span>
+          <h2 class="h2">Das kann bald dein Wochenende sein.</h2>
+        </div>
+        <p class="intro" style="align-self:end">Keine Stockfotos: Diese Orte haben wir selbst besucht und aufgenommen. Seen, Berge und Bergbahnen sind in der Schweiz oft nur eine Stunde von der Arbeit entfernt.</p>
+      </div>
+      <div class="ch-grid reveal">
+        <figure class="ch-tile ch-big"><video muted loop playsinline preload="none" poster="media/schweiz/dampfschiff.jpg" data-src="media/schweiz/dampfschiff.mp4" aria-label="Dampfschiff auf dem Vierwaldstättersee"></video><figcaption>Vierwaldstättersee · Dampfschiff</figcaption></figure>
+        <figure class="ch-tile ch-tall"><video muted loop playsinline preload="none" poster="media/schweiz/panorama.jpg" data-src="media/schweiz/panorama.mp4" aria-label="Blick vom Berg über Seen und Täler"></video><figcaption>Zentralschweiz · Gipfelblick</figcaption></figure>
+        <figure class="ch-tile"><img src="media/schweiz/stanserhorn.jpg" alt="Blick von der Bergbahn auf See, Dörfer und Wiesen" loading="lazy"><figcaption>Bergbahn · Ausblick</figcaption></figure>
+        <figure class="ch-tile"><img src="media/schweiz/brienzersee.jpg" alt="Türkiser Brienzersee von oben" loading="lazy"><figcaption>Brienzersee</figcaption></figure>
+        <figure class="ch-tile ch-wide"><img src="media/schweiz/vierwaldstaettersee.jpg" alt="Chalet am Vierwaldstättersee mit Schweizer Fahnen" loading="lazy"><figcaption>Vierwaldstättersee</figcaption></figure>
+        <figure class="ch-tile"><img src="media/schweiz/engadin.jpg" alt="Herbstliche Lärchen und Bergbach im Engadin" loading="lazy"><figcaption>Engadin im Herbst</figcaption></figure>
+        <figure class="ch-tile"><img src="media/schweiz/alpweide.jpg" alt="Alpweide vor verschneiten Gipfeln" loading="lazy"><figcaption>Alpweide</figcaption></figure>
       </div>
     </div>
   </section>
@@ -447,6 +531,16 @@ footer a:hover { color: var(--text); }
           </ol>
         </aside>
       </div>
+      <div class="arrive" id="arrive" aria-hidden="true">
+        <svg class="lp-mark" viewBox="0 0 132 104" focusable="false">
+          <defs><linearGradient id="lpGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0dca0"/><stop offset=".5" stop-color="#cba65c"/><stop offset="1" stop-color="#a97c34"/></linearGradient></defs>
+          <path class="lp-l" d="M18 8 V88 H64" />
+          <path class="lp-p" d="M80 52 H124 M102 30 V74" />
+        </svg>
+        <img class="arrive-word" src="wordmark.png" alt="" width="220" height="32" />
+        <p class="arrive-t">Angekommen.</p>
+        <p class="arrive-s">Tag 90 · Willkommen in deinem neuen Leben in der Schweiz.</p>
+      </div>
       <a class="skip" href="#check">Überspringen ↓</a>
     </div>
   </section>
@@ -472,8 +566,11 @@ footer a:hover { color: var(--text); }
         <p class="intro">Mit Lebenplus begleiten die beiden Menschen aus Deutschland und Österreich Schritt für Schritt in die Schweiz, von der ersten Bewerbung bis zum ersten Arbeitstag. Im Webinar teilen sie, was dabei wirklich zählt, zusammen mit einem Recruiter, der täglich Schweizer Stellen besetzt.</p>
       </div>
       <div class="hosts">
-        <article class="host reveal"><div class="mono">J</div><span class="role">Lebenplus · Gründer</span><h3>Johannes</h3><p>Kennt den Weg von der ersten Bewerbung bis zur Anmeldung in der Gemeinde und zeigt dir die typischen Stolpersteine.</p></article>
-        <article class="host reveal"><div class="mono">E</div><span class="role">Lebenplus · Gründer</span><h3>Eugen</h3><p>Zeigt, wie die 90-Tage-Begleitung aufgebaut ist und wie andere den Umzug geplant haben.</p></article>
+        <article class="host host-photo reveal">
+          <img src="media/lebenplus_founders.jpg" alt="Johannes und Eugen, Gründer von Lebenplus" width="800" height="800" loading="lazy" />
+          <div class="txt"><span class="role">Lebenplus · Gründer &amp; Gastgeber</span><h3>Johannes und Eugen</h3><p>Die beiden begleiten mit Lebenplus Menschen aus Deutschland und Österreich in die Schweiz, von der ersten Bewerbung bis zur Anmeldung in der Gemeinde. Im Webinar zeigen sie dir, wie der Weg heute konkret aussieht und wo die typischen Stolpersteine liegen.</p>
+          <p class="socials"><a href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">Podcast auf YouTube ↗</a><a href="https://www.instagram.com/lebenplusofficial/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
+        </article>
         <article class="host reveal"><div class="mono">R</div><span class="role">Gast · Recruiting Zürich</span><h3>Recruiter (Name folgt)</h3><p>Besetzt täglich Stellen in der Schweiz und sagt dir, worauf es bei Bewerbungen aus dem Ausland ankommt.</p></article>
       </div>
       <div class="facts reveal">
@@ -512,7 +609,7 @@ footer a:hover { color: var(--text); }
           <h3>Eine Stunde. Ein klarer Plan.</h3>
           <p>Live, kompakt und ehrlich: wie es am Schweizer Arbeitsmarkt aussieht und was du als Nächstes tust.</p>
           <ul><li>Arbeitsmarkt und Chancen nach Branche</li><li>Bewerbungstipps vom Recruiter</li><li>Checkliste für dein weiteres Vorgehen</li></ul>
-          <div class="when">Nächster Termin: <span data-date="short">Mi., 9. Dezember · 18:00 Uhr</span></div>
+          <div class="when">Nächster Termin: <span data-date="short">Mo., 21. Dezember · 19:00 Uhr</span></div>
           <a class="btn btn-gold" href="#anmeldung" style="justify-self:start">Platz sichern <span class="arr" aria-hidden="true">→</span></a>
         </article>
         <article class="offer dark reveal">
@@ -532,13 +629,13 @@ footer a:hover { color: var(--text); }
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span>Anmeldung</span>
         <h2 class="h2">Sichere dir deinen Platz.</h2>
-        <p class="intro">Nur Vorname und E-Mail, mehr brauchen wir nicht. Den Zoom-Link bekommst du per E-Mail, dazu eine Erinnerung am Tag selbst.</p>
+        <p class="intro">Vorname und E-Mail reichen. Den Zoom-Link bekommst du per E-Mail, dazu eine Erinnerung am Tag selbst.</p>
         <div class="agenda">
-          <div><span data-t="0">18:00</span><p>Arbeitsmarkt Schweiz: Lagebild</p></div>
-          <div><span data-t="15">18:15</span><p>Deine Chancen nach Branche und Kanton</p></div>
-          <div><span data-t="30">18:30</span><p>Bewerben nach Schweizer Art, mit Recruiter</p></div>
-          <div><span data-t="45">18:45</span><p>Dein Plan für die nächsten 90 Tage</p></div>
-          <div><span data-t="60">19:00</span><p>Fragerunde</p></div>
+          <div><span data-t="0">19:00</span><p>Arbeitsmarkt Schweiz: Lagebild</p></div>
+          <div><span data-t="15">19:15</span><p>Deine Chancen nach Branche und Kanton</p></div>
+          <div><span data-t="30">19:30</span><p>Bewerben nach Schweizer Art, mit Recruiter</p></div>
+          <div><span data-t="45">19:45</span><p>Dein Plan für die nächsten 90 Tage</p></div>
+          <div><span data-t="60">20:00</span><p>Fragerunde</p></div>
         </div>
       </div>
       <div class="form-card reveal">
@@ -547,6 +644,7 @@ footer a:hover { color: var(--text); }
             <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="FIRSTNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
+          <div class="field"><label for="f-tel">Telefon / WhatsApp <span style="color:var(--dim)">(optional, für den kurzen Technik-Check vorab)</span></label><input id="f-tel" name="SMS" type="tel" autocomplete="tel" /></div>
           <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ich möchte die Zugangsdaten und Erinnerungen zum Webinar per E-Mail erhalten. Abmeldung jederzeit möglich. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
           <p class="form-err" id="formErr" role="alert"></p>
           <button class="btn btn-gold" type="submit">Kostenlos anmelden <span class="arr" aria-hidden="true">→</span></button>
@@ -583,7 +681,7 @@ footer a:hover { color: var(--text); }
 
   <section class="final">
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span>Live am <span data-date="short">Mi., 9. Dezember · 18:00 Uhr</span></span>
+      <span class="eyebrow"><span class="dot"></span>Live am <span data-date="short">Mo., 21. Dezember · 19:00 Uhr</span></span>
       <h2 class="h2">Dein Neustart beginnt mit einem Plan. <span class="gold">Wir zeigen dir den ersten Schritt.</span></h2>
       <p>Eine Stunde, die dir viele Wochen Recherche erspart.</p>
       <a class="btn btn-gold" href="#anmeldung">Kostenlos Platz sichern <span class="arr" aria-hidden="true">→</span></a>
@@ -594,7 +692,7 @@ footer a:hover { color: var(--text); }
 <footer>
   <div class="wrap">
     <img src="wordmark.png" alt="Lebenplus" width="115" height="18" />
-    <nav aria-label="Rechtliches"><a href="./">Programm</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav>
+    <nav aria-label="Links"><a href="https://t.me/+cY61Ux9mP_4zZTdk" target="_blank" rel="noopener">Telegram</a><a href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/lebenplusofficial/" target="_blank" rel="noopener">Instagram</a><a href="./">Programm</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav>
     <span>© 2026 Lebenplus</span>
   </div>
 </footer>
@@ -603,7 +701,7 @@ footer a:hover { color: var(--text); }
   <button class="x" type="button" id="toastX" aria-label="Hinweis schliessen">×</button>
   <span class="eyebrow"><span class="dot"></span>Gratis Livewebinar</span>
   <strong>Finde heraus, was in der Schweiz für dich möglich ist.</strong>
-  <span class="when" data-date="short">Mi., 9. Dezember · 18:00 Uhr</span>
+  <span class="when" data-date="short">Mo., 21. Dezember · 19:00 Uhr</span>
   <a class="btn btn-gold btn-sm" href="#anmeldung" id="toastGo">Platz sichern <span class="arr" aria-hidden="true">→</span></a>
   <button class="no" type="button" id="toastNo">Nein, danke</button>
 </aside>
@@ -679,11 +777,27 @@ footer a:hover { color: var(--text); }
     var a = items[0].getBoundingClientRect(), b = items[i].getBoundingClientRect();
     fill.style.height = (b.top - a.top) + "px";
   }
+  /* Ankommen: letzter Teil der Strecke, Fäden laufen zusammen, das L+ zeichnet sich */
+  var arrive = document.getElementById("arrive"), grid = document.querySelector(".stages-grid"), skip = document.querySelector(".skip");
+  var lpPaths = [].slice.call(arrive.querySelectorAll("path")), arr = 0;
+  lpPaths.forEach(function (pth) { var L = pth.getTotalLength(); pth.style.strokeDasharray = L; pth.style.strokeDashoffset = L; pth.dataset.len = L; });
+  function arriveUpdate() {
+    arr = Math.min(1, Math.max(0, (prog - 0.8) / 0.15));
+    if (reduce) arr = prog > 0.85 ? 1 : 0;
+    grid.style.opacity = String(Math.max(0, 1 - arr * 2.2));
+    skip.style.opacity = String(Math.max(0, 1 - arr * 3));
+    arrive.style.opacity = String(Math.min(1, arr * 2.5));
+    var draw1 = Math.min(1, arr / 0.6), draw2 = Math.min(1, Math.max(0, (arr - 0.35) / 0.55));
+    lpPaths[0].style.strokeDashoffset = lpPaths[0].dataset.len * (1 - draw1);
+    lpPaths[1].style.strokeDashoffset = lpPaths[1].dataset.len * (1 - draw2);
+    arrive.classList.toggle("done", arr >= 0.92);
+  }
   function onScrollStages() {
     var r = sec.getBoundingClientRect();
     var total = sec.offsetHeight - window.innerHeight;
     prog = Math.min(1, Math.max(0, -r.top / total));
-    setStage(Math.min(3, Math.floor(prog * 4)));
+    setStage(Math.min(3, Math.floor(prog / 0.8 * 4)));
+    arriveUpdate();
   }
   window.addEventListener("scroll", onScrollStages, { passive: true });
   window.addEventListener("resize", function () { cur = -1; onScrollStages(); });
@@ -691,7 +805,7 @@ footer a:hover { color: var(--text); }
   document.querySelectorAll("[data-go]").forEach(function (b) {
     b.addEventListener("click", function () {
       var total = sec.offsetHeight - window.innerHeight;
-      window.scrollTo({ top: sec.offsetTop + total * ((+b.dataset.go + 0.5) / 4), behavior: reduce ? "auto" : "smooth" });
+      window.scrollTo({ top: sec.offsetTop + total * 0.8 * ((+b.dataset.go + 0.5) / 4), behavior: reduce ? "auto" : "smooth" });
     });
   });
 
@@ -704,13 +818,14 @@ footer a:hover { color: var(--text); }
   for (var i = 0; i < 70; i++) motes.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .4, v: Math.random() * .0012 + .0004, o: Math.random() });
   function draw(t) {
     smooth += (prog - smooth) * 0.08;
-    var lvl = smooth * 4;                 // 0 … 4
+    var sp = Math.min(1, smooth / 0.8), conv = Math.min(1, Math.max(0, (smooth - 0.8) / 0.15));
+    var lvl = sp * 4;                     // 0 … 4
     var wide = cw > 980;
-    var cx = wide ? cw * 0.56 : cw * 0.5;
+    var cx = (wide ? cw * 0.56 : cw * 0.5) * (1 - conv) + cw * 0.5 * conv;
     ctx.clearRect(0, 0, cw, ch);
     ctx.globalCompositeOperation = "lighter";
     var n = 2 + Math.round(lvl * 3.2);    // 2 … 15 Fäden
-    var amp = (wide ? 26 : 18) + lvl * (wide ? 44 : 26);
+    var amp = ((wide ? 26 : 18) + lvl * (wide ? 44 : 26)) * (1 - conv * 0.88);
     var time = reduce ? 0 : t * 0.00045;
     for (var k = 0; k < n; k++) {
       var ph = k * 0.62, alpha = (0.12 + lvl * 0.06) * (1 - k / (n + 4));
@@ -729,8 +844,8 @@ footer a:hover { color: var(--text); }
       }
       ctx.stroke();
     }
-    var halo = ctx.createRadialGradient(cx, ch * 0.5, 0, cx, ch * 0.5, 120 + lvl * 80);
-    halo.addColorStop(0, "rgba(203,166,92," + (0.05 + lvl * 0.03) + ")"); halo.addColorStop(1, "rgba(203,166,92,0)");
+    var halo = ctx.createRadialGradient(cx, ch * 0.5, 0, cx, ch * 0.5, 120 + lvl * 80 + conv * 160);
+    halo.addColorStop(0, "rgba(203,166,92," + (0.05 + lvl * 0.03 + conv * 0.12) + ")"); halo.addColorStop(1, "rgba(203,166,92,0)");
     ctx.fillStyle = halo; ctx.fillRect(0, 0, cw, ch);
     var showM = Math.round(motes.length * Math.min(1, lvl / 3.2));
     for (var m = 0; m < showM; m++) {
@@ -751,6 +866,15 @@ footer a:hover { color: var(--text); }
   } else { visible = true; requestAnimationFrame(draw); }
   if (reduce) { window.addEventListener("scroll", function () { requestAnimationFrame(draw); }, { passive: true }); }
 
+
+  /* Video */
+  if (W.video) {
+    var mv = document.getElementById("mainVideo");
+    if (W.videoPoster) mv.poster = W.videoPoster;
+    mv.src = W.video;
+    mv.addEventListener("loadedmetadata", function () { if (mv.videoHeight > mv.videoWidth) mv.parentNode.classList.add("portrait"); });
+    document.getElementById("video").hidden = false;
+  }
 
   /* Kundengeschichten */
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; };
@@ -846,6 +970,18 @@ footer a:hover { color: var(--text); }
   document.getElementById("toastX").onclick = hideToast;
   document.getElementById("toastNo").onclick = hideToast;
   document.getElementById("toastGo").addEventListener("click", function () { toast.classList.remove("show"); });
+  /* Schweiz-Galerie: Clips erst laden, wenn sichtbar */
+  var chVids = [].slice.call(document.querySelectorAll(".ch-tile video"));
+  if (!reduce && "IntersectionObserver" in window) {
+    var chIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); }
+        else if (v.src) v.pause();
+      });
+    }, { rootMargin: "200px 0px" });
+    chVids.forEach(function (v) { chIo.observe(v); });
+  }
 })();
 </script>
 </body>
