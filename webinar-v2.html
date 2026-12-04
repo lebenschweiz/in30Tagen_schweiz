@@ -238,6 +238,23 @@ p { margin: 0; }
 .motive h3 { font-size: 24px; }
 .motive p { color: var(--muted); font-size: 15.5px; }
 
+/* Schweiz-Galerie (eigene Aufnahmen, ohne Personen) */
+.ch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 230px; gap: 14px; margin-top: 56px; }
+.ch-tile { position: relative; margin: 0; border-radius: 22px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); }
+.ch-tile img, .ch-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.ch-tile:hover img, .ch-tile:hover video { transform: scale(1.04); }
+.ch-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,11,9,0) 55%, rgba(12,11,9,.72)); pointer-events: none; }
+.ch-tile figcaption { position: absolute; left: 18px; bottom: 14px; right: 18px; z-index: 1; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #f0dca0; }
+.ch-big { grid-column: span 2; grid-row: span 2; }
+.ch-tall { grid-row: span 2; }
+.ch-wide { grid-column: span 2; }
+.ch-note { margin-top: 18px; color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) {
+  .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 10px; }
+  .ch-tile { border-radius: 16px; }
+  .ch-tile figcaption { left: 12px; bottom: 10px; font-size: 10px; letter-spacing: .12em; }
+}
+
 /* Kundengeschichten */
 .stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; margin-top: 48px; }
 .story { border: 1px solid var(--line); border-radius: 22px; background: var(--ink-2); padding: 26px; display: grid; gap: 16px; align-content: start; }
@@ -437,6 +454,28 @@ footer a:hover { color: var(--text); }
         <article class="motive reveal"><span class="ico" aria-hidden="true">◎</span><h3>Sicherheit für die Familie</h3><p>Stabile Wirtschaft, gute Schulen und ein planbarer Alltag. Eine Grundlage, auf der du langfristig aufbauen kannst.</p></article>
         <article class="motive reveal"><span class="ico" aria-hidden="true">✓</span><h3>Teure Fehler vermeiden</h3><p>Falsche Bewerbung, falsche Bewilligung, falsche Wohnung: Wer die Reihenfolge kennt, spart Zeit, Geld und Nerven.</p></article>
         <article class="motive reveal"><span class="ico" aria-hidden="true">+</span><h3>Ein Neuanfang mit Plan</h3><p>Statt jahrelang zu überlegen, weisst du nach dem Webinar, was dein nächster konkreter Schritt ist.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eigene Aufnahmen aus der Schweiz -->
+  <section class="section" id="schweiz" style="padding-top:0">
+    <div class="wrap">
+      <div class="split reveal">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Unsere Schweiz</span>
+          <h2 class="h2">Das kann bald dein Wochenende sein.</h2>
+        </div>
+        <p class="intro" style="align-self:end">Keine Stockfotos: Diese Orte haben wir selbst besucht und aufgenommen. Seen, Berge und Bergbahnen sind in der Schweiz oft nur eine Stunde von der Arbeit entfernt.</p>
+      </div>
+      <div class="ch-grid reveal">
+        <figure class="ch-tile ch-big"><video muted loop playsinline preload="none" poster="media/schweiz/dampfschiff.jpg" data-src="media/schweiz/dampfschiff.mp4" aria-label="Dampfschiff auf dem Vierwaldstättersee"></video><figcaption>Vierwaldstättersee · Dampfschiff</figcaption></figure>
+        <figure class="ch-tile ch-tall"><video muted loop playsinline preload="none" poster="media/schweiz/panorama.jpg" data-src="media/schweiz/panorama.mp4" aria-label="Blick vom Berg über Seen und Täler"></video><figcaption>Zentralschweiz · Gipfelblick</figcaption></figure>
+        <figure class="ch-tile"><img src="media/schweiz/stanserhorn.jpg" alt="Blick von der Bergbahn auf See, Dörfer und Wiesen" loading="lazy"><figcaption>Bergbahn · Ausblick</figcaption></figure>
+        <figure class="ch-tile"><img src="media/schweiz/brienzersee.jpg" alt="Türkiser Brienzersee von oben" loading="lazy"><figcaption>Brienzersee</figcaption></figure>
+        <figure class="ch-tile ch-wide"><img src="media/schweiz/vierwaldstaettersee.jpg" alt="Chalet am Vierwaldstättersee mit Schweizer Fahnen" loading="lazy"><figcaption>Vierwaldstättersee</figcaption></figure>
+        <figure class="ch-tile"><img src="media/schweiz/engadin.jpg" alt="Herbstliche Lärchen und Bergbach im Engadin" loading="lazy"><figcaption>Engadin im Herbst</figcaption></figure>
+        <figure class="ch-tile"><img src="media/schweiz/alpweide.jpg" alt="Alpweide vor verschneiten Gipfeln" loading="lazy"><figcaption>Alpweide</figcaption></figure>
       </div>
     </div>
   </section>
@@ -931,6 +970,18 @@ footer a:hover { color: var(--text); }
   document.getElementById("toastX").onclick = hideToast;
   document.getElementById("toastNo").onclick = hideToast;
   document.getElementById("toastGo").addEventListener("click", function () { toast.classList.remove("show"); });
+  /* Schweiz-Galerie: Clips erst laden, wenn sichtbar */
+  var chVids = [].slice.call(document.querySelectorAll(".ch-tile video"));
+  if (!reduce && "IntersectionObserver" in window) {
+    var chIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); }
+        else if (v.src) v.pause();
+      });
+    }, { rootMargin: "200px 0px" });
+    chVids.forEach(function (v) { chIo.observe(v); });
+  }
 })();
 </script>
 </body>
