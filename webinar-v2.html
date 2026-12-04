@@ -377,6 +377,60 @@ footer a:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Exit-Popup: Anmeldung direkt im Fenster */
+html:has(.xp[open]) { overflow: hidden; }
+.xp { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; color: var(--text); }
+.xp::backdrop { background: rgba(6,5,4,.72); backdrop-filter: blur(6px); }
+.xp[open] { display: grid; place-items: center; padding: 16px; }
+.xp-card { position: relative; width: min(880px, 100%); max-height: calc(100dvh - 32px); overflow: auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); border-radius: 28px; background: var(--ink-2); border: 1px solid var(--line-strong); box-shadow: 0 40px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(203,166,92,.08); }
+.xp[open] .xp-card { animation: xpIn .55s var(--ease) both; }
+@keyframes xpIn { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .xp[open] .xp-card { animation: none; } }
+.xp-media { position: relative; min-height: 100%; background: url(media/schweiz/vierwaldstaettersee.jpg) center/cover; }
+.xp-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,11,9,.15), rgba(12,11,9,.85)); }
+.xp-media .in { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 1; display: grid; gap: 14px; }
+.xp-date { font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #f0dca0; }
+.xp-cd { display: flex; gap: 8px; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.xp-cd div { min-width: 54px; padding: 8px 6px 6px; border-radius: 12px; border: 1px solid rgba(240,220,160,.25); background: rgba(12,11,9,.55); text-align: center; backdrop-filter: blur(6px); }
+.xp-cd b { display: block; font-size: 19px; font-weight: 500; }
+.xp-cd span { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.xp-hosts { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.xp-hosts img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(240,220,160,.4); }
+.xp-body { padding: clamp(24px, 4vw, 40px); display: grid; gap: 16px; align-content: start; }
+.xp-body h2 { font-family: var(--f-display); font-size: clamp(26px, 3.2vw, 36px); line-height: 1.05; letter-spacing: -.02em; }
+.xp-body h2 em { font-style: normal; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.xp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--muted); font-size: 15px; }
+.xp-list li { display: flex; gap: 10px; }
+.xp-list li::before { content: "✓"; color: var(--gold-hi); font-weight: 700; }
+.xp form { display: grid; gap: 12px; }
+.xp .field input { padding: 13px 14px; }
+.xp .consent { font-size: 13px; }
+.xp .btn { justify-content: space-between; width: 100%; }
+.xp-safe { font-size: 12.5px; color: var(--dim); text-align: center; }
+.xp-later { background: none; border: 0; color: var(--dim); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; justify-self: center; padding: 4px; }
+.xp-x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(12,11,9,.6); color: var(--text); font-size: 20px; line-height: 1; }
+.xp-x:hover { border-color: var(--gold); }
+.xp .form-done h3 { font-size: 28px; }
+@media (max-width: 760px) {
+  .xp[open] { place-items: end center; padding: 0; }
+  .xp-card { grid-template-columns: minmax(0, 1fr); border-radius: 24px 24px 0 0; max-height: 94dvh; }
+  .xp[open] .xp-card { animation-name: xpUp; }
+  .xp-media { min-height: 150px; }
+  .xp-media .in { left: 18px; right: 60px; bottom: 14px; gap: 8px; }
+  .xp-hosts { display: none; }
+  .xp-cd div { min-width: 46px; padding: 6px 4px 4px; }
+  .xp-cd b { font-size: 16px; }
+  .xp-body { padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
+  .xp-list { font-size: 14px; gap: 6px; }
+  .xp .two { gap: 10px; }
+  .xp-media { min-height: 118px; }
+  .xp-body h2 { font-size: 25px; margin: 8px 0 4px !important; }
+  .xp-list li:nth-child(n+2) { display: none; }
+  .xp form { margin-top: 8px !important; gap: 10px; }
+  .xp .field label { font-size: 13px; }
+}
+@keyframes xpUp { from { transform: translateY(100%); } }
 </style>
 </head>
 <body>
@@ -697,6 +751,51 @@ footer a:hover { color: var(--text); }
   </div>
 </footer>
 
+<dialog class="xp" id="exitPop" aria-labelledby="xpTitle">
+  <div class="xp-card">
+    <button class="xp-x" type="button" data-xp-close aria-label="Fenster schliessen">×</button>
+    <div class="xp-media" aria-hidden="true">
+      <div class="in">
+        <span class="xp-date" data-date="short">Mo., 21. Dezember · 19:00 Uhr</span>
+        <div class="xp-cd" id="xpCd"><div><b>--</b><span>Tage</span></div><div><b>--</b><span>Std</span></div><div><b>--</b><span>Min</span></div></div>
+        <div class="xp-hosts"><img src="media/lebenplus_founders.jpg" alt="" loading="lazy"> Live mit Johannes und Eugen</div>
+      </div>
+    </div>
+    <div class="xp-body">
+      <div id="xpStep">
+        <span class="eyebrow"><span class="dot"></span>Bevor du gehst</span>
+        <h2 id="xpTitle" style="margin:12px 0 14px">Dein Platz ist noch frei. <em>In 20 Sekunden gesichert.</em></h2>
+        <ul class="xp-list">
+          <li>Was du in deinem Beruf in der Schweiz verdienen kannst</li>
+          <li>Die richtige Reihenfolge: Job, Bewilligung, Wohnung</li>
+          <li>Deine Fragen live beantwortet, gratis und unverbindlich</li>
+        </ul>
+        <form id="xpForm" novalidate style="margin-top:18px">
+          <div class="two">
+            <div class="field"><label for="xp-name">Vorname</label><input id="xp-name" name="FIRSTNAME" autocomplete="given-name" required /></div>
+            <div class="field"><label for="xp-mail">E-Mail</label><input id="xp-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
+          </div>
+          <label class="consent" for="xp-ok"><input id="xp-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Schickt mir die Zugangsdaten und Erinnerungen per E-Mail. Abmeldung jederzeit, siehe <a href="datenschutz.html">Datenschutz</a>.</span></label>
+          <p class="form-err" id="xpErr" role="alert"></p>
+          <button class="btn btn-gold" type="submit">Kostenlos anmelden <span class="arr" aria-hidden="true">→</span></button>
+          <p class="xp-safe">Gratis · live per Zoom · 60 Min + Fragerunde</p>
+          <button class="xp-later" type="button" data-xp-close>Nein danke, ich schaue mich erst weiter um</button>
+        </form>
+      </div>
+      <div class="form-done" id="xpDone" hidden>
+        <div class="ok" aria-hidden="true">✓</div>
+        <h3>Du bist dabei, <span data-done-name></span>!</h3>
+        <p>Die Bestätigung geht an <b data-done-mail></b>. Schau auch im Spam-Ordner nach.</p>
+        <div class="row">
+          <button class="btn btn-gold" type="button" data-ics>In Kalender eintragen <span class="arr" aria-hidden="true">↓</span></button>
+          <a class="btn btn-ghost" data-tg href="#" hidden>Zur Telegram-Community ↗</a>
+        </div>
+        <button class="xp-later" type="button" data-xp-close>Zurück zur Seite</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <aside class="toast" id="toast" aria-label="Hinweis zum Webinar">
   <button class="x" type="button" id="toastX" aria-label="Hinweis schliessen">×</button>
   <span class="eyebrow"><span class="dot"></span>Gratis Livewebinar</span>
@@ -922,32 +1021,41 @@ footer a:hover { color: var(--text); }
   }
   startView();
 
-  /* Anmeldung */
-  var form = document.getElementById("signupForm"), err = document.getElementById("formErr");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault(); err.textContent = "";
-    var name = form.FIRSTNAME.value.trim(), mail = form.EMAIL.value.trim();
-    if (!name) { err.textContent = "Bitte gib deinen Vornamen ein."; form.FIRSTNAME.focus(); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = "Bitte prüfe deine E-Mail-Adresse."; form.EMAIL.focus(); return; }
-    if (!form.OPT_IN.checked) { err.textContent = "Bitte bestätige, dass wir dir die Zugangsdaten per E-Mail schicken dürfen."; return; }
-    var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
-    var done = function () {
-      form.hidden = true;
-      document.getElementById("doneName").textContent = name;
-      document.getElementById("doneMail").textContent = mail;
-      if (W.telegramUrl) { var tg = document.getElementById("tgLink"); tg.href = W.telegramUrl; tg.target = "_blank"; tg.rel = "noopener"; tg.hidden = false; }
-      document.getElementById("formDone").hidden = false;
-      store.set("lp-webinar-signed", "1"); hideToast();
-    };
-    if (!W.formEndpoint) { console.info("Testmodus: WEBINAR.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); done(); return; }
-    var fd = new FormData(form); fd.append("email_address_check", ""); fd.append("locale", "de");
-    fetch(W.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(done).catch(function () {
-      btn.disabled = false; err.textContent = "Die Anmeldung hat nicht geklappt. Bitte versuch es in einer Minute nochmal.";
+  /* Anmeldung: gemeinsame Logik für Seitenformular und Popup */
+  var signed = false;
+  function markSigned(name, mail) {
+    signed = true; store.set("lp-webinar-signed", "1");
+    [["signupForm", "formDone"], ["xpStep", "xpDone"]].forEach(function (pair) {
+      document.getElementById(pair[0]).hidden = true;
+      var box = document.getElementById(pair[1]); box.hidden = false;
+      box.querySelectorAll("[data-done-name], #doneName").forEach(function (el) { el.textContent = name; });
+      box.querySelectorAll("[data-done-mail], #doneMail").forEach(function (el) { el.textContent = mail; });
+      if (W.telegramUrl) box.querySelectorAll("[data-tg], #tgLink").forEach(function (tg) { tg.href = W.telegramUrl; tg.target = "_blank"; tg.rel = "noopener"; tg.hidden = false; });
     });
-  });
+    hideToast();
+  }
+  function wireForm(f, errEl) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); errEl.textContent = "";
+      var name = f.FIRSTNAME.value.trim(), mail = f.EMAIL.value.trim();
+      if (!name) { errEl.textContent = "Bitte gib deinen Vornamen ein."; f.FIRSTNAME.focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { errEl.textContent = "Bitte prüfe deine E-Mail-Adresse."; f.EMAIL.focus(); return; }
+      if (!f.OPT_IN.checked) { errEl.textContent = "Bitte bestätige, dass wir dir die Zugangsdaten per E-Mail schicken dürfen."; return; }
+      var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+      var done = function () { markSigned(name, mail); };
+      if (!W.formEndpoint) { console.info("Testmodus: WEBINAR.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); done(); return; }
+      var fd = new FormData(f); fd.append("email_address_check", ""); fd.append("locale", "de");
+      if (f.id === "xpForm") fd.append("SOURCE", "exit-popup");
+      fetch(W.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(done).catch(function () {
+        btn.disabled = false; errEl.textContent = "Die Anmeldung hat nicht geklappt. Bitte versuch es in einer Minute nochmal.";
+      });
+    });
+  }
+  wireForm(document.getElementById("signupForm"), document.getElementById("formErr"));
+  wireForm(document.getElementById("xpForm"), document.getElementById("xpErr"));
 
   /* Kalendereintrag (.ics) */
-  document.getElementById("icsBtn").addEventListener("click", function () {
+  function downloadIcs() {
     var end = new Date(start.getTime() + (W.durationMin || 75) * 60000);
     var z = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
     var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lebenplus//Webinar//DE", "BEGIN:VEVENT", "UID:webinar-" + z(start) + "@lebenplus", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(start), "DTEND:" + z(end),
@@ -955,7 +1063,9 @@ footer a:hover { color: var(--text); }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "lebenplus-webinar.ics";
     document.body.appendChild(a); a.click(); a.remove();
-  });
+  }
+  document.getElementById("icsBtn").addEventListener("click", downloadIcs);
+  document.querySelectorAll("[data-ics]").forEach(function (b) { b.addEventListener("click", downloadIcs); });
 
   /* Popup-Karte nach etwas Scrollen */
   var toast = document.getElementById("toast");
@@ -970,6 +1080,44 @@ footer a:hover { color: var(--text); }
   document.getElementById("toastX").onclick = hideToast;
   document.getElementById("toastNo").onclick = hideToast;
   document.getElementById("toastGo").addEventListener("click", function () { toast.classList.remove("show"); });
+
+  /* Exit-Popup: erscheint einmal pro Besuch, wenn jemand die Seite verlassen will */
+  var xp = document.getElementById("exitPop"), xpCd = document.getElementById("xpCd");
+  var t0 = Date.now(), xpShown = !!store.get("lp-xp-shown");
+  function xpTick() {
+    var ms = Math.max(0, start - Date.now()), b = xpCd.querySelectorAll("b");
+    b[0].textContent = Math.floor(ms / 864e5); b[1].textContent = String(Math.floor(ms / 36e5) % 24).padStart(2, "0"); b[2].textContent = String(Math.floor(ms / 6e4) % 60).padStart(2, "0");
+  }
+  function openXp(force) {
+    if (!xp || typeof xp.showModal !== "function" || xp.open) return false;
+    if (!force && (xpShown || signed || store.get("lp-webinar-signed") || Date.now() - t0 < 6000)) return false;
+    var a = document.getElementById("anmeldung").getBoundingClientRect();
+    if (!force && a.top < window.innerHeight && a.bottom > 0) return false; // Formular ist gerade sichtbar
+    xpShown = true; store.set("lp-xp-shown", "1"); xpTick();
+    toast.classList.remove("show"); xp.showModal();
+    if (window.matchMedia("(pointer: fine)").matches && !signed) setTimeout(function () { document.getElementById("xp-name").focus(); }, 60);
+    return true;
+  }
+  xp.addEventListener("click", function (e) { if (e.target === xp || e.target.closest("[data-xp-close]")) xp.close(); });
+  /* Desktop: Maus verlässt das Fenster nach oben (Tab schliessen, URL-Leiste) */
+  document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) openXp(); });
+  /* Handy: schnelles Hochwischen Richtung Adressleiste, nachdem schon gelesen wurde */
+  var lastY = window.scrollY, lastT = Date.now(), maxY = 0;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, now = Date.now(); maxY = Math.max(maxY, y);
+    if (window.matchMedia("(pointer: coarse)").matches && maxY > window.innerHeight * 1.5) {
+      var v = (lastY - y) / Math.max(1, now - lastT); // px pro ms nach oben
+      if (v > 2.2 && lastY - y > 60) openXp();
+    }
+    lastY = y; lastT = now;
+  }, { passive: true });
+  /* Rückkehr in den Tab nach mehr als 20 Sekunden woanders */
+  var hiddenAt = 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 20000 && Date.now() - t0 > 20000) openXp();
+  });
+  /* Kleine Karte unten rechts: öffnet direkt die Anmeldung, statt zum Formular zu springen */
+  document.getElementById("toastGo").addEventListener("click", function (e) { if (openXp(true)) e.preventDefault(); });
   /* Schweiz-Galerie: Clips erst laden, wenn sichtbar */
   var chVids = [].slice.call(document.querySelectorAll(".ch-tile video"));
   if (!reduce && "IntersectionObserver" in window) {
