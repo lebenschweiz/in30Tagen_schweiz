@@ -33,7 +33,7 @@
     durationMin: 75,
     // Anmeldung: Ziel-URL des Brevo-Formulars (Brevo > Formulare > Formular-URL "action").
     // Leer = Testmodus, die Anmeldung wird nur angezeigt, nicht gespeichert.
-    formEndpoint: "",
+    formEndpoint: "https://890eaa84.sibforms.com/serve/MUIFAEWR-Ch_F7VPxiu7IxLcDVdQe7NZ-1rJWfQU_Huf_4KQmWBWn-kc2pkPpmTuLhERnLR7lEb7PI2ZGPH8wAi1IrdUQFXte4HFW2SZ3Y9P66wnFVmAzIrpkkA3TlVzeqC4D7wcKhSkXebAwTPqIpQ5dc1Z1mW_AsiGySOfcsiEWSjnj_HxWU6XaDfwla-4hgCDYpg28VbwchfyYg==",
     // Link zur Telegram-Community (optional, erscheint nach der Anmeldung)
     telegramUrl: "https://t.me/+cY61Ux9mP_4zZTdk",
     // Video (z.B. "../media/webinar-video.mp4"). Leer = Video-Abschnitt bleibt unsichtbar.
@@ -334,6 +334,7 @@ p { margin: 0; }
 .consent { display: flex; gap: 12px; font-size: 14px; color: var(--muted); align-items: flex-start; }
 .consent input { margin-top: 4px; accent-color: var(--gold); width: 18px; height: 18px; flex: 0 0 18px; }
 .consent a { color: var(--gold-hi); }
+.check-note { font-size: 13.5px; color: var(--gold-hi); border-left: 2px solid var(--gold); padding-left: 10px; }
 .form-err { color: #ff9b8a; font-size: 14px; min-height: 1em; }
 .form-card .btn { justify-content: space-between; width: 100%; }
 .form-done { display: grid; gap: 16px; text-align: left; }
@@ -518,28 +519,6 @@ html:has(.xp[open]) { overflow: hidden; }
     </div>
   </section>
 
-  <!-- Eigene Aufnahmen aus der Schweiz -->
-  <section class="section" id="schweiz" style="padding-top:0">
-    <div class="wrap">
-      <div class="split reveal">
-        <div>
-          <span class="eyebrow"><span class="dot"></span>Unsere Schweiz</span>
-          <h2 class="h2">Das kann bald dein Wochenende sein.</h2>
-        </div>
-        <p class="intro" style="align-self:end">Keine Stockfotos: Diese Orte haben wir selbst besucht und aufgenommen. Seen, Berge und Bergbahnen sind in der Schweiz oft nur eine Stunde von der Arbeit entfernt.</p>
-      </div>
-      <div class="ch-grid reveal">
-        <figure class="ch-tile ch-big"><video muted loop playsinline preload="none" poster="../media/schweiz/dampfschiff.jpg" data-src="../media/schweiz/dampfschiff.mp4" aria-label="Dampfschiff auf dem Vierwaldstättersee"></video><figcaption>Vierwaldstättersee · Dampfschiff</figcaption></figure>
-        <figure class="ch-tile ch-tall"><video muted loop playsinline preload="none" poster="../media/schweiz/panorama.jpg" data-src="../media/schweiz/panorama.mp4" aria-label="Blick vom Berg über Seen und Täler"></video><figcaption>Zentralschweiz · Gipfelblick</figcaption></figure>
-        <figure class="ch-tile"><img src="../media/schweiz/stanserhorn.jpg" alt="Blick von der Bergbahn auf See, Dörfer und Wiesen" loading="lazy"><figcaption>Bergbahn · Ausblick</figcaption></figure>
-        <figure class="ch-tile"><img src="../media/schweiz/brienzersee.jpg" alt="Türkiser Brienzersee von oben" loading="lazy"><figcaption>Brienzersee</figcaption></figure>
-        <figure class="ch-tile ch-wide"><img src="../media/schweiz/vierwaldstaettersee.jpg" alt="Chalet am Vierwaldstättersee mit Schweizer Fahnen" loading="lazy"><figcaption>Vierwaldstättersee</figcaption></figure>
-        <figure class="ch-tile"><img src="../media/schweiz/engadin.jpg" alt="Herbstliche Lärchen und Bergbach im Engadin" loading="lazy"><figcaption>Engadin im Herbst</figcaption></figure>
-        <figure class="ch-tile"><img src="../media/schweiz/alpweide.jpg" alt="Alpweide vor verschneiten Gipfeln" loading="lazy"><figcaption>Alpweide</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
   <!-- Gepinnte Etappen = Agenda des Webinars -->
   <section class="stages" id="inhalte" aria-label="Die vier Teile des Webinars">
     <div class="stages-pin">
@@ -634,7 +613,7 @@ html:has(.xp[open]) { overflow: hidden; }
         <article class="host reveal"><div class="mono">R</div><span class="role">Gast · Recruiting Zürich</span><h3>Recruiter (Name folgt)</h3><p>Besetzt täglich Stellen in der Schweiz und sagt dir, worauf es bei Bewerbungen aus dem Ausland ankommt.</p></article>
       </div>
       <div class="facts reveal">
-        <div><b>5'600+</b><span>Mitglieder in der Telegram-Community</span></div>
+        <div><b>600+</b><span>Mitglieder in der Telegram-Community</span></div>
         <div><b>60 Min</b><span>kompakter Input, danach Fragerunde</span></div>
         <div><b>0 CHF</b><span>kostenlos und unverbindlich</span></div>
       </div>
@@ -701,11 +680,12 @@ html:has(.xp[open]) { overflow: hidden; }
       <div class="form-card reveal">
         <form id="signupForm" novalidate>
           <div class="two">
-            <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="FIRSTNAME" autocomplete="given-name" required /></div>
+            <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
-          <div class="field"><label for="f-tel">Telefon / WhatsApp <span style="color:var(--dim)">(optional, für den kurzen Technik-Check vorab)</span></label><input id="f-tel" name="SMS" type="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="f-tel">Telefon / WhatsApp <span style="color:var(--dim)">(optional, für den kurzen Technik-Check vorab)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" /></div>
           <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ich möchte die Zugangsdaten und Erinnerungen zum Webinar per E-Mail erhalten. Abmeldung jederzeit möglich. Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
+          <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="formErr" role="alert"></p>
           <button class="btn btn-gold" type="submit">Kostenlos anmelden <span class="arr" aria-hidden="true">→</span></button>
         </form>
@@ -778,10 +758,11 @@ html:has(.xp[open]) { overflow: hidden; }
         </ul>
         <form id="xpForm" novalidate style="margin-top:18px">
           <div class="two">
-            <div class="field"><label for="xp-name">Vorname</label><input id="xp-name" name="FIRSTNAME" autocomplete="given-name" required /></div>
+            <div class="field"><label for="xp-name">Vorname</label><input id="xp-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="xp-mail">E-Mail</label><input id="xp-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
           <label class="consent" for="xp-ok"><input id="xp-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Schickt mir die Zugangsdaten und Erinnerungen per E-Mail. Abmeldung jederzeit, siehe <a href="../datenschutz.html">Datenschutz</a>.</span></label>
+          <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="xpErr" role="alert"></p>
           <button class="btn btn-gold" type="submit">Kostenlos anmelden <span class="arr" aria-hidden="true">→</span></button>
           <p class="xp-safe">Gratis · live per Zoom · 60 Min + Fragerunde</p>
@@ -1006,26 +987,30 @@ html:has(.xp[open]) { overflow: hidden; }
     { lvl: "Etappe 3 · Bewerbung", t: "Du bist mittendrin.", p: "Jetzt entscheidet die Bewerbung. Der Recruiter im Webinar zeigt dir, warum Bewerbungen aus Deutschland oft unbeantwortet bleiben und was du sofort ändern kannst." },
     { lvl: "Etappe 4 · Dein Plan", t: "Fast startklar.", p: "Dir fehlt nur noch der letzte Schritt. Im Webinar gehen wir die Reihenfolge nach der Zusage durch, damit du bei Bewilligung, Wohnung und Anmeldung keine Zeit verlierst." }
   ];
-  var quiz = document.getElementById("quiz"), qi = 0, score = 0;
+  var quiz = document.getElementById("quiz"), qi = 0, score = 0, answers = [], checkResult = null;
   function startView() {
     quiz.innerHTML = '<div class="check-start"><span class="eyebrow">5 Fragen · 60 Sekunden · anonym</span><p>Antworte nach dem, was du heute schon gemacht hast, nicht nach dem, was du vorhast. Es gibt kein Richtig oder Falsch.</p><button class="btn btn-gold" type="button" id="qStart">Check starten <span class="arr" aria-hidden="true">→</span></button></div>';
-    document.getElementById("qStart").onclick = function () { qi = 0; score = 0; question(); };
+    document.getElementById("qStart").onclick = function () { qi = 0; score = 0; answers = []; question(); };
   }
   function question() {
     var q = Q[qi];
     quiz.innerHTML = '<div><div class="check-head"><span>Frage ' + (qi + 1) + ' / ' + Q.length + '</span><span>Schweiz-Potenzial</span></div><div class="check-bar"><i style="width:' + (qi / Q.length * 100) + '%"></i></div><p class="check-q">' + q.q + '</p><div class="check-opts">' +
       q.a.map(function (a, i) { return '<button type="button" data-v="' + i + '">' + a + '</button>'; }).join("") + '</div></div>';
     quiz.querySelectorAll("[data-v]").forEach(function (b) {
-      b.onclick = function () { score += +b.dataset.v; qi++; qi < Q.length ? question() : result(); };
+      b.onclick = function () { score += +b.dataset.v; answers.push(q.q + " " + q.a[+b.dataset.v]); qi++; qi < Q.length ? question() : result(); };
     });
     var first = quiz.querySelector("[data-v]"); if (first) first.focus({ preventScroll: true });
   }
   function result() {
     var r = R[Math.min(3, Math.floor(score / 15 * 4))];
+    checkResult = { stufe: r.lvl, antworten: answers.join(" | ") };
+    store.set("lp-check", JSON.stringify(checkResult));
+    document.querySelectorAll("[data-check-note]").forEach(function (el) { el.textContent = "Dein Check-Ergebnis (" + r.lvl + ") wird mit deiner Anmeldung übernommen."; el.hidden = false; });
     quiz.innerHTML = '<div class="check-result"><div class="check-bar"><i style="width:100%"></i></div><span class="lvl">' + r.lvl + '</span><h3>' + r.t + '</h3><p>' + r.p + '</p><div class="row"><a class="btn btn-gold" href="#anmeldung">Platz im Webinar sichern <span class="arr" aria-hidden="true">→</span></a><button class="btn btn-ghost" type="button" id="qAgain">Nochmal</button></div></div>';
     document.getElementById("qAgain").onclick = startView;
   }
   startView();
+  try { var prev = JSON.parse(store.get("lp-check") || "null"); if (prev) { checkResult = prev; document.querySelectorAll("[data-check-note]").forEach(function (el) { el.textContent = "Dein Check-Ergebnis (" + prev.stufe + ") wird mit deiner Anmeldung übernommen."; el.hidden = false; }); } } catch (e) {}
 
   /* Anmeldung: gemeinsame Logik für Seitenformular und Popup */
   var signed = false;
@@ -1043,15 +1028,20 @@ html:has(.xp[open]) { overflow: hidden; }
   function wireForm(f, errEl) {
     f.addEventListener("submit", function (e) {
       e.preventDefault(); errEl.textContent = "";
-      var name = f.FIRSTNAME.value.trim(), mail = f.EMAIL.value.trim();
-      if (!name) { errEl.textContent = "Bitte gib deinen Vornamen ein."; f.FIRSTNAME.focus(); return; }
+      var name = f.VORNAME.value.trim(), mail = f.EMAIL.value.trim();
+      if (!name) { errEl.textContent = "Bitte gib deinen Vornamen ein."; f.VORNAME.focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { errEl.textContent = "Bitte prüfe deine E-Mail-Adresse."; f.EMAIL.focus(); return; }
       if (!f.OPT_IN.checked) { errEl.textContent = "Bitte bestätige, dass wir dir die Zugangsdaten per E-Mail schicken dürfen."; return; }
       var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
       var done = function () { markSigned(name, mail); };
-      if (!W.formEndpoint) { console.info("Testmodus: WEBINAR.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); done(); return; }
+      if (!W.formEndpoint) {
+        if (/lebenplus-community\.ch$/.test(location.hostname)) { btn.disabled = false; errEl.textContent = "Die Anmeldung ist gerade nicht möglich. Bitte schreib uns an team@lebenplus-consulting.ch."; return; }
+        console.info("Testmodus: WEBINAR.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); done(); return;
+      }
       var fd = new FormData(f); fd.append("email_address_check", ""); fd.append("locale", "de");
       if (f.id === "xpForm") fd.append("SOURCE", "exit-popup");
+      var ck = checkResult; if (!ck) { try { ck = JSON.parse(store.get("lp-check") || "null"); } catch (e2) {} }
+      if (ck) { fd.append("CHECK_STUFE", ck.stufe); fd.append("CHECK_ANTWORTEN", ck.antworten); }
       fetch(W.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(done).catch(function () {
         btn.disabled = false; errEl.textContent = "Die Anmeldung hat nicht geklappt. Bitte versuch es in einer Minute nochmal.";
       });
