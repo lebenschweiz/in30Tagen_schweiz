@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lebenplus//Webinar//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:webinar-20261222@lebenplus-community.ch
+DTSTAMP:20261206T140000Z
+DTSTART:20261222T180000Z
+DTEND:20261222T190000Z
+SUMMARY:Lebenplus Livewebinar: Dein Neustart in der Schweiz
+DESCRIPTION:Den Zoom-Link bekommst du vor dem Webinar per E-Mail.
+LOCATION:Online (Zoom)
+URL:https://lebenplus-community.ch/webinar/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lebenplus Livewebinar startet in 1 Stunde
+END:VALARM
+END:VEVENT
+END:VCALENDAR
