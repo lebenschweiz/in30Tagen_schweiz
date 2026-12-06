@@ -613,7 +613,7 @@ html:has(.xp[open]) { overflow: hidden; }
         <article class="host reveal"><div class="mono">R</div><span class="role">Gast · Recruiting Zürich</span><h3>Recruiter (Name folgt)</h3><p>Besetzt täglich Stellen in der Schweiz und sagt dir, worauf es bei Bewerbungen aus dem Ausland ankommt.</p></article>
       </div>
       <div class="facts reveal">
-        <div><b>612</b><span>Mitglieder in der Telegram-Community</span></div>
+        <div><b>600+</b><span>Mitglieder in der Telegram-Community</span></div>
         <div><b>60 Min</b><span>kompakter Input, danach Fragerunde</span></div>
         <div><b>0 CHF</b><span>kostenlos und unverbindlich</span></div>
       </div>
@@ -1034,7 +1034,10 @@ html:has(.xp[open]) { overflow: hidden; }
       if (!f.OPT_IN.checked) { errEl.textContent = "Bitte bestätige, dass wir dir die Zugangsdaten per E-Mail schicken dürfen."; return; }
       var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
       var done = function () { markSigned(name, mail); };
-      if (!W.formEndpoint) { console.info("Testmodus: WEBINAR.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); done(); return; }
+      if (!W.formEndpoint) {
+        if (/lebenplus-community\.ch$/.test(location.hostname)) { btn.disabled = false; errEl.textContent = "Die Anmeldung ist gerade nicht möglich. Bitte schreib uns an team@lebenplus-consulting.ch."; return; }
+        console.info("Testmodus: WEBINAR.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); done(); return;
+      }
       var fd = new FormData(f); fd.append("email_address_check", ""); fd.append("locale", "de");
       if (f.id === "xpForm") fd.append("SOURCE", "exit-popup");
       var ck = checkResult; if (!ck) { try { ck = JSON.parse(store.get("lp-check") || "null"); } catch (e2) {} }
