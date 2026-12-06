@@ -356,7 +356,21 @@
     var data = collect();
     var passed = data.vorpruefung === "bestanden";
 
-    var send = config.formEndpoint
+    var send = config.brevoEndpoint
+      ? (function () {
+          var fd = new FormData(), map = {
+            EMAIL: "email", VORNAME: "vorname", TELEFON: "telefon", ERREICHBAR: "erreichbar",
+            WHEN_MOVE: "zeitfenster", SITUATION: "entscheidung", INVESTITION: "mittel",
+            BERUF: "beruf", STOLPERSTEIN: "stolperstein",
+            SOURCE: "utm_source", MEDIUM: "utm_medium", CAMPAIGN: "utm_campaign", CONTENT: "utm_content",
+            REFERRER: "referrer"
+          };
+          Object.keys(map).forEach(function (k) { fd.append(k, data[map[k]] || ""); });
+          fd.append("FUNNEL", passed ? "aufnahme-check" : "aufnahme-check (Vorpruefung nicht bestanden)");
+          fd.append("email_address_check", ""); fd.append("locale", "de");
+          return fetch(config.brevoEndpoint, { method: "POST", body: fd, mode: "no-cors" });
+        })()
+      : config.formEndpoint
       ? fetch(config.formEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
