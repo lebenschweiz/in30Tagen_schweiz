@@ -569,10 +569,11 @@ footer a:hover { color: var(--text); }
       console.info("Vorschau: LP.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); next(); return;
     }
     var fd = new FormData();
-    fd.append("EMAIL", mail); fd.append("FIRSTNAME", name); fd.append("SMS", tel);
+    fd.append("EMAIL", mail); fd.append("VORNAME", name); fd.append("TELEFON", tel);
     fd.append("WHATSAPP_OK", form.whatsapp_ok.checked ? "1" : "");
     fd.append("FUNNEL", "freebie");
-    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { fd.append(k.toUpperCase(), UTM[k] || ""); });
+    // Brevo-Attribute: SOURCE, MEDIUM, CAMPAIGN, CONTENT (utm_term wird nicht gespeichert)
+    ["source", "medium", "campaign", "content"].forEach(function (k) { fd.append(k.toUpperCase(), UTM["utm_" + k] || ""); });
     fd.append("REFERRER", UTM.ref || document.referrer || "");
     fd.append("email_address_check", ""); fd.append("locale", "de");
     fetch(LP.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(next).catch(function () {

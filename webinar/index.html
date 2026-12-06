@@ -33,7 +33,7 @@
     durationMin: 75,
     // Anmeldung: Ziel-URL des Brevo-Formulars (Brevo > Formulare > Formular-URL "action").
     // Leer = Testmodus, die Anmeldung wird nur angezeigt, nicht gespeichert.
-    formEndpoint: "",
+    formEndpoint: "https://890eaa84.sibforms.com/serve/MUIFAEWR-Ch_F7VPxiu7IxLcDVdQe7NZ-1rJWfQU_Huf_4KQmWBWn-kc2pkPpmTuLhERnLR7lEb7PI2ZGPH8wAi1IrdUQFXte4HFW2SZ3Y9P66wnFVmAzIrpkkA3TlVzeqC4D7wcKhSkXebAwTPqIpQ5dc1Z1mW_AsiGySOfcsiEWSjnj_HxWU6XaDfwla-4hgCDYpg28VbwchfyYg==",
     // Link zur Telegram-Community (optional, erscheint nach der Anmeldung)
     telegramUrl: "https://t.me/+cY61Ux9mP_4zZTdk",
     // Video (z.B. "../media/webinar-video.mp4"). Leer = Video-Abschnitt bleibt unsichtbar.
@@ -680,10 +680,10 @@ html:has(.xp[open]) { overflow: hidden; }
       <div class="form-card reveal">
         <form id="signupForm" novalidate>
           <div class="two">
-            <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="FIRSTNAME" autocomplete="given-name" required /></div>
+            <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
-          <div class="field"><label for="f-tel">Telefon / WhatsApp <span style="color:var(--dim)">(optional, für den kurzen Technik-Check vorab)</span></label><input id="f-tel" name="SMS" type="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="f-tel">Telefon / WhatsApp <span style="color:var(--dim)">(optional, für den kurzen Technik-Check vorab)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" /></div>
           <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ich möchte die Zugangsdaten und Erinnerungen zum Webinar per E-Mail erhalten. Abmeldung jederzeit möglich. Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="formErr" role="alert"></p>
@@ -758,7 +758,7 @@ html:has(.xp[open]) { overflow: hidden; }
         </ul>
         <form id="xpForm" novalidate style="margin-top:18px">
           <div class="two">
-            <div class="field"><label for="xp-name">Vorname</label><input id="xp-name" name="FIRSTNAME" autocomplete="given-name" required /></div>
+            <div class="field"><label for="xp-name">Vorname</label><input id="xp-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="xp-mail">E-Mail</label><input id="xp-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
           <label class="consent" for="xp-ok"><input id="xp-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Schickt mir die Zugangsdaten und Erinnerungen per E-Mail. Abmeldung jederzeit, siehe <a href="../datenschutz.html">Datenschutz</a>.</span></label>
@@ -1028,8 +1028,8 @@ html:has(.xp[open]) { overflow: hidden; }
   function wireForm(f, errEl) {
     f.addEventListener("submit", function (e) {
       e.preventDefault(); errEl.textContent = "";
-      var name = f.FIRSTNAME.value.trim(), mail = f.EMAIL.value.trim();
-      if (!name) { errEl.textContent = "Bitte gib deinen Vornamen ein."; f.FIRSTNAME.focus(); return; }
+      var name = f.VORNAME.value.trim(), mail = f.EMAIL.value.trim();
+      if (!name) { errEl.textContent = "Bitte gib deinen Vornamen ein."; f.VORNAME.focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { errEl.textContent = "Bitte prüfe deine E-Mail-Adresse."; f.EMAIL.focus(); return; }
       if (!f.OPT_IN.checked) { errEl.textContent = "Bitte bestätige, dass wir dir die Zugangsdaten per E-Mail schicken dürfen."; return; }
       var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
