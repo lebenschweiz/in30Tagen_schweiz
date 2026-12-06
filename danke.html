@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Fast geschafft! · Lebenplus</title>
 <meta name="robots" content="noindex" />
-<meta name="description" content="Auswandern in die Schweiz, ohne Chaos. Hol dir das kostenlose Starter-Paket und komm in die Lebenplus-Community." />
+<meta name="description" content="Auswandern in die Schweiz, ohne Chaos. Hol dir den kostenlosen Schweiz-Fahrplan und komm in die Lebenplus-Community." />
 <meta name="theme-color" content="#0c0b09" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Lebenplus" />
 <meta property="og:locale" content="de_DE" />
 <meta property="og:url" content="https://lebenplus-community.ch/" />
 <meta property="og:title" content="Lebenplus – Dein Neustart in der Schweiz" />
-<meta property="og:description" content="Auswandern in die Schweiz, ohne Chaos. Hol dir das kostenlose Starter-Paket und komm in die Lebenplus-Community." />
+<meta property="og:description" content="Auswandern in die Schweiz, ohne Chaos. Hol dir den kostenlosen Schweiz-Fahrplan und komm in die Lebenplus-Community." />
 <meta property="og:image" content="https://lebenschweiz.github.io/in30Tagen_schweiz/community/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -244,6 +244,13 @@ footer a:hover { color: var(--text); }
 .perks div { border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 .perks b { display: block; font-family: var(--f-display); font-size: 18px; margin-bottom: 4px; }
 .perks span { font-size: 14.5px; color: var(--muted); }
+.dl .dl-main { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 22px; }
+.dl .dl-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .dl .dl-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dl .dl-parts a { display: grid; gap: 8px; text-decoration: none; color: var(--text); font-size: 14px; line-height: 1.35; }
+.dl .dl-parts img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); transition: transform .4s var(--ease); }
+.dl .dl-parts a:hover img { transform: translateY(-3px); border-color: var(--gold); }
+.dl .dl-parts b { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -258,14 +265,29 @@ footer a:hover { color: var(--text); }
 <main class="thanks">
   <div class="wrap">
     <div class="okc" aria-hidden="true">✓</div>
-    <h1>Fast geschafft, <span class="gold">dein Paket ist unterwegs!</span></h1>
-    <p class="lead">Wir haben dir gerade dein <b style="color:var(--text)">Schweiz-Starter-Paket</b> per E-Mail geschickt: 4 Vorlagen &amp; Checklisten für deinen Neustart.</p>
-    <p class="hint">Schau in dein Postfach (bitte auch den Spam-Ordner prüfen).</p>
+    <h1>Geschafft, <span class="gold">dein Schweiz-Fahrplan ist bereit!</span></h1>
+    <p class="lead">Hier ist dein <b style="color:var(--text)">Schweiz-Fahrplan</b>: der komplette Guide mit 20 Seiten und die 4 Teile einzeln zum Download.</p>
+
+    <section class="card dl">
+      <span class="step">Dein Guide</span>
+      <h2>Online abhaken oder herunterladen</h2>
+      <p>In der Online-Version hakst du die Checkliste direkt ab, dein Stand wird automatisch gespeichert. Die PDFs kannst du ausdrucken oder am Rechner ausfüllen.</p>
+      <div class="dl-main">
+        <a class="btn btn-gold" href="fahrplan/">Online öffnen &amp; abhaken <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="fahrplan/Lebenplus_Schweiz-Fahrplan_2027.pdf" download>Komplettes PDF (20 Seiten)</a>
+      </div>
+      <div class="dl-parts">
+        <a href="fahrplan/Lebenplus_Fahrplan_Teil1_Job-und-Lohn.pdf" download><img src="fahrplan/covers/job-und-lohn.jpg" alt="" width="104" height="147" loading="lazy" /><span><b>Teil 1</b>Job, Lohn &amp; Bewerbung</span></a>
+        <a href="fahrplan/Lebenplus_Fahrplan_Teil2_Wohnung-und-Ankommen.pdf" download><img src="fahrplan/covers/wohnung-und-ankommen.jpg" alt="" width="104" height="147" loading="lazy" /><span><b>Teil 2</b>Wohnung &amp; Ankommen</span></a>
+        <a href="fahrplan/Lebenplus_Fahrplan_Teil3_Versicherung-Steuern-Alltag.pdf" download><img src="fahrplan/covers/versicherung-steuern-alltag.jpg" alt="" width="104" height="147" loading="lazy" /><span><b>Teil 3</b>Krankenkasse, Steuern &amp; Alltag</span></a>
+        <a href="fahrplan/Lebenplus_Fahrplan_Teil4_Master-Checkliste.pdf" download><img src="fahrplan/covers/master-checkliste.jpg" alt="" width="104" height="147" loading="lazy" /><span><b>Teil 4</b>Master-Checkliste</span></a>
+      </div>
+    </section>
 
     <section class="card" id="survey" aria-live="polite">
       <span class="step">Noch ein Schritt</span>
       <h2>Wo stehst du gerade?</h2>
-      <p>Dein Paket ist schon unterwegs. Mit <b style="color:var(--text)">diesem einen Klick</b> schalten wir dir zusätzlich den direkten Community-Zugang frei und schicken dir genau die nächsten Schritte, die zu deiner Situation passen.</p>
+      <p>Dein Guide ist oben bereit. Mit <b style="color:var(--text)">diesem einen Klick</b> schalten wir dir zusätzlich den direkten Community-Zugang frei und schicken dir genau die nächsten Schritte, die zu deiner Situation passen.</p>
       <div class="opts">
         <button type="button" class="opt" data-phase="planung">🔴 Ich will <b>konkret bald</b> auswandern (in Planung)</button>
         <button type="button" class="opt" data-phase="gedanke">🟡 Ich spiele mit dem Gedanken</button>
@@ -278,14 +300,14 @@ footer a:hover { color: var(--text); }
     <section class="card">
       <span class="step">Dein nächster Schritt</span>
       <h2>Dein Community-Zugang</h2>
-      <p>Die PDFs sind der Anfang. Wähl oben kurz deinen Status, dann schalten wir dir den direkten Zugang frei. Den Einladungs-Link bekommst du zusätzlich in deiner E-Mail.</p>
+      <p>Der Guide ist der Anfang. Wähl oben kurz deinen Status, dann schalten wir dir den direkten Zugang frei. Den Einladungs-Link bekommst du zusätzlich in deiner E-Mail.</p>
       <div class="perks">
         <div><b>Direkter Austausch</b><span>Stell deine Fragen, bekomm ehrliche Antworten aus erster Hand.</span></div>
         <div><b>Experten &amp; Q&amp;As</b><span>Jobs, Wohnung, Behörden, Steuern, alles an einem Ort.</span></div>
         <div><b>Echte Meetups</b><span>Lern andere Auswanderer kennen, digital und vor Ort.</span></div>
       </div>
     </section>
-    <p class="hint">Keine E-Mail erhalten? Prüfe den Spam-Ordner oder schreib uns an <a href="mailto:team@lebenplus-consulting.ch" style="color:var(--gold-hi)">team@lebenplus-consulting.ch</a>.</p>
+    <p class="hint">Fragen oder Probleme beim Download? Schreib uns an <a href="mailto:team@lebenplus-consulting.ch" style="color:var(--gold-hi)">team@lebenplus-consulting.ch</a>.</p>
   </div>
 </main>
 <footer>

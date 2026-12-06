@@ -112,6 +112,14 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
 .lp-bar .jump{background:none;color:var(--gold-hi);border:1px solid var(--line2)}
 @media (max-width:600px){.lp-bar .jump{display:none}.lp-bar .prog span.t{display:none}}
 @media print{.lp-bar{display:none}body{padding:0}.page{margin:0;box-shadow:none;border-radius:0}}
+.lp-dl{max-width:794px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 6px}
+.lp-dl a{display:grid;gap:6px;text-decoration:none;color:var(--text);font:500 12.5px/1.3 var(--fb)}
+.lp-dl img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.lp-dl a:hover img{border-color:var(--gold)}
+.lp-dl b{display:block;font:500 10px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.lp-dl-h{max-width:794px;margin:0 auto 10px;padding:0 6px;font:500 11px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:600px){.lp-dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.lp-dl,.lp-dl-h{display:none}}
 </style></head>
 <body>
 <div class="lp-bar" role="region" aria-label="Fortschritt"><div class="in">
@@ -120,6 +128,14 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   <a class="jump" href="#checkliste">Zur Checkliste</a>
   <a href="Lebenplus_Schweiz-Fahrplan_2027.pdf" download>PDF</a>
 </div></div>
+<p class="lp-dl-h">Downloads (PDF)</p>
+<div class="lp-dl">
+  <a href="Lebenplus_Schweiz-Fahrplan_2027.pdf" download><img src="covers/komplett.jpg" alt="" width="520" height="735"><span><b>Komplett</b>Alle 20 Seiten</span></a>
+  <a href="Lebenplus_Fahrplan_Teil1_Job-und-Lohn.pdf" download><img src="covers/job-und-lohn.jpg" alt="" width="520" height="735"><span><b>Teil 1</b>Job, Lohn &amp; Bewerbung</span></a>
+  <a href="Lebenplus_Fahrplan_Teil2_Wohnung-und-Ankommen.pdf" download><img src="covers/wohnung-und-ankommen.jpg" alt="" width="520" height="735"><span><b>Teil 2</b>Wohnung &amp; Ankommen</span></a>
+  <a href="Lebenplus_Fahrplan_Teil3_Versicherung-Steuern-Alltag.pdf" download><img src="covers/versicherung-steuern-alltag.jpg" alt="" width="520" height="735"><span><b>Teil 3</b>Krankenkasse, Steuern &amp; Alltag</span></a>
+  <a href="Lebenplus_Fahrplan_Teil4_Master-Checkliste.pdf" download><img src="covers/master-checkliste.jpg" alt="" width="520" height="735"><span><b>Teil 4</b>Master-Checkliste</span></a>
+</div>
 
 <!-- ============ 1 COVER ============ -->
 <section class="page" style="padding:0">
