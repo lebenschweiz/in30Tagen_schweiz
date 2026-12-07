@@ -39,18 +39,6 @@
     // Video (z.B. "../media/webinar-video.mp4"). Leer = Video-Abschnitt bleibt unsichtbar.
     video: "",
     videoPoster: "",
-    // Untertitel zum Video (WebVTT-Datei, z.B. "../media/webinar-video.de.vtt"). Leer = keine Untertitel.
-    videoCaptions: "",
-    // Test-Variante: Video startet stumm, sobald es sichtbar ist, mit Knopf "Ton einschalten".
-    videoAutoplayMuted: true,
-    // Message Match: Einstieg passend zur Werbeanzeige. Link mit ?thema=politik (oder geld, familie, geschichte).
-    // Das Thema geht als SOURCE "thema-…" mit der Anmeldung an Brevo, damit der Vertrieb weiss, worüber jemand kam.
-    varianten: {
-      politik:   { h1: "Hör auf, auf bessere Zeiten zu warten.", h1b: "Nimm deine Zukunft selbst in die Hand.", lead: "Du kannst nicht alles verändern, was um dich herum passiert. Aber du kannst entscheiden, wie deine eigene Zukunft aussieht. Im kostenlosen Livewebinar zeigen dir Johannes und Eugen, welche Möglichkeiten dir die Schweiz bietet." },
-      geld:      { h1: "Was ist deine Arbeit", h1b: "in der Schweiz wert?", lead: "Finde heraus, was du mit deinem heutigen Beruf in der Schweiz verdienen könntest und was dir nach Steuern, Miete und Krankenkasse wirklich übrig bleibt. Live, ehrlich gerechnet und kostenlos." },
-      familie:   { h1: "Neue Perspektiven", h1b: "für dich und deine Familie.", lead: "Welche Zukunft möchtest du deinen Kindern ermöglichen? Im kostenlosen Livewebinar zeigen dir Johannes und Eugen, wie Familien den Schritt in die Schweiz planen und worauf es dabei ankommt." },
-      geschichte:{ h1: "Wir standen einmal genau dort,", h1b: "wo du heute stehst.", lead: "Johannes und Eugen haben Deutschland selbst verlassen. Im kostenlosen Livewebinar erzählen sie, warum, was sie dabei gelernt haben und wie du herausfindest, ob dieser Weg auch für dich passt." }
-    },
     // Echte Kundengeschichten. Abschnitt bleibt unsichtbar, solange die Liste leer ist.
     // Nur mit schriftlicher Zustimmung der Person und nur echte Angaben eintragen. Beispiel:
     // { name: "Anna, 34", beruf: "Pflegefachfrau", vorher: "Klinik in Köln", nachher: "Spital im Kanton Aargau",
@@ -450,97 +438,6 @@ html:has(.xp[open]) { overflow: hidden; }
   .xp .field label { font-size: 13px; }
 }
 @keyframes xpUp { from { transform: translateY(100%); } }
-
-/* ===== V2 (Masterplan 5.0): neue Abschnitte ===== */
-.hero-copy { max-width: 860px; gap: 22px; }
-.hero h1 { font-size: clamp(40px, 6vw, 80px); }
-.safe { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: #ddd3bf; }
-.safe li { display: flex; align-items: center; gap: 8px; }
-.safe li::before { content: "✓"; color: var(--gold); font-weight: 700; }
-.dark-safe { margin-top: 22px; color: var(--muted); }
-.sec-cta { margin-top: 44px; display: flex; justify-content: center; }
-a.inline { color: var(--gold-hi); }
-.muted { color: var(--muted); }
-
-/* Video + Zusammenfassung */
-.vid-block { margin-bottom: clamp(48px, 7vw, 80px); }
-.vid-frame { position: relative; }
-.vid-sound { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 12px 22px; font-weight: 600; background: var(--gold-grad); color: var(--on-gold); box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); }
-.vid-cta { display: flex; justify-content: center; margin-top: 28px; }
-.summary { border: 1px solid var(--line); border-radius: 26px; background: var(--ink-2); padding: clamp(26px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 60px); }
-@media (max-width: 900px) { .summary { grid-template-columns: minmax(0, 1fr); } }
-.h3x { font-family: var(--f-display); font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; margin-top: 14px; }
-.sum-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
-.sum-list li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 4px 14px; counter-increment: s; }
-.sum-list li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font-family: var(--f-mono); font-size: 13px; color: var(--gold); padding-top: 3px; }
-.sum-list b { font-size: 18px; }
-.sum-list span { color: var(--muted); }
-
-/* Fünf Jahre */
-.still { background: radial-gradient(800px 420px at 10% 50%, rgba(203,166,92,.08), transparent 70%), var(--ink); }
-.still-copy { display: grid; gap: 18px; justify-items: start; }
-.still-copy p { color: var(--muted); font-size: 18px; }
-.still-copy .big { font-family: var(--f-display); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; color: var(--text); font-weight: 600; }
-.still-copy em { font-style: normal; color: var(--gold-hi); }
-.still-copy .soft { color: var(--text); border-left: 2px solid var(--gold); padding-left: 16px; }
-
-/* Motive: 4 Fragen */
-.motives.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 700px) { .motives.four { grid-template-columns: minmax(0, 1fr); } }
-.motives.four .motive h3 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; }
-
-/* Zukunftsbild */
-.future { overflow: hidden; isolation: isolate; }
-.future-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,11,9,.92) 0%, rgba(12,11,9,.6) 60%, rgba(12,11,9,.35) 100%), url("../media/schweiz/vierwaldstaettersee.jpg") center/cover; }
-@media (max-width: 820px) { .future-bg { background: linear-gradient(180deg, rgba(12,11,9,.55), rgba(12,11,9,.92)), url("../media/schweiz/vierwaldstaettersee.jpg") center/cover; } }
-.future-card { max-width: 640px; display: grid; gap: 16px; justify-items: start; }
-.future-card p { color: #ddd3bf; font-size: 18px; }
-.future-card .q { font-family: var(--f-display); font-size: 26px; font-weight: 700; color: var(--gold-hi); }
-.fine { font-size: 12.5px; color: var(--dim); }
-
-/* Drei Fehler */
-.mistakes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 52px; }
-@media (max-width: 900px) { .mistakes { grid-template-columns: minmax(0, 1fr); } }
-.mistakes article { border: 1px solid var(--line); border-radius: 22px; background: var(--ink-2); padding: 28px; display: grid; gap: 12px; align-content: start; }
-.mistakes .n { font-family: var(--f-display); font-weight: 800; font-size: 54px; line-height: .9; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.mistakes h3 { font-size: 24px; }
-.mistakes p { color: var(--muted); font-size: 15.5px; }
-
-/* Vertrauen */
-.trust { margin-top: 36px; border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: grid; gap: 14px; }
-.trust-q { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 900px) { .trust-q { grid-template-columns: minmax(0, 1fr); } }
-.trust-q span { font-family: var(--f-display); font-size: 20px; font-weight: 600; line-height: 1.2; border-left: 2px solid var(--gold); padding-left: 14px; }
-
-/* Community (helles Band) */
-.comm { display: grid; gap: 16px; align-self: end; }
-.comm p { color: var(--on-cream-muted); font-size: 18px; }
-.comm .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-.btn-dark { background: var(--ink); color: var(--text); }
-.btn-dark .arr { background: rgba(240,220,160,.16); }
-.btn-line { background: transparent; color: var(--on-cream); border: 1px solid rgba(26,22,15,.3); padding: 13px 24px; }
-
-/* Einwände */
-.objections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; margin-top: 44px; }
-.objections article { border: 1px solid var(--line); border-radius: 20px; background: var(--ink-2); padding: 26px; display: grid; gap: 10px; align-content: start; }
-.objections h3 { font-size: 22px; line-height: 1.2; color: var(--gold-hi); }
-.objections p { color: var(--muted); font-size: 15.5px; }
-
-/* Check: zurück */
-.check-back { background: none; border: 0; padding: 0; color: var(--muted); font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-.check-back:hover { color: var(--text); }
-
-/* Dauerhafter Handy-CTA ersetzt dort die Popup-Karte */
-.mcta { display: none; }
-@media (max-width: 600px) {
-  .toast { display: none !important; }
-  .mcta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(16,14,11,.94); border-top: 1px solid var(--line-strong); backdrop-filter: blur(12px); transform: translateY(110%); transition: transform .5s var(--ease); }
-  .mcta.show { transform: none; }
-  .mcta span { display: grid; line-height: 1.2; }
-  .mcta b { font-size: 14px; }
-  .mcta small { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
-  footer { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
-}
 </style>
 </head>
 <body>
@@ -550,7 +447,7 @@ a.inline { color: var(--gold-hi); }
     <div class="nav-pill">
       <a class="nav-brand" href="#top" aria-label="Lebenplus, nach oben"><img src="../wordmark.png" alt="Lebenplus" width="140" height="22" /></a>
       <nav class="nav-links" aria-label="Seitenbereiche">
-        <a href="#motive">Worum es geht</a>
+        <a href="#motive">Warum Schweiz</a>
         <a href="#inhalte">Inhalte</a>
         <a href="#check">Potenzial-Check</a>
         <a href="#referenten">Gastgeber</a>
@@ -562,7 +459,7 @@ a.inline { color: var(--gold-hi); }
 </header>
 
 <main id="top">
-  <!-- Hero: Überschrift wechselt je nach Werbeanzeige (?thema=…, siehe WEBINAR.varianten) -->
+  <!-- Hero -->
   <section class="hero">
     <div class="hero-poster" aria-hidden="true"></div>
     <video id="heroVideo" muted loop playsinline preload="none" aria-hidden="true"
@@ -570,13 +467,13 @@ a.inline { color: var(--gold-hi); }
     <div class="wrap hero-inner">
       <div class="hero-copy hero-load">
         <a class="live-badge" href="#anmeldung"><span class="pulse" aria-hidden="true"></span>Live am <b data-date="short">Di., 22. Dezember · 19:00 Uhr</b> <span aria-hidden="true">→</span></a>
-        <span class="eyebrow" data-mm="eyebrow">Kostenloses Livewebinar mit Johannes und Eugen</span>
-        <h1><span data-mm="h1">Was wäre dein Leben</span> <span class="line2 gold" data-mm="h1b">in der Schweiz wert?</span></h1>
-        <p class="lead" data-mm="lead">Erfahre, welche beruflichen und finanziellen Möglichkeiten dir die Schweiz bietet, welche Fehler du vermeiden solltest und ob sich der Schritt für dich persönlich lohnt. Mit Menschen, die diesen Weg selbst gegangen sind, und einem Recruiter aus Zürich.</p>
+        <span class="eyebrow">Kostenloses Livewebinar · Dein Neustart in der Schweiz</span>
+        <h1>Mehr vom Leben. <span class="line2 gold">Dein Neustart in der Schweiz.</span></h1>
+        <p class="lead">Ein Lohn, der am Monatsende mehr übrig lässt. Berge und Seen vor der Haustür. Eine sichere Zukunft für deine Familie. Im kostenlosen Livewebinar zeigen dir Johannes und Eugen, wie der Weg dorthin heute konkret aussieht und was in der Schweiz für dich möglich ist.</p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#anmeldung" data-cta="hero">Jetzt kostenlosen Platz sichern <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="#anmeldung">Kostenlos Platz sichern <span class="arr" aria-hidden="true">→</span></a>
+          <span class="hero-meta">Gratis · live per Zoom · 60 Min + Fragerunde</span>
         </div>
-        <ul class="safe" aria-label="Das Wichtigste zur Teilnahme"><li>Kostenlos</li><li>Unverbindlich</li><li>Keine Verpflichtung zur Auswanderung</li><li>Live per Zoom</li></ul>
         <div class="countdown" id="countdown" aria-label="Zeit bis zum Webinar">
           <div><b data-cd="d">--</b><span>Tage</span></div>
           <div><b data-cd="h">--</b><span>Std</span></div>
@@ -587,83 +484,37 @@ a.inline { color: var(--gold-hi); }
     </div>
   </section>
 
-  <!-- Einladungsvideo (VSL) + schriftliche Zusammenfassung. Ohne WEBINAR.video bleibt nur die Zusammenfassung sichtbar. -->
-  <section class="section vid-sec" id="video">
+
+  <!-- Video (aus WEBINAR.video, sonst unsichtbar) -->
+  <section class="section vid-sec" id="video" hidden>
     <div class="wrap">
-      <div class="vid-block" id="vidBlock" hidden>
-        <div class="vid-head reveal">
-          <span class="eyebrow"><span class="dot"></span>Persönliche Einladung</span>
-          <h2 class="h2">Johannes und Eugen laden dich ein.</h2>
-        </div>
-        <div class="vid-frame reveal" id="vidFrame">
-          <video id="mainVideo" controls playsinline preload="metadata"></video>
-          <button class="vid-sound" type="button" id="vidSound" hidden>🔊 Ton einschalten</button>
-        </div>
-        <div class="vid-cta"><a class="btn btn-gold" href="#anmeldung" data-cta="video">Kostenlosen Webinarplatz sichern <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="vid-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Kurz erklärt</span>
+        <h2 class="h2">Darum geht es im Webinar.</h2>
       </div>
-      <div class="summary reveal">
-        <div class="summary-head">
-          <span class="eyebrow"><span class="dot"></span><span id="sumEyebrow">Das Webinar auf einen Blick</span></span>
-          <h2 class="h3x" id="sumTitle">Darum lohnt sich die Stunde für dich.</h2>
-        </div>
-        <ol class="sum-list">
-          <li><b>Deine Situation</b><span>Du gibst jeden Tag viel, aber hast das Gefühl, dass zu wenig zurückkommt? Damit bist du nicht allein.</span></li>
-          <li><b>Deine Perspektive</b><span>Wir zeigen dir, was dein Beruf in der Schweiz wert sein kann und was nach Steuern, Miete und Krankenkasse wirklich übrig bleibt.</span></li>
-          <li><b>Warum wir</b><span>Wir sind diesen Weg selbst gegangen und begleiten heute andere dabei. Dazu kommt ein Recruiter, der täglich Schweizer Stellen besetzt.</span></li>
-          <li><b>Dein nächster Schritt</b><span>Du gehst mit einem klaren Bild raus. Ob und wie du weitermachst, entscheidest du danach in Ruhe.</span></li>
-        </ol>
+      <div class="vid-frame reveal">
+        <video id="mainVideo" controls playsinline preload="metadata"></video>
       </div>
     </div>
   </section>
 
-  <!-- Angst vor Stillstand -->
-  <section class="section still" id="fuenf-jahre">
-    <div class="wrap split">
-      <div class="reveal">
-        <span class="eyebrow"><span class="dot"></span>Ehrliche Frage</span>
-        <h2 class="h2">Wo siehst du dich in fünf Jahren?</h2>
-      </div>
-      <div class="reveal still-copy">
-        <p class="big">Im gleichen Job? Mit den gleichen finanziellen Möglichkeiten? Mit den gleichen Sorgen und den gleichen Diskussionen?</p>
-        <p>Oder möchtest du irgendwann zurückblicken und sagen können, dass du den Mut hattest, deine Zukunft selbst zu gestalten?</p>
-        <p>Die meisten fragen sich nur: <em>Was passiert, wenn ich auswandere?</em> Genauso wichtig ist die andere Frage: <em>Was passiert, wenn ich nichts verändere?</em></p>
-        <p class="soft">Du musst heute noch nicht wissen, ob du auswandern möchtest. Aber du kannst heute herausfinden, welche Möglichkeiten du hast.</p>
-        <a class="btn btn-gold" href="#anmeldung" data-cta="stillstand">Entdecke deine Möglichkeiten <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Kaufmotive in der Reihenfolge Rot, Gelb, Grün, Blau -->
+  <!-- Kaufmotive -->
   <section class="section" id="motive">
     <div class="wrap">
       <div class="split reveal">
         <div>
-          <span class="eyebrow"><span class="dot"></span>Worum es wirklich geht</span>
-          <h2 class="h2">Es geht nicht um ein Land. Es geht um dein Leben.</h2>
+          <span class="eyebrow"><span class="dot"></span>Warum die Schweiz</span>
+          <h2 class="h2">Es geht um mehr als einen neuen Job.</h2>
         </div>
-        <p class="intro" style="align-self:end">Niemand wandert wegen Checklisten aus. Es geht um Freiheit, Wohlstand, Sicherheit und darum, was du aus deinem Leben machen willst. Darüber sprechen wir im Webinar.</p>
+        <p class="intro" style="align-self:end">Wer in die Schweiz geht, sucht meistens kein Abenteuer, sondern eine bessere Perspektive. Im Webinar schauen wir ehrlich darauf, was davon für dich realistisch ist.</p>
       </div>
-      <div class="motives four">
-        <article class="motive reveal"><span class="ico" aria-hidden="true">↗</span><h3>Du gibst jeden Tag 100 %. Bekommst du auch 100 % zurück?</h3><p>Leistung soll sich lohnen. In der Schweiz werden Fachkräfte gesucht und gut bezahlt. Wie weit kommst du mit deinem Können, wenn die Rahmenbedingungen stimmen?</p></article>
-        <article class="motive reveal"><span class="ico" aria-hidden="true">✦</span><h3>Wie würde dein Leben aussehen, wenn du noch einmal neu anfangen könntest?</h3><p>Berge und Seen vor der Haustür, ein Wochenende am Vierwaldstättersee, Zeit für das, was dir Freude macht. Was würdest du mit diesem Neustart anfangen?</p></article>
-        <article class="motive reveal"><span class="ico" aria-hidden="true">◎</span><h3>Welche Zukunft möchtest du deiner Familie ermöglichen?</h3><p>Stabile Wirtschaft, gute Schulen, ein planbarer Alltag. Und Menschen an deiner Seite, die den Weg kennen. Du gehst ihn nicht allein.</p></article>
-        <article class="motive reveal"><span class="ico" aria-hidden="true">CHF</span><h3>Was bleibt dir nach Steuern und Lebenshaltungskosten wirklich übrig?</h3><p>Die Schweiz ist teuer, das stimmt. Entscheidend ist, was am Monatsende übrig bleibt. Im Webinar rechnen wir ehrlich vor: Lohn, Steuern, Miete, Krankenkasse.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Zukunftsbild -->
-  <section class="section future" id="zukunft">
-    <div class="future-bg" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="future-card reveal">
-        <span class="eyebrow"><span class="dot"></span>Stell dir vor</span>
-        <h2 class="h2">Es ist ein Jahr später.</h2>
-        <p>Du hast einen neuen Job gefunden, dich in der Schweiz eingelebt und neue Menschen kennengelernt. Du beginnst, dir beruflich und finanziell etwas aufzubauen.</p>
-        <p>Du beschäftigst dich nicht mehr nur damit, was dich zurückhält, sondern mit den Möglichkeiten, die vor dir liegen.</p>
-        <p class="q">Wie würde sich das für dich anfühlen?</p>
-        <a class="btn btn-gold" href="#anmeldung" data-cta="zukunft">Finde heraus, ob dieser Weg für dich realistisch ist <span class="arr" aria-hidden="true">→</span></a>
-        <small class="fine">Ein Zukunftsbild, kein Versprechen. Wie dein Weg aussieht, hängt von deinem Beruf und deiner Situation ab.</small>
+      <div class="motives">
+        <article class="motive reveal"><span class="ico" aria-hidden="true">CHF</span><h3>Finanzielle Perspektive</h3><p>Schweizer Löhne liegen in vielen Berufen deutlich über deutschen. Wir rechnen ehrlich vor, was nach Miete, Krankenkasse und Steuern übrig bleibt.</p></article>
+        <article class="motive reveal"><span class="ico" aria-hidden="true">▲</span><h3>Lebensqualität</h3><p>Kurze Wege, saubere Städte, Berge und Seen vor der Haustür. Mehr Zeit für das, was dir wichtig ist.</p></article>
+        <article class="motive reveal"><span class="ico" aria-hidden="true">↗</span><h3>Berufliche Entwicklung</h3><p>Fachkräfte werden gesucht und geschätzt. Viele finden in der Schweiz die Stelle, auf die sie zu Hause noch Jahre warten würden.</p></article>
+        <article class="motive reveal"><span class="ico" aria-hidden="true">◎</span><h3>Sicherheit für die Familie</h3><p>Stabile Wirtschaft, gute Schulen und ein planbarer Alltag. Eine Grundlage, auf der du langfristig aufbauen kannst.</p></article>
+        <article class="motive reveal"><span class="ico" aria-hidden="true">✓</span><h3>Teure Fehler vermeiden</h3><p>Falsche Bewerbung, falsche Bewilligung, falsche Wohnung: Wer die Reihenfolge kennt, spart Zeit, Geld und Nerven.</p></article>
+        <article class="motive reveal"><span class="ico" aria-hidden="true">+</span><h3>Ein Neuanfang mit Plan</h3><p>Statt jahrelang zu überlegen, weisst du nach dem Webinar, was dein nächster konkreter Schritt ist.</p></article>
       </div>
     </div>
   </section>
@@ -676,35 +527,35 @@ a.inline { color: var(--gold-hi); }
         <div class="stage-copy">
           <article class="stage active" data-stage="0">
             <div class="stage-num"><strong>01</strong><small>/ 04</small></div>
-            <span class="eyebrow">Perspektive</span>
-            <h3>Was ist deine Arbeit wert?</h3>
-            <p class="sub">Wo in der Schweiz heute eingestellt wird.</p>
-            <p class="body">Fachkräftemangel nach Branche und Region, Lohnniveau und was sich gerade verändert. Wie viel könntest du mit deiner heutigen Qualifikation in der Schweiz verdienen?</p>
+            <span class="eyebrow">Lagebild</span>
+            <h3>Arbeitsmarkt Schweiz</h3>
+            <p class="sub">Wo heute wirklich eingestellt wird.</p>
+            <p class="body">Offene Stellen, Fachkräftemangel nach Branche und Region, Lohnniveau und was sich gerade verändert. Zahlen und Erfahrungen aus erster Hand.</p>
             <p class="take">Du weisst danach, ob dein Beruf in der Schweiz gefragt ist.</p>
           </article>
           <article class="stage" data-stage="1">
             <div class="stage-num"><strong>02</strong><small>/ 04</small></div>
-            <span class="eyebrow">Wirtschaftlichkeit</span>
-            <h3>Was am Ende übrig bleibt</h3>
-            <p class="sub">Eine ehrliche Rechnung statt Bruttolöhne.</p>
-            <p class="body">Nettolohn, Steuern, Miete, Krankenkasse und Lebenshaltung, an Beispielen durchgerechnet. So siehst du, was dir pro Monat und pro Jahr wirklich bleibt.</p>
-            <p class="take">Du kannst deine eigene Situation danach realistisch einschätzen.</p>
+            <span class="eyebrow">Chancen</span>
+            <h3>Deine Chancen</h3>
+            <p class="sub">Welche Profile Schweizer Firmen suchen.</p>
+            <p class="body">Von Pflege und Handwerk bis IT und Ingenieurwesen: wo EU/EFTA-Bürger gute Karten haben, was mit Quereinstieg geht und wo es schwierig wird.</p>
+            <p class="take">Du siehst, in welchen Kantonen und Branchen dein Profil zieht.</p>
           </article>
           <article class="stage" data-stage="2">
             <div class="stage-num"><strong>03</strong><small>/ 04</small></div>
-            <span class="eyebrow">Fehler vermeiden</span>
-            <h3>Woran es meistens scheitert</h3>
+            <span class="eyebrow">Praxis-Tipps</span>
+            <h3>Bewerben nach Schweizer Art</h3>
             <p class="sub">So liest ein Schweizer Recruiter.</p>
-            <p class="body">Dossier statt Lebenslauf, Arbeitszeugnisse, Lohnangabe in CHF, die richtige Reihenfolge von Job, Bewilligung und Wohnung. Die typischen Fehler und was sie kosten.</p>
+            <p class="body">Dossier statt Lebenslauf, Arbeitszeugnisse, Lohnangabe in CHF, Referenzen, Sprache. Die typischen Fehler, an denen deutsche Bewerbungen scheitern.</p>
             <p class="take">Ein Recruiter aus Zürich beantwortet live eure Fragen.</p>
           </article>
           <article class="stage" data-stage="3">
             <div class="stage-num"><strong>04</strong><small>/ 04</small></div>
-            <span class="eyebrow">Dein Weg</span>
-            <h3>Dein nächster Schritt</h3>
-            <p class="sub">Ohne Druck, mit Plan.</p>
-            <p class="body">Was Menschen, die den Schritt gemacht haben, heute anders machen würden. Und wie du herausfindest, welcher Weg für dich persönlich sinnvoll ist.</p>
-            <p class="take">Auf Wunsch: ein kostenloses persönliches Perspektivgespräch.</p>
+            <span class="eyebrow">Dein Plan</span>
+            <h3>Dein weiteres Vorgehen</h3>
+            <p class="sub">Vom Entschluss zur Zusage.</p>
+            <p class="body">Bewilligung B oder G, Wohnungssuche, Anmeldung bei der Gemeinde, Krankenkasse: in welcher Reihenfolge du was erledigst und wo du Zeit sparst.</p>
+            <p class="take">Du gehst mit einer Checkliste für die nächsten 90 Tage raus.</p>
           </article>
         </div>
         <aside class="stage-nav">
@@ -712,10 +563,10 @@ a.inline { color: var(--gold-hi); }
           <h2>4 Etappen</h2>
           <ol id="stageList">
             <li class="fill" id="stageFill" aria-hidden="true"></li>
-            <li class="active"><button type="button" data-go="0"><span>01</span><i class="t">Perspektive</i></button></li>
-            <li><button type="button" data-go="1"><span>02</span><i class="t">Was übrig bleibt</i></button></li>
-            <li><button type="button" data-go="2"><span>03</span><i class="t">Fehler vermeiden</i></button></li>
-            <li><button type="button" data-go="3"><span>04</span><i class="t">Dein nächster Schritt</i></button></li>
+            <li class="active"><button type="button" data-go="0"><span>01</span><i class="t">Arbeitsmarkt</i></button></li>
+            <li><button type="button" data-go="1"><span>02</span><i class="t">Deine Chancen</i></button></li>
+            <li><button type="button" data-go="2"><span>03</span><i class="t">Bewerbungstipps</i></button></li>
+            <li><button type="button" data-go="3"><span>04</span><i class="t">Dein Vorgehen</i></button></li>
           </ol>
         </aside>
       </div>
@@ -727,118 +578,87 @@ a.inline { color: var(--gold-hi); }
         </svg>
         <img class="arrive-word" src="../wordmark.png" alt="" width="220" height="32" />
         <p class="arrive-t">Angekommen.</p>
-        <p class="arrive-s">Ein Jahr später · Willkommen in deinem neuen Leben in der Schweiz.</p>
+        <p class="arrive-s">Tag 90 · Willkommen in deinem neuen Leben in der Schweiz.</p>
       </div>
-      <a class="skip" href="#fehler">Überspringen ↓</a>
+      <a class="skip" href="#check">Überspringen ↓</a>
     </div>
   </section>
 
-  <!-- Öffentlicher Mehrwert vor der Anmeldung -->
-  <section class="section" id="fehler">
-    <div class="wrap">
-      <div class="split reveal">
-        <div>
-          <span class="eyebrow"><span class="dot"></span>Schon jetzt für dich</span>
-          <h2 class="h2">3 Fehler, die eine Auswanderung teuer machen.</h2>
-        </div>
-        <p class="intro" style="align-self:end">Bevor wir dich um irgendetwas bitten: Das hier kannst du sofort mitnehmen, auch wenn du nicht ins Webinar kommst.</p>
-      </div>
-      <div class="mistakes">
-        <article class="reveal"><span class="n">1</span><h3>Mit dem Bruttolohn rechnen</h3><p>Ein hoher Lohn sagt wenig. Erst nach Steuern, Miete und Krankenkasse siehst du, was dir bleibt. Viele unterschätzen die Fixkosten, andere die Steuervorteile.</p></article>
-        <article class="reveal"><span class="n">2</span><h3>Den deutschen Lebenslauf verschicken</h3><p>Schweizer Arbeitgeber erwarten ein vollständiges Dossier mit Arbeitszeugnissen und Lohnvorstellung in CHF. Ohne das bleiben Bewerbungen oft unbeantwortet.</p></article>
-        <article class="reveal"><span class="n">3</span><h3>Die falsche Reihenfolge</h3><p>Erst die Wohnung, dann der Job? Meist läuft es umgekehrt: Arbeitsvertrag, Bewilligung, Anmeldung in der Gemeinde, Krankenkasse. Wer die Reihenfolge kennt, spart Wochen.</p></article>
-      </div>
-      <div class="sec-cta reveal"><a class="btn btn-gold" href="#anmeldung" data-cta="fehler">Mehr davon im Webinar, kostenlos <span class="arr" aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
-
-  <!-- Schweiz-Potenzial-Check: 3 Fragen, Ergebnis geht mit der Anmeldung an Brevo -->
+  <!-- Selbstcheck -->
   <section class="section" id="check">
     <div class="wrap split">
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span>Schweiz-Potenzial-Check</span>
         <h2 class="h2">Was ist für dich möglich?</h2>
-        <p class="intro">3 kurze Fragen, eine pro Bildschirm. Das ist kein Eignungstest und keine Empfehlung, sondern hilft dir, deine eigenen Gedanken zu sortieren. Wenn du dich danach anmeldest, wissen wir, worüber wir mit dir sprechen sollten.</p>
-        <p class="intro" style="margin-top:14px">Lieber direkt anmelden? <a href="#anmeldung" class="inline">Dann hier entlang</a>, der Check ist freiwillig.</p>
+        <p class="intro">5 kurze Fragen, dann siehst du, auf welcher Etappe du gerade stehst und welcher Schritt als Nächstes kommt. Im Webinar zeigen wir dir <em>den Weg dorthin</em>.</p>
       </div>
       <div class="check reveal" id="quiz" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- Gastgeber und Expertise -->
+  <!-- Referenten -->
   <section class="section" id="referenten" style="padding-top:0">
     <div class="wrap">
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span>Deine Gastgeber</span>
-        <h2 class="h2">Wir standen einmal genau dort, wo du heute stehst.</h2>
-        <p class="intro">Johannes und Eugen haben Deutschland selbst verlassen und sich in der Schweiz etwas aufgebaut. Heute begleiten sie mit Lebenplus andere auf diesem Weg. Wenn du sie aus dem Podcast kennst: Im Webinar geht das Gespräch weiter, genauso direkt und ehrlich.</p>
+        <h2 class="h2">Johannes und Eugen kennen den Weg.</h2>
+        <p class="intro">Mit Lebenplus begleiten die beiden Menschen aus Deutschland und Österreich Schritt für Schritt in die Schweiz, von der ersten Bewerbung bis zum ersten Arbeitstag. Im Webinar teilen sie, was dabei wirklich zählt, zusammen mit einem Recruiter, der täglich Schweizer Stellen besetzt.</p>
       </div>
       <div class="hosts">
         <article class="host host-photo reveal">
           <img src="../media/lebenplus_founders.jpg" alt="Johannes und Eugen, Gründer von Lebenplus" width="800" height="800" loading="lazy" />
-          <div class="txt"><span class="role">Lebenplus · Gründer &amp; Gastgeber</span><h3>Johannes und Eugen</h3>
-          <p>Sie kennen die Fragen, die du dir gerade stellst, aus eigener Erfahrung: Schaffe ich das? Finde ich einen Job? Was sagt meine Familie? Im Podcast reden sie offen über Freiheit, Eigenverantwortung, Geld und die Unterschiede zwischen Deutschland und der Schweiz.</p>
-          <p>Im Webinar erzählen sie, warum sie gegangen sind, was sie heute anders machen würden und worauf es wirklich ankommt.</p>
+          <div class="txt"><span class="role">Lebenplus · Gründer &amp; Gastgeber</span><h3>Johannes und Eugen</h3><p>Die beiden begleiten mit Lebenplus Menschen aus Deutschland und Österreich in die Schweiz, von der ersten Bewerbung bis zur Anmeldung in der Gemeinde. Im Webinar zeigen sie dir, wie der Weg heute konkret aussieht und wo die typischen Stolpersteine liegen.</p>
           <p class="socials"><a href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">Podcast auf YouTube ↗</a><a href="https://www.instagram.com/lebenplusofficial/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
         </article>
         <article class="host reveal"><div class="mono">R</div><span class="role">Gast · Recruiting Zürich</span><h3>Recruiter (Name folgt)</h3><p>Besetzt täglich Stellen in der Schweiz und sagt dir, worauf es bei Bewerbungen aus dem Ausland ankommt.</p></article>
-      </div>
-      <div class="trust reveal">
-        <p class="eyebrow">Drei Fragen, die du dir stellen solltest</p>
-        <div class="trust-q"><span>Warum sollte ich diesen Menschen vertrauen?</span><span>Warum sind sie die richtigen Ansprechpartner für mich?</span><span>Welche Erfahrungen können sie vorweisen?</span></div>
-        <p class="muted">Genau darauf geben wir dir im Webinar Antworten, mit eigenen Geschichten und den Erfahrungen der Menschen, die wir begleitet haben.</p>
       </div>
       <div class="facts reveal">
         <div><b>600+</b><span>Mitglieder in der Telegram-Community</span></div>
         <div><b>60 Min</b><span>kompakter Input, danach Fragerunde</span></div>
         <div><b>0 CHF</b><span>kostenlos und unverbindlich</span></div>
       </div>
-      <div class="sec-cta reveal"><a class="btn btn-gold" href="#anmeldung" data-cta="gastgeber">Lerne uns live kennen <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
+
 
   <!-- Kundengeschichten (aus WEBINAR.stories, sonst unsichtbar) -->
   <section class="section" id="geschichten" hidden style="padding-top:0">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow"><span class="dot"></span>Menschen wie du</span>
+        <span class="eyebrow"><span class="dot"></span>Geschichten aus der Community</span>
         <h2 class="h2">Sie haben den Schritt gemacht.</h2>
       </div>
       <div class="stories" id="storyList"></div>
-      <div class="sec-cta reveal"><a class="btn btn-gold" href="#anmeldung" data-cta="geschichten">Finde heraus, was für dich möglich ist <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
-  <!-- Community -->
-  <section class="section band-cream" id="community">
-    <div class="wrap split">
-      <div class="reveal">
-        <span class="eyebrow">Gemeinschaft</span>
-        <h2 class="h2">Du musst diesen Weg nicht alleine gehen.</h2>
-      </div>
-      <div class="reveal comm">
-        <p>Lerne Menschen kennen, die sich dieselben Fragen gestellt haben wie du. Menschen, die den Schritt bereits gewagt haben oder sich gerade darauf vorbereiten. Menschen, die ihre Zukunft selbst in die Hand nehmen.</p>
-        <p>In unserer Telegram-Community tauschen sich über 600 Mitglieder aus: Fragen zu Jobs, Wohnungen und Behörden, Erfahrungen aus dem Alltag und gegenseitige Unterstützung.</p>
-        <div class="row"><a class="btn btn-dark" href="#anmeldung" data-cta="community">Im Webinar dabei sein <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-line" href="https://t.me/+cY61Ux9mP_4zZTdk" target="_blank" rel="noopener">Community ansehen ↗</a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Einwände dort, wo sie entstehen -->
-  <section class="section" id="einwaende">
+  <!-- Angebot -->
+  <section class="section band-cream">
     <div class="wrap">
-      <div class="reveal">
-        <span class="eyebrow"><span class="dot"></span>Ganz ehrlich</span>
-        <h2 class="h2">Vielleicht denkst du gerade …</h2>
+      <div class="split reveal">
+        <div>
+          <span class="eyebrow">Gemeinsam weiterkommen</span>
+          <h2 class="h2">Dein nächster Schritt in die Schweiz.</h2>
+        </div>
+        <p class="intro" style="align-self:end">Wir holen dich da ab, wo du gerade stehst. Das Webinar gibt dir den Überblick, danach entscheidest du in Ruhe, wie es weitergeht.</p>
       </div>
-      <div class="objections">
-        <article class="reveal"><h3>«Die Schweiz ist doch viel zu teuer.»</h3><p>Entscheidend ist nicht allein, wie teuer ein Land ist, sondern was dir nach allen Ausgaben übrig bleibt. Genau das rechnen wir im Webinar durch.</p></article>
-        <article class="reveal"><h3>«Ich kenne dort niemanden.»</h3><p>Genau deshalb ist eine Gemeinschaft von Menschen, die denselben Weg gegangen sind, so wertvoll. Du musst ihn nicht alleine gehen.</p></article>
-        <article class="reveal"><h3>«Ich weiss nicht, ob ich überhaupt einen Job finde.»</h3><p>Finde zuerst heraus, welche Möglichkeiten dir deine heutige Qualifikation in der Schweiz bietet. Der Recruiter im Webinar sagt dir, worauf es ankommt.</p></article>
-        <article class="reveal"><h3>«Ich bin noch gar nicht bereit auszuwandern.»</h3><p>Das musst du auch nicht sein. Es geht erst einmal darum, deine Möglichkeiten kennenzulernen.</p></article>
-        <article class="reveal"><h3>«Was, wenn ich eine falsche Entscheidung treffe?»</h3><p>Eine gute Entscheidung beginnt mit den richtigen Informationen, realistischen Erwartungen und einem Plan. Du musst nicht heute entscheiden. Aber du kannst heute anfangen.</p></article>
+      <div class="offer-grid">
+        <article class="offer light reveal">
+          <div class="tag"><span>01 / Der Einstieg</span><span>Gratis</span></div>
+          <h3>Eine Stunde. Ein klarer Plan.</h3>
+          <p>Live, kompakt und ehrlich: wie es am Schweizer Arbeitsmarkt aussieht und was du als Nächstes tust.</p>
+          <ul><li>Arbeitsmarkt und Chancen nach Branche</li><li>Bewerbungstipps vom Recruiter</li><li>Checkliste für dein weiteres Vorgehen</li></ul>
+          <div class="when">Nächster Termin: <span data-date="short">Di., 22. Dezember · 19:00 Uhr</span></div>
+          <a class="btn btn-gold" href="#anmeldung" style="justify-self:start">Platz sichern <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+        <article class="offer dark reveal">
+          <div class="tag"><span>02 / Danach</span><span>Persönlich</span></div>
+          <h3>Dein persönlicher Schweiz-Fahrplan.</h3>
+          <p>Wenn du nach dem Webinar weitergehen willst, schauen wir gemeinsam auf deine Situation und zeigen dir, wie dein Weg aussehen kann.</p>
+          <ul><li>Deine Chancen mit deinem Beruf</li><li>Realistische Rechnung: Lohn, Kosten, was übrig bleibt</li><li>Begleitung bis zum Start, wenn du sie willst</li></ul>
+          <a class="btn btn-ghost" href="../90tage.html">Begleitung ansehen ↗</a>
+        </article>
       </div>
-      <div class="sec-cta reveal"><a class="btn btn-gold" href="#anmeldung" data-cta="einwaende">Mach den ersten Schritt <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -847,14 +667,13 @@ a.inline { color: var(--gold-hi); }
     <div class="wrap split">
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span>Anmeldung</span>
-        <h2 class="h2">Sichere dir deinen kostenlosen Platz.</h2>
-        <p class="intro">Du musst noch keinen Auswanderungsplan haben. Der erste Schritt ist nur, deine Möglichkeiten kennenzulernen.</p>
-        <ul class="safe dark-safe"><li>Kostenlos</li><li>Unverbindlich</li><li>Keine Verpflichtung zur Auswanderung</li><li>Kein Verkaufsgespräch im Webinar</li></ul>
+        <h2 class="h2">Sichere dir deinen Platz.</h2>
+        <p class="intro">Vorname und E-Mail reichen. Den Zoom-Link bekommst du per E-Mail, dazu eine Erinnerung am Tag selbst.</p>
         <div class="agenda">
-          <div><span data-t="0">19:00</span><p>Was ist deine Arbeit in der Schweiz wert?</p></div>
-          <div><span data-t="15">19:15</span><p>Was am Ende übrig bleibt: die ehrliche Rechnung</p></div>
-          <div><span data-t="30">19:30</span><p>Woran es meistens scheitert, mit Recruiter</p></div>
-          <div><span data-t="45">19:45</span><p>Unsere Geschichte und dein nächster Schritt</p></div>
+          <div><span data-t="0">19:00</span><p>Arbeitsmarkt Schweiz: Lagebild</p></div>
+          <div><span data-t="15">19:15</span><p>Deine Chancen nach Branche und Kanton</p></div>
+          <div><span data-t="30">19:30</span><p>Bewerben nach Schweizer Art, mit Recruiter</p></div>
+          <div><span data-t="45">19:45</span><p>Dein Plan für die nächsten 90 Tage</p></div>
           <div><span data-t="60">20:00</span><p>Fragerunde</p></div>
         </div>
       </div>
@@ -862,13 +681,13 @@ a.inline { color: var(--gold-hi); }
         <form id="signupForm" novalidate>
           <div class="two">
             <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
-            <div class="field"><label for="f-tel">Handynummer <span style="color:var(--dim)">(für die Erinnerung)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" placeholder="+49 …" /></div>
+            <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
-          <div class="field"><label for="f-mail">E-Mail <span style="color:var(--dim)">(dahin schicken wir den Zoom-Link)</span></label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
-          <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Schickt mir die Zugangsdaten und Erinnerungen zum Webinar. Meine Handynummer nutzt ihr nur für Erinnerungen und Fragen rund ums Webinar, nicht für Werbeanrufe. Abmeldung jederzeit, Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
+          <div class="field"><label for="f-tel">Telefon / WhatsApp <span style="color:var(--dim)">(optional, für den kurzen Technik-Check vorab)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" /></div>
+          <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ich möchte die Zugangsdaten und Erinnerungen zum Webinar per E-Mail erhalten. Abmeldung jederzeit möglich. Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="formErr" role="alert"></p>
-          <button class="btn btn-gold" type="submit">Jetzt kostenlosen Platz sichern <span class="arr" aria-hidden="true">→</span></button>
+          <button class="btn btn-gold" type="submit">Kostenlos anmelden <span class="arr" aria-hidden="true">→</span></button>
         </form>
         <div class="form-done" id="formDone" hidden>
           <div class="ok" aria-hidden="true">✓</div>
@@ -891,12 +710,11 @@ a.inline { color: var(--gold-hi); }
         <h2 class="h2">Gut zu wissen.</h2>
       </div>
       <div class="faq reveal">
-        <details><summary>Kostet das Webinar etwas?</summary><p>Nein. Das Webinar ist kostenlos und unverbindlich. Es gibt keinen Verkaufspitch. Wer danach mehr über seine persönliche Situation wissen will, kann ein kostenloses Perspektivgespräch mit uns vereinbaren, muss aber nicht.</p></details>
-        <details><summary>Muss ich schon entschlossen sein, auszuwandern?</summary><p>Nein. Viele Teilnehmer spielen erst mit dem Gedanken. Das Webinar hilft dir herauszufinden, ob dieser Weg für dich überhaupt Sinn ergibt.</p></details>
+        <details><summary>Kostet das Webinar etwas?</summary><p>Nein. Das Webinar ist kostenlos und unverbindlich. Am Ende stellen wir kurz unser Begleitprogramm vor, du entscheidest selbst, ob es für dich passt.</p></details>
         <details><summary>Wie nehme ich teil?</summary><p>Über Zoom im Browser oder in der App. Den Link bekommst du nach der Anmeldung per E-Mail. Kamera und Mikrofon kannst du ausgeschaltet lassen, Fragen gehen auch per Chat.</p></details>
-        <details><summary>Für wen ist das Webinar gedacht?</summary><p>Für Menschen aus Deutschland und Österreich, die mehr aus ihrem Leben machen wollen, egal ob die Idee noch frisch ist oder die Bewerbungen schon laufen.</p></details>
+        <details><summary>Für wen ist das Webinar gedacht?</summary><p>Für alle, die über einen Umzug in die Schweiz nachdenken, egal ob die Idee noch frisch ist oder die Bewerbungen schon laufen. Der Fokus liegt auf Personen aus Deutschland, Österreich und anderen EU/EFTA-Ländern.</p></details>
         <details><summary>Gibt es eine Aufzeichnung?</summary><p>Plane am besten live teilzunehmen, nur dann kannst du Fragen stellen. Ob es eine Aufzeichnung gibt, sagen wir dir in der Bestätigungs-E-Mail.</p></details>
-        <details><summary>Bekomme ich durch das Webinar einen Job?</summary><p>Eine Stelle garantieren kann seriöserweise niemand. Du bekommst einen ehrlichen Überblick über deine Chancen und konkrete Tipps vom Recruiter, und auf Wunsch begleiten wir dich weiter.</p></details>
+        <details><summary>Hilft mir das Webinar bei der Jobsuche?</summary><p>Ja. Du bekommst einen ehrlichen Überblick über deine Chancen und konkrete Tipps vom Recruiter für deine Bewerbung. Eine Stelle garantieren kann seriöserweise niemand, aber du gehst mit einem klaren Plan raus und auf Wunsch begleiten wir dich weiter.</p></details>
       </div>
     </div>
   </section>
@@ -904,15 +722,12 @@ a.inline { color: var(--gold-hi); }
   <section class="final">
     <div class="wrap">
       <span class="eyebrow"><span class="dot"></span>Live am <span data-date="short">Di., 22. Dezember · 19:00 Uhr</span></span>
-      <h2 class="h2">Du musst heute nicht entscheiden, ob du auswanderst. <span class="gold">Aber du kannst herausfinden, was möglich ist.</span></h2>
-      <p>Eine Stunde, die dir viele Wochen Recherche erspart. Kostenlos, unverbindlich, ohne Verpflichtung.</p>
-      <a class="btn btn-gold" href="#anmeldung" data-cta="final">Jetzt kostenlosen Platz sichern <span class="arr" aria-hidden="true">→</span></a>
+      <h2 class="h2">Dein Neustart beginnt mit einem Plan. <span class="gold">Wir zeigen dir den ersten Schritt.</span></h2>
+      <p>Eine Stunde, die dir viele Wochen Recherche erspart.</p>
+      <a class="btn btn-gold" href="#anmeldung">Kostenlos Platz sichern <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
-
-<!-- Dauerhafter CTA auf dem Handy -->
-<div class="mcta" id="mcta" aria-hidden="true"><span><b>Gratis Livewebinar</b><small data-date="short">Di., 22. Dezember · 19:00 Uhr</small></span><a class="btn btn-gold btn-sm" href="#anmeldung" data-cta="mobil" tabindex="-1">Platz sichern <span class="arr" aria-hidden="true">→</span></a></div>
 
 <footer>
   <div class="wrap">
@@ -1138,49 +953,13 @@ a.inline { color: var(--gold-hi); }
   if (reduce) { window.addEventListener("scroll", function () { requestAnimationFrame(draw); }, { passive: true }); }
 
 
-  /* Messpunkte: geht an Umami/Meta, sobald diese auf der Seite eingebunden sind */
-  function track(name, data) {
-    try { if (window.umami && umami.track) umami.track(name, data); } catch (e) {}
-    try { if (window.fbq) fbq("trackCustom", name, data || {}); } catch (e) {}
-  }
-  document.querySelectorAll("[data-cta]").forEach(function (a) { a.addEventListener("click", function () { track("cta-klick", { stelle: a.dataset.cta, thema: thema || "standard" }); }); });
-
-  /* Message Match: Einstieg je nach Anzeige (?thema=…) */
-  var thema = "";
-  try { thema = (new URLSearchParams(location.search).get("thema") || "").toLowerCase().replace(/[^a-z0-9-]/g, ""); } catch (e) {}
-  var V = (W.varianten || {})[thema];
-  if (V) {
-    document.querySelectorAll("[data-mm]").forEach(function (el) { if (V[el.dataset.mm]) el.textContent = V[el.dataset.mm]; });
-  } else { thema = ""; }
-
-  /* Einladungsvideo (VSL) */
+  /* Video */
   if (W.video) {
-    var mv = document.getElementById("mainVideo"), snd = document.getElementById("vidSound");
+    var mv = document.getElementById("mainVideo");
     if (W.videoPoster) mv.poster = W.videoPoster;
-    if (W.videoCaptions) { var tr = document.createElement("track"); tr.kind = "captions"; tr.srclang = "de"; tr.label = "Deutsch"; tr.src = W.videoCaptions; tr.default = true; mv.appendChild(tr); }
     mv.src = W.video;
-    mv.addEventListener("loadedmetadata", function () { if (mv.videoHeight > mv.videoWidth) document.getElementById("vidFrame").classList.add("portrait"); });
-    document.getElementById("vidBlock").hidden = false;
-    document.getElementById("sumEyebrow").textContent = "Keine Zeit für das Video?";
-    document.getElementById("sumTitle").textContent = "Hier ist das Wichtigste auf einen Blick.";
-    var started = false, marks = {};
-    mv.addEventListener("play", function () { if (!started) { started = true; track("video-start", { stumm: mv.muted }); } });
-    mv.addEventListener("timeupdate", function () {
-      if (!mv.duration) return;
-      [25, 50, 75, 95].forEach(function (q) { if (!marks[q] && mv.currentTime / mv.duration * 100 >= q) { marks[q] = 1; track("video-" + q); } });
-    });
-    mv.addEventListener("volumechange", function () { if (!mv.muted && !userSound) { userSound = true; snd.hidden = true; track("video-ton-an"); } });
-    snd.addEventListener("click", function () { mv.muted = false; mv.currentTime = 0; var pp = mv.play(); if (pp && pp.catch) pp.catch(function () {}); });
-    if (W.videoAutoplayMuted && !reduce && "IntersectionObserver" in window) {
-      var auto = true, ioPaused = false, userSound = false;
-      mv.addEventListener("pause", function () { if (!ioPaused && !mv.ended) auto = false; });
-      mv.addEventListener("play", function () { ioPaused = false; });
-      new IntersectionObserver(function (es) {
-        if (!auto) return;
-        if (es[0].isIntersecting) { if (mv.paused) { if (!userSound) { mv.muted = true; snd.hidden = false; } var pp = mv.play(); if (pp && pp.catch) pp.catch(function () {}); } }
-        else if (!mv.paused) { ioPaused = true; mv.pause(); }
-      }, { threshold: 0.5 }).observe(mv);
-    }
+    mv.addEventListener("loadedmetadata", function () { if (mv.videoHeight > mv.videoWidth) mv.parentNode.classList.add("portrait"); });
+    document.getElementById("video").hidden = false;
   }
 
   /* Kundengeschichten */
@@ -1194,56 +973,44 @@ a.inline { color: var(--gold-hi); }
     document.getElementById("geschichten").hidden = false;
   }
 
-  /* Schweiz-Potenzial-Check: Kaufmotiv, Entscheidungsstand, was zurückhält.
-     CHECK_STUFE = Lead-Segment (Hot/Warm/Cold/Ausgewandert) + Motiv, CHECK_ANTWORTEN = alle Antworten. */
+  /* Selbstcheck */
   var Q = [
-    { q: "Was würdest du aktuell am liebsten in deinem Leben verändern?", k: "Motiv", a: ["Meine finanzielle Situation", "Meine berufliche Perspektive", "Meine Lebensqualität", "Meine persönliche Freiheit", "Die Zukunft meiner Familie"] },
-    { q: "Hast du schon einmal über eine Auswanderung nachgedacht?", k: "Stand", a: ["Ja, sehr konkret", "Ja, aber ich bin noch unsicher", "Gelegentlich", "Bisher noch nicht wirklich", "Ich lebe schon in der Schweiz"] },
-    { q: "Was hält dich aktuell am meisten zurück?", k: "Hürde", a: ["Fehlende Informationen", "Finanzielle Unsicherheit", "Job- und Wohnungssuche", "Familie und soziales Umfeld", "Angst vor einer falschen Entscheidung"] }
+    { q: "Wie konkret ist dein Plan, in die Schweiz zu gehen?", a: ["Erst mal nur eine Idee", "Ich informiere mich gerade", "Ich will innerhalb eines Jahres gehen", "Ich bewerbe mich schon"] },
+    { q: "Weisst du, ob dein Beruf in der Schweiz gefragt ist?", a: ["Keine Ahnung", "Ich vermute es", "Ich habe Stellen gefunden", "Ja, ich hatte schon Gespräche"] },
+    { q: "Wie sieht deine Bewerbung aus?", a: ["Gibt es noch nicht", "Deutscher Lebenslauf", "Schon auf die Schweiz angepasst", "Komplettes Dossier mit Zeugnissen"] },
+    { q: "Kennst du die Schritte nach der Zusage?", a: ["Nein", "Grob: Wohnung und Anmeldung", "Bewilligung, Krankenkasse, Gemeinde", "Ja, mit Zeitplan"] },
+    { q: "Was hält dich gerade am meisten auf?", a: ["Ich weiss nicht, wo anfangen", "Mir fehlen verlässliche Infos", "Ich bekomme keine Antworten auf Bewerbungen", "Eigentlich nur noch der letzte Schritt"] }
   ];
-  var SEG = ["Hot", "Warm", "Cold", "Cold", "Ausgewandert"];
-  var MOTIV_TXT = [
-    "Du willst, dass sich deine Arbeit finanziell mehr lohnt. Im Webinar rechnen wir ehrlich vor, was dir in der Schweiz am Monatsende bleiben kann.",
-    "Du willst beruflich weiterkommen. Im Webinar siehst du, wo dein Beruf in der Schweiz gefragt ist und was ein Recruiter von dir erwartet.",
-    "Dir geht es um Lebensqualität. Im Webinar erzählen wir, wie sich der Alltag in der Schweiz wirklich anfühlt, mit allen Vor- und Nachteilen.",
-    "Dir ist Selbstbestimmung wichtig. Im Webinar geht es genau darum: deine Zukunft selbst in die Hand zu nehmen, statt auf bessere Zeiten zu warten.",
-    "Dir geht es um deine Familie. Im Webinar zeigen wir, worauf Familien beim Schritt in die Schweiz achten sollten."
+  var R = [
+    { lvl: "Etappe 1 · Lagebild", t: "Du stehst am Anfang.", p: "Das ist der beste Zeitpunkt für einen ehrlichen Überblick. Im Webinar siehst du, ob und wo dein Beruf in der Schweiz gesucht wird, bevor du Zeit in die falschen Bewerbungen steckst." },
+    { lvl: "Etappe 2 · Chancen", t: "Die Richtung stimmt.", p: "Du hast dich schon informiert. Jetzt geht es darum, wo deine Chancen am grössten sind: welche Kantone, welche Branchen, welche Arbeitgeber." },
+    { lvl: "Etappe 3 · Bewerbung", t: "Du bist mittendrin.", p: "Jetzt entscheidet die Bewerbung. Der Recruiter im Webinar zeigt dir, warum Bewerbungen aus Deutschland oft unbeantwortet bleiben und was du sofort ändern kannst." },
+    { lvl: "Etappe 4 · Dein Plan", t: "Fast startklar.", p: "Dir fehlt nur noch der letzte Schritt. Im Webinar gehen wir die Reihenfolge nach der Zusage durch, damit du bei Bewilligung, Wohnung und Anmeldung keine Zeit verlierst." }
   ];
-  var HUERDE_TXT = [
-    "Und weil dir verlässliche Informationen fehlen: Genau die bekommst du dort, kompakt in einer Stunde.",
-    "Und weil dich die Finanzen verunsichern: Wir rechnen Beispiele transparent durch.",
-    "Und weil Job und Wohnung die grössten Fragezeichen sind: Wir zeigen dir die richtige Reihenfolge.",
-    "Und weil Familie und Freunde eine Rolle spielen: Du hörst, wie andere das gelöst haben, und lernst eine Community kennen, die dich auffängt.",
-    "Und weil du Angst vor einer falschen Entscheidung hast: Du musst nichts entscheiden. Erst einmal geht es nur um ein klares Bild."
-  ];
-  var quiz = document.getElementById("quiz"), qi = 0, answers = [], picks = [], checkResult = null;
+  var quiz = document.getElementById("quiz"), qi = 0, score = 0, answers = [], checkResult = null;
   function startView() {
-    quiz.innerHTML = '<div class="check-start"><span class="eyebrow">3 Fragen · 30 Sekunden · freiwillig</span><p>Es gibt kein Richtig oder Falsch. Antworte einfach aus dem Bauch heraus.</p><button class="btn btn-gold" type="button" id="qStart">Check starten <span class="arr" aria-hidden="true">→</span></button></div>';
-    document.getElementById("qStart").onclick = function () { qi = 0; answers = []; picks = []; track("check-start"); question(); };
+    quiz.innerHTML = '<div class="check-start"><span class="eyebrow">5 Fragen · 60 Sekunden · anonym</span><p>Antworte nach dem, was du heute schon gemacht hast, nicht nach dem, was du vorhast. Es gibt kein Richtig oder Falsch.</p><button class="btn btn-gold" type="button" id="qStart">Check starten <span class="arr" aria-hidden="true">→</span></button></div>';
+    document.getElementById("qStart").onclick = function () { qi = 0; score = 0; answers = []; question(); };
   }
   function question() {
     var q = Q[qi];
-    quiz.innerHTML = '<div><div class="check-head"><span>Frage ' + (qi + 1) + ' / ' + Q.length + '</span>' + (qi > 0 ? '<button type="button" class="check-back" id="qBack">← Zurück</button>' : '<span>Schweiz-Potenzial</span>') + '</div><div class="check-bar"><i style="width:' + (qi / Q.length * 100) + '%"></i></div><p class="check-q">' + q.q + '</p><div class="check-opts">' +
-      q.a.map(function (a, i) { return '<button type="button" data-v="' + i + '"' + (picks[qi] === i ? ' aria-pressed="true"' : '') + '>' + a + '</button>'; }).join("") + '</div></div>';
+    quiz.innerHTML = '<div><div class="check-head"><span>Frage ' + (qi + 1) + ' / ' + Q.length + '</span><span>Schweiz-Potenzial</span></div><div class="check-bar"><i style="width:' + (qi / Q.length * 100) + '%"></i></div><p class="check-q">' + q.q + '</p><div class="check-opts">' +
+      q.a.map(function (a, i) { return '<button type="button" data-v="' + i + '">' + a + '</button>'; }).join("") + '</div></div>';
     quiz.querySelectorAll("[data-v]").forEach(function (b) {
-      b.onclick = function () { picks[qi] = +b.dataset.v; answers[qi] = q.k + ": " + q.a[+b.dataset.v]; qi++; qi < Q.length ? question() : result(); };
+      b.onclick = function () { score += +b.dataset.v; answers.push(q.q + " " + q.a[+b.dataset.v]); qi++; qi < Q.length ? question() : result(); };
     });
-    var back = document.getElementById("qBack"); if (back) back.onclick = function () { qi--; question(); };
     var first = quiz.querySelector("[data-v]"); if (first) first.focus({ preventScroll: true });
   }
   function result() {
-    var seg = SEG[picks[1]], motiv = Q[0].a[picks[0]];
-    var title = seg === "Ausgewandert" ? "Du bist schon da." : seg === "Hot" ? "Du bist bereit für den nächsten Schritt." : seg === "Warm" ? "Der Gedanke lässt dich nicht los." : "Schön, dass du neugierig bist.";
-    var txt = seg === "Ausgewandert" ? "Dann bist du in unserer Community genau richtig, und im Webinar kannst du deine Erfahrungen teilen." : MOTIV_TXT[picks[0]] + " " + HUERDE_TXT[picks[2]];
-    checkResult = { stufe: seg + " · " + motiv, antworten: answers.join(" | ") };
+    var r = R[Math.min(3, Math.floor(score / 15 * 4))];
+    checkResult = { stufe: r.lvl, antworten: answers.join(" | ") };
     store.set("lp-check", JSON.stringify(checkResult));
-    track("check-fertig", { segment: seg });
-    document.querySelectorAll("[data-check-note]").forEach(function (el) { el.textContent = "Deine Antworten aus dem Check werden mit der Anmeldung übernommen, damit wir wissen, worum es dir geht."; el.hidden = false; });
-    quiz.innerHTML = '<div class="check-result"><div class="check-bar"><i style="width:100%"></i></div><span class="lvl">Dein Schwerpunkt: ' + esc(motiv) + '</span><h3>' + title + '</h3><p>' + txt + '</p><p style="font-size:13px;color:var(--dim)">Das ist keine Eignungsprüfung, sondern eine erste Orientierung.</p><div class="row"><a class="btn btn-gold" href="#anmeldung" data-cta="check">Lass uns deine Möglichkeiten entdecken <span class="arr" aria-hidden="true">→</span></a><button class="btn btn-ghost" type="button" id="qAgain">Nochmal</button></div></div>';
+    document.querySelectorAll("[data-check-note]").forEach(function (el) { el.textContent = "Dein Check-Ergebnis (" + r.lvl + ") wird mit deiner Anmeldung übernommen."; el.hidden = false; });
+    quiz.innerHTML = '<div class="check-result"><div class="check-bar"><i style="width:100%"></i></div><span class="lvl">' + r.lvl + '</span><h3>' + r.t + '</h3><p>' + r.p + '</p><div class="row"><a class="btn btn-gold" href="#anmeldung">Platz im Webinar sichern <span class="arr" aria-hidden="true">→</span></a><button class="btn btn-ghost" type="button" id="qAgain">Nochmal</button></div></div>';
     document.getElementById("qAgain").onclick = startView;
   }
   startView();
-  try { var prev = JSON.parse(store.get("lp-check") || "null"); if (prev) { checkResult = prev; document.querySelectorAll("[data-check-note]").forEach(function (el) { el.textContent = "Deine Antworten aus dem Check werden mit der Anmeldung übernommen, damit wir wissen, worum es dir geht."; el.hidden = false; }); } } catch (e) {}
+  try { var prev = JSON.parse(store.get("lp-check") || "null"); if (prev) { checkResult = prev; document.querySelectorAll("[data-check-note]").forEach(function (el) { el.textContent = "Dein Check-Ergebnis (" + prev.stufe + ") wird mit deiner Anmeldung übernommen."; el.hidden = false; }); } } catch (e) {}
 
   /* Anmeldung: gemeinsame Logik für Seitenformular und Popup */
   var signed = false;
@@ -1272,11 +1039,10 @@ a.inline { color: var(--gold-hi); }
         console.info("Testmodus: WEBINAR.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); done(); return;
       }
       var fd = new FormData(f); fd.append("email_address_check", ""); fd.append("locale", "de");
-      var src = [f.id === "xpForm" ? "exit-popup" : "", thema ? "thema-" + thema : ""].filter(Boolean).join("|");
-      if (src) fd.append("SOURCE", src);
+      if (f.id === "xpForm") fd.append("SOURCE", "exit-popup");
       var ck = checkResult; if (!ck) { try { ck = JSON.parse(store.get("lp-check") || "null"); } catch (e2) {} }
       if (ck) { fd.append("CHECK_STUFE", ck.stufe); fd.append("CHECK_ANTWORTEN", ck.antworten); }
-      fetch(W.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(function () { track("anmeldung", { form: f.id, thema: thema || "standard" }); done(); }).catch(function () {
+      fetch(W.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(done).catch(function () {
         btn.disabled = false; errEl.textContent = "Die Anmeldung hat nicht geklappt. Bitte versuch es in einer Minute nochmal.";
       });
     });
@@ -1307,14 +1073,6 @@ a.inline { color: var(--gold-hi); }
     toast.classList.toggle("show", show);
   }
   window.addEventListener("scroll", maybeToast, { passive: true });
-  /* Handy: dauerhafte CTA-Leiste, sobald der Hero vorbei ist und solange das Formular nicht sichtbar ist */
-  var mcta = document.getElementById("mcta");
-  function onMcta() {
-    var a = document.getElementById("anmeldung").getBoundingClientRect();
-    var formVisible = a.top < window.innerHeight && a.bottom > 0;
-    mcta.classList.toggle("show", window.scrollY > window.innerHeight * 0.7 && !formVisible && !signed);
-  }
-  window.addEventListener("scroll", onMcta, { passive: true }); onMcta();
   document.getElementById("toastX").onclick = hideToast;
   document.getElementById("toastNo").onclick = hideToast;
   document.getElementById("toastGo").addEventListener("click", function () { toast.classList.remove("show"); });
