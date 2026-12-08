@@ -376,7 +376,7 @@ footer a:hover { color: var(--text); }
     if (phase === "gedanke") document.getElementById("webinar").hidden = true;
     track("danke-phase", { phase: phase });
   }
-  if (NEXT[pre]) { showNext(pre); return; } // Phase kam schon aus dem Potenzial-Check mit dem Formular
+  if (NEXT[pre]) { showNext(pre); return; } // Phase kommt seit 08.12. immer mit dem Anmeldeformular; Frage unten nur noch als Fallback
   if (!email) { survey.hidden = true; return; }
   document.getElementById("skip").addEventListener("click", function () { survey.hidden = true; });
   survey.querySelectorAll(".opt").forEach(function (b) {

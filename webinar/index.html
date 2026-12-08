@@ -438,6 +438,18 @@ html:has(.xp[open]) { overflow: hidden; }
   .xp .field label { font-size: 13px; }
 }
 @keyframes xpUp { from { transform: translateY(100%); } }
+
+/* Pflichtfrage Phase im Anmeldeformular */
+.phase-pick { border: 0; padding: 0; margin: 0; min-width: 0; }
+.phase-pick legend { font-size: 14px; color: var(--muted); padding: 0; margin-bottom: 8px; }
+.phase-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phase-opts label { position: relative; display: flex; align-items: center; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--ink); color: var(--text); font-size: 14px; line-height: 1.3; cursor: pointer; transition: border-color .15s, background .15s; }
+.phase-opts label:hover { border-color: rgba(203,166,92,.6); }
+.phase-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.phase-opts label:has(input:checked) { border-color: var(--gold); background: rgba(203,166,92,.14); box-shadow: 0 0 0 3px rgba(203,166,92,.18); }
+.phase-opts label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.phase-pick.err .phase-opts label { border-color: #d9826b; }
+@media (max-width: 380px) { .phase-opts { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -684,6 +696,7 @@ html:has(.xp[open]) { overflow: hidden; }
             <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
           <div class="field"><label for="f-tel">Telefon / WhatsApp <span style="color:var(--dim)">(optional, für den kurzen Technik-Check vorab)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" /></div>
+          <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? <span style="color:var(--dim)">(1 Klick)</span></legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ich möchte die Zugangsdaten und Erinnerungen zum Webinar per E-Mail erhalten. Abmeldung jederzeit möglich. Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="formErr" role="alert"></p>
@@ -761,6 +774,7 @@ html:has(.xp[open]) { overflow: hidden; }
             <div class="field"><label for="xp-name">Vorname</label><input id="xp-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="xp-mail">E-Mail</label><input id="xp-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
+          <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? </legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <label class="consent" for="xp-ok"><input id="xp-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Schickt mir die Zugangsdaten und Erinnerungen per E-Mail. Abmeldung jederzeit, siehe <a href="../datenschutz.html">Datenschutz</a>.</span></label>
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="xpErr" role="alert"></p>
@@ -1026,11 +1040,15 @@ html:has(.xp[open]) { overflow: hidden; }
     hideToast();
   }
   function wireForm(f, errEl) {
+    f.addEventListener("change", function (e) { if (e.target.name === "phase") { f.querySelector("[data-phase-pick]").classList.remove("err"); if (errEl.textContent.indexOf("wo du gerade stehst") > -1) errEl.textContent = ""; } });
     f.addEventListener("submit", function (e) {
       e.preventDefault(); errEl.textContent = "";
       var name = f.VORNAME.value.trim(), mail = f.EMAIL.value.trim();
       if (!name) { errEl.textContent = "Bitte gib deinen Vornamen ein."; f.VORNAME.focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { errEl.textContent = "Bitte prüfe deine E-Mail-Adresse."; f.EMAIL.focus(); return; }
+      var pick = f.querySelector("input[name=phase]:checked"), pp = f.querySelector("[data-phase-pick]");
+      if (!pick) { pp.classList.add("err"); errEl.textContent = "Bitte wähl kurz aus, wo du gerade stehst."; return; }
+      pp.classList.remove("err");
       if (!f.OPT_IN.checked) { errEl.textContent = "Bitte bestätige, dass wir dir die Zugangsdaten per E-Mail schicken dürfen."; return; }
       var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
       var done = function () { markSigned(name, mail); };
@@ -1038,10 +1056,12 @@ html:has(.xp[open]) { overflow: hidden; }
         if (/lebenplus-community\.ch$/.test(location.hostname)) { btn.disabled = false; errEl.textContent = "Die Anmeldung ist gerade nicht möglich. Bitte schreib uns an team@lebenplus-consulting.ch."; return; }
         console.info("Testmodus: WEBINAR.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); done(); return;
       }
-      var fd = new FormData(f); fd.append("email_address_check", ""); fd.append("locale", "de");
+      var fd = new FormData(f); fd.delete("phase"); fd.append("email_address_check", ""); fd.append("locale", "de");
       if (f.id === "xpForm") fd.append("SOURCE", "exit-popup");
       var ck = checkResult; if (!ck) { try { ck = JSON.parse(store.get("lp-check") || "null"); } catch (e2) {} }
-      if (ck) { fd.append("CHECK_STUFE", ck.stufe); fd.append("CHECK_ANTWORTEN", ck.antworten); }
+      // Phase (planung/gedanke/neugierig/ausgewandert) steht immer vorne in CHECK_STUFE, danach ggf. das Check-Ergebnis
+      fd.append("CHECK_STUFE", "Phase: " + pick.value + (ck ? " · " + ck.stufe : ""));
+      if (ck) fd.append("CHECK_ANTWORTEN", ck.antworten);
       fetch(W.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(done).catch(function () {
         btn.disabled = false; errEl.textContent = "Die Anmeldung hat nicht geklappt. Bitte versuch es in einer Minute nochmal.";
       });

@@ -427,6 +427,18 @@ a.inline { color: var(--gold-hi); }
 .entry i { font-style: normal; font-weight: 600; color: #8a6420; margin-top: 6px; }
 .c-hero .safe { margin-top: -6px; }
 .c-hero h1 { font-size: clamp(38px, 4.8vw, 66px); }
+
+/* Pflichtfrage Phase im Anmeldeformular */
+.phase-pick { border: 0; padding: 0; margin: 0; min-width: 0; }
+.phase-pick legend { font-size: 14px; color: var(--muted); padding: 0; margin-bottom: 8px; }
+.phase-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phase-opts label { position: relative; display: flex; align-items: center; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--ink); color: var(--text); font-size: 14px; line-height: 1.3; cursor: pointer; transition: border-color .15s, background .15s; }
+.phase-opts label:hover { border-color: rgba(203,166,92,.6); }
+.phase-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.phase-opts label:has(input:checked) { border-color: var(--gold); background: rgba(203,166,92,.14); box-shadow: 0 0 0 3px rgba(203,166,92,.18); }
+.phase-opts label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.phase-pick.err .phase-opts label { border-color: #d9826b; }
+@media (max-width: 380px) { .phase-opts { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -466,11 +478,11 @@ a.inline { color: var(--gold-hi); }
         <span class="tag">Kostenlos · Dein erster Schritt</span>
         <h2>Starte deinen persönlichen Schweiz-Fahrplan</h2>
         <p class="sub">Unser Guide mit 20 Seiten: 90-Tage-Plan, ehrliche Lohnrechnung, Bewerben nach Schweizer Art und eine Checkliste zum Abhaken. Dazu dein Zugang zur Community. Sofort und kostenlos.</p>
-        <p class="check-note" id="phaseNote" hidden></p>
         <form id="lpform" novalidate>
           <div class="field"><label for="fn">Vorname</label><input id="fn" name="firstname" type="text" placeholder="Dein Vorname" autocomplete="given-name" /></div>
           <div class="field"><label for="ph">Handynummer <span style="color:var(--dim)">(mit +49)</span></label><input id="ph" name="phone" type="tel" inputmode="tel" placeholder="+49 151 23456789" required autocomplete="tel" /></div>
           <div class="field"><label for="em">E-Mail <span style="color:var(--dim)">(dahin kommt dein Fahrplan)</span></label><input id="em" name="email" type="email" placeholder="deine@email.ch" required autocomplete="email" /></div>
+          <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? <span style="color:var(--dim)">(1 Klick)</span></legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <label class="consent" for="waok"><input id="waok" name="whatsapp_ok" type="checkbox" value="1" /><span>Ja, Lebenplus darf mich unter dieser Nummer per WhatsApp kontaktieren (z. B. Webinar-Erinnerungen und Terminabsprachen). Freiwillig, jederzeit mit „STOP“ widerrufbar. Keine Werbeanrufe.</span></label>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="form-err" id="lpmsg" role="alert"></p>
@@ -776,13 +788,15 @@ a.inline { color: var(--gold-hi); }
     quiz.querySelectorAll("[data-v]").forEach(function (b) { b.onclick = function () { picks[qi] = +b.dataset.v; qi++; qi < 3 ? qShow() : qDone(); }; });
     var bk = document.getElementById("qBack"); if (bk) bk.onclick = function () { qi--; qShow(); };
   }
+  function prePick(v) { var r = document.querySelector('#lpform input[name=phase][value="' + v + '"]'); if (r) r.checked = true; }
+  if (phase) setTimeout(function () { prePick(phase); }, 0);
   function qDone() {
     phase = PH[picks[1]]; try { sessionStorage.setItem("lp-phase", phase); } catch (e) {}
     track("check-fertig", { phase: phase });
     var motiv = Q[0].a[picks[0]], h = Q[2].a[picks[2]];
     var t = phase === "ausgewandert" ? "Du bist schon da." : phase === "planung" ? "Du bist bereit für den nächsten Schritt." : phase === "gedanke" ? "Der Gedanke lässt dich nicht los." : "Schön, dass du neugierig bist.";
     var p = phase === "ausgewandert" ? "Dann ist unsere Community genau richtig für dich: Austausch, Kontakte und Treffen vor Ort." : "Dir geht es um <b>" + escq(motiv.replace("Meine ", "deine ").replace("Die Zukunft meiner", "die Zukunft deiner")) + "</b>, und dich hält vor allem <b>" + escq(h) + "</b> zurück. Genau dafür ist der Schweiz-Fahrplan da: ehrliche Zahlen, die richtige Reihenfolge und Menschen, die den Weg kennen.";
-    var note = document.getElementById("phaseNote"); note.textContent = "Deine Antwort aus dem Check wird übernommen, damit wir dir passende Infos schicken."; note.hidden = false;
+    prePick(phase);
     quiz.innerHTML = '<div class="check-result"><div class="check-bar"><i style="width:100%"></i></div><span class="lvl">Dein Schwerpunkt: ' + escq(motiv) + '</span><h3>' + t + '</h3><p>' + p + '</p><p style="font-size:13px;color:var(--dim)">Keine Eignungsprüfung, sondern eine erste Orientierung.</p><div class="row"><a class="btn btn-gold" href="#freebie-form" data-cta="check">Lass uns deine Möglichkeiten entdecken <span class="arr" aria-hidden="true">→</span></a><button class="btn btn-ghost" type="button" id="qAgain">Nochmal</button></div></div>';
     document.getElementById("qAgain").onclick = qStart;
   }
@@ -818,12 +832,16 @@ a.inline { color: var(--gold-hi); }
   /* Anmeldung → Brevo-Formular, danach Danke-Seite */
   var form = document.getElementById("lpform"), msg = document.getElementById("lpmsg");
   if (!LP.formEndpoint) document.getElementById("testNote").hidden = false;
+  form.addEventListener("change", function (e) { if (e.target.name === "phase") { form.querySelector("[data-phase-pick]").classList.remove("err"); if (msg.textContent.indexOf("wo du gerade stehst") > -1) msg.textContent = ""; try { sessionStorage.setItem("lp-phase", e.target.value); } catch (x) {} } });
   form.addEventListener("submit", function (e) {
     e.preventDefault(); msg.textContent = "";
     if (form.company.value) return; // Spam-Falle
     var mail = form.email.value.trim(), name = form.firstname.value.trim(), tel = form.phone.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { msg.textContent = "Bitte prüfe deine E-Mail-Adresse."; form.email.focus(); return; }
     if (!/^\+[1-9]\d{7,14}$/.test(tel)) { msg.textContent = "Bitte gib deine Telefonnummer mit Ländervorwahl an, z. B. +49 151 23456789."; form.phone.focus(); return; }
+    var pick = form.querySelector("input[name=phase]:checked"), pp = form.querySelector("[data-phase-pick]");
+    if (!pick) { pp.classList.add("err"); msg.textContent = "Bitte wähl kurz aus, wo du gerade stehst."; pp.scrollIntoView({ block: "center" }); return; }
+    pp.classList.remove("err"); phase = pick.value;
     var btn = form.querySelector("button[type=submit]"), old = btn.innerHTML;
     btn.disabled = true; btn.textContent = "Wird gesendet …";
     var next = function () { track("anmeldung", { thema: thema || "standard", phase: phase || "" }); location.href = "danke.html?e=" + encodeURIComponent(mail) + "&n=" + encodeURIComponent(name) + (phase ? "&p=" + phase : ""); };
@@ -835,7 +853,7 @@ a.inline { color: var(--gold-hi); }
     fd.append("EMAIL", mail); fd.append("VORNAME", name); fd.append("TELEFON", tel);
     fd.append("WHATSAPP_OK", form.whatsapp_ok.checked ? "1" : "");
     fd.append("FUNNEL", "freebie");
-    if (phase) fd.append("PHASE", phase);
+    fd.append("PHASE", phase);
     // Brevo-Attribute: SOURCE, MEDIUM, CAMPAIGN, CONTENT (utm_term wird nicht gespeichert)
     ["source", "medium", "campaign", "content"].forEach(function (k) { fd.append(k.toUpperCase(), UTM["utm_" + k] || ""); });
     fd.append("REFERRER", UTM.ref || document.referrer || "");
