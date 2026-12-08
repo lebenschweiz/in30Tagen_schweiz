@@ -300,7 +300,7 @@ footer a:hover { color: var(--text); }
     <section class="card">
       <span class="step">Dein nächster Schritt</span>
       <h2>Dein Community-Zugang</h2>
-      <p>Der Guide ist der Anfang. Wähl oben kurz deinen Status, dann schalten wir dir den direkten Zugang frei. Den Einladungs-Link bekommst du zusätzlich in deiner E-Mail.</p>
+      <p>Der Guide ist der Anfang. Den direkten Zugang findest du oben, den Einladungs-Link bekommst du zusätzlich in deiner E-Mail.</p>
       <div class="perks">
         <div><b>Direkter Austausch</b><span>Stell deine Fragen, bekomm ehrliche Antworten aus erster Hand.</span></div>
         <div><b>Experten &amp; Q&amp;As</b><span>Jobs, Wohnung, Behörden, Steuern, alles an einem Ort.</span></div>
@@ -322,23 +322,23 @@ footer a:hover { color: var(--text); }
   var LP = window.LP || {};
   var p = new URLSearchParams(location.search), email = (p.get("e") || "").trim();
   var survey = document.getElementById("survey"), skip = document.getElementById("skip");
-  if (!email) { survey.hidden = true; return; }
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
   function finish(msg) {
     survey.innerHTML = '<span class="step">Zugang freigeschaltet</span><h2>Alles klar!</h2><p>' + esc(msg) + '</p>' +
       '<a class="btn btn-gold" href="' + LP.telegramBot + '" target="_blank" rel="noopener" style="justify-self:start">Jetzt der Community beitreten <span class="arr" aria-hidden="true">→</span></a>';
   }
+  var MSG = { ausgewandert: "Cool, dass du schon da bist! In der Community bekommst du Austausch mit anderen vor Ort, Live-Events in Zürich und mehr. Komm direkt rein:", other: "Wir schicken dir ab jetzt genau die Schritte, die für deine Situation zählen. Und der schnellste Weg zu echten Antworten ist die Community. Komm direkt rein:" };
+  var pre = (p.get("p") || "").trim();
+  // Phase kommt seit 08.12. direkt mit dem Anmeldeformular: Frage hier nur noch als Fallback (alte Links)
+  if (/^(planung|gedanke|neugierig|ausgewandert)$/.test(pre)) { finish(pre === "ausgewandert" ? MSG.ausgewandert : MSG.other); return; }
+  if (!email) { survey.hidden = true; return; }
   skip.addEventListener("click", function () { survey.hidden = true; });
   survey.querySelectorAll(".opt").forEach(function (b) {
     b.addEventListener("click", function () {
       var phase = b.getAttribute("data-phase");
       survey.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
       b.textContent = "Speichere …";
-      var done = function () {
-        finish(phase === "ausgewandert"
-          ? "Cool, dass du schon da bist! In der Community bekommst du Austausch mit anderen vor Ort, Live-Events in Zürich und mehr. Komm direkt rein:"
-          : "Wir schicken dir ab jetzt genau die Schritte, die für deine Situation zählen. Und der schnellste Weg zu echten Antworten ist die Community. Komm direkt rein:");
-      };
+      var done = function () { finish(phase === "ausgewandert" ? MSG.ausgewandert : MSG.other); };
       if (!LP.tagEndpoint) { done(); return; }
       var fd = new FormData(); fd.append("EMAIL", email); fd.append("PHASE", phase); fd.append("email_address_check", ""); fd.append("locale", "de");
       fetch(LP.tagEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(done, done);
