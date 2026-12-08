@@ -872,12 +872,12 @@ a.inline { color: var(--gold-hi); }
       </div>
       <div class="form-card reveal">
         <form id="signupForm" novalidate>
+          <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? <span style="color:var(--dim)">(1 Klick)</span></legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <div class="two">
             <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-tel">Handynummer <span style="color:var(--dim)">(für die Erinnerung)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" placeholder="+49 …" /></div>
           </div>
           <div class="field"><label for="f-mail">E-Mail <span style="color:var(--dim)">(dahin schicken wir den Zoom-Link)</span></label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
-          <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? <span style="color:var(--dim)">(1 Klick)</span></legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Schickt mir die Zugangsdaten und Erinnerungen zum Webinar. Meine Handynummer nutzt ihr nur für Erinnerungen und Fragen rund ums Webinar, nicht für Werbeanrufe. Abmeldung jederzeit, Details in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</span></label>
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="formErr" role="alert"></p>
@@ -955,11 +955,11 @@ a.inline { color: var(--gold-hi); }
           <li>Deine Fragen live beantwortet, gratis und unverbindlich</li>
         </ul>
         <form id="xpForm" novalidate style="margin-top:18px">
+          <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? </legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <div class="two">
             <div class="field"><label for="xp-name">Vorname</label><input id="xp-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="xp-mail">E-Mail</label><input id="xp-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           </div>
-          <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? </legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <label class="consent" for="xp-ok"><input id="xp-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Schickt mir die Zugangsdaten und Erinnerungen per E-Mail. Abmeldung jederzeit, siehe <a href="../../datenschutz.html">Datenschutz</a>.</span></label>
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="xpErr" role="alert"></p>
