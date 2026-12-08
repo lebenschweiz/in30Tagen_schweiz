@@ -576,7 +576,7 @@ a.inline { color: var(--gold-hi); }
         <div class="hero-cta">
           <a class="btn btn-gold" href="#anmeldung" data-cta="hero">Jetzt kostenlosen Platz sichern <span class="arr" aria-hidden="true">→</span></a>
         </div>
-        <ul class="safe" aria-label="Das Wichtigste zur Teilnahme"><li>Kostenlos</li><li>Unverbindlich</li><li>Keine Verpflichtung zur Auswanderung</li><li>Live per Zoom</li></ul>
+        <ul class="safe" aria-label="Das Wichtigste zur Teilnahme"><li>Kostenlos</li><li>Unverbindlich</li><li>Keine Verpflichtung zur Auswanderung</li><li>Live per Google Meet</li></ul>
         <div class="countdown" id="countdown" aria-label="Zeit bis zum Webinar">
           <div><b data-cd="d">--</b><span>Tage</span></div>
           <div><b data-cd="h">--</b><span>Std</span></div>
@@ -864,7 +864,7 @@ a.inline { color: var(--gold-hi); }
             <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-tel">Handynummer <span style="color:var(--dim)">(für die Erinnerung)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" placeholder="+49 …" /></div>
           </div>
-          <div class="field"><label for="f-mail">E-Mail <span style="color:var(--dim)">(dahin schicken wir den Zoom-Link)</span></label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="f-mail">E-Mail <span style="color:var(--dim)">(dahin schicken wir den Link)</span></label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
           <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Schickt mir die Zugangsdaten und Erinnerungen zum Webinar. Meine Handynummer nutzt ihr nur für Erinnerungen und Fragen rund ums Webinar, nicht für Werbeanrufe. Abmeldung jederzeit, Details in der <a href="../../datenschutz.html">Datenschutzerklärung</a>.</span></label>
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="formErr" role="alert"></p>
@@ -893,7 +893,7 @@ a.inline { color: var(--gold-hi); }
       <div class="faq reveal">
         <details><summary>Kostet das Webinar etwas?</summary><p>Nein. Das Webinar ist kostenlos und unverbindlich. Es gibt keinen Verkaufspitch. Wer danach mehr über seine persönliche Situation wissen will, kann ein kostenloses Perspektivgespräch mit uns vereinbaren, muss aber nicht.</p></details>
         <details><summary>Muss ich schon entschlossen sein, auszuwandern?</summary><p>Nein. Viele Teilnehmer spielen erst mit dem Gedanken. Das Webinar hilft dir herauszufinden, ob dieser Weg für dich überhaupt Sinn ergibt.</p></details>
-        <details><summary>Wie nehme ich teil?</summary><p>Über Zoom im Browser oder in der App. Den Link bekommst du nach der Anmeldung per E-Mail. Kamera und Mikrofon kannst du ausgeschaltet lassen, Fragen gehen auch per Chat.</p></details>
+        <details><summary>Wie nehme ich teil?</summary><p>Über Google Meet direkt im Browser, ohne Installation, oder am Handy mit der Meet-App. Den Link bekommst du nach der Anmeldung per E-Mail. Kamera und Mikrofon kannst du ausgeschaltet lassen, Fragen gehen auch per Chat.</p></details>
         <details><summary>Für wen ist das Webinar gedacht?</summary><p>Für Menschen aus Deutschland und Österreich, die mehr aus ihrem Leben machen wollen, egal ob die Idee noch frisch ist oder die Bewerbungen schon laufen.</p></details>
         <details><summary>Gibt es eine Aufzeichnung?</summary><p>Plane am besten live teilzunehmen, nur dann kannst du Fragen stellen. Ob es eine Aufzeichnung gibt, sagen wir dir in der Bestätigungs-E-Mail.</p></details>
         <details><summary>Bekomme ich durch das Webinar einen Job?</summary><p>Eine Stelle garantieren kann seriöserweise niemand. Du bekommst einen ehrlichen Überblick über deine Chancen und konkrete Tipps vom Recruiter, und auf Wunsch begleiten wir dich weiter.</p></details>
@@ -950,7 +950,7 @@ a.inline { color: var(--gold-hi); }
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="xpErr" role="alert"></p>
           <button class="btn btn-gold" type="submit">Kostenlos anmelden <span class="arr" aria-hidden="true">→</span></button>
-          <p class="xp-safe">Gratis · live per Zoom · 60 Min + Fragerunde</p>
+          <p class="xp-safe">Gratis · live per Google Meet · 60 Min + Fragerunde</p>
           <button class="xp-later" type="button" data-xp-close>Nein danke, ich schaue mich erst weiter um</button>
         </form>
       </div>
@@ -1289,7 +1289,7 @@ a.inline { color: var(--gold-hi); }
     var end = new Date(start.getTime() + (W.durationMin || 75) * 60000);
     var z = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
     var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lebenplus//Webinar//DE", "BEGIN:VEVENT", "UID:webinar-" + z(start) + "@lebenplus", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(start), "DTEND:" + z(end),
-      "SUMMARY:Lebenplus Livewebinar: Arbeiten in der Schweiz", "DESCRIPTION:Den Zoom-Link findest du in deiner Bestätigungs-E-Mail.", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      "SUMMARY:Lebenplus Livewebinar: Arbeiten in der Schweiz", "DESCRIPTION:Den Google-Meet-Link findest du in deiner Bestätigungs-E-Mail.", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "lebenplus-webinar.ics";
     document.body.appendChild(a); a.click(); a.remove();
