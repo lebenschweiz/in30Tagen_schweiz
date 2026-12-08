@@ -484,7 +484,7 @@ html:has(.xp[open]) { overflow: hidden; }
         <p class="lead">Ein Lohn, der am Monatsende mehr übrig lässt. Berge und Seen vor der Haustür. Eine sichere Zukunft für deine Familie. Im kostenlosen Livewebinar zeigen dir Johannes und Eugen, wie der Weg dorthin heute konkret aussieht und was in der Schweiz für dich möglich ist.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#anmeldung">Kostenlos Platz sichern <span class="arr" aria-hidden="true">→</span></a>
-          <span class="hero-meta">Gratis · live per Zoom · 60 Min + Fragerunde</span>
+          <span class="hero-meta">Gratis · live per Google Meet · 60 Min + Fragerunde</span>
         </div>
         <div class="countdown" id="countdown" aria-label="Zeit bis zum Webinar">
           <div><b data-cd="d">--</b><span>Tage</span></div>
@@ -680,7 +680,7 @@ html:has(.xp[open]) { overflow: hidden; }
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span>Anmeldung</span>
         <h2 class="h2">Sichere dir deinen Platz.</h2>
-        <p class="intro">Vorname und E-Mail reichen. Den Zoom-Link bekommst du per E-Mail, dazu eine Erinnerung am Tag selbst.</p>
+        <p class="intro">Vorname und E-Mail reichen. Den Link zu Google Meet bekommst du per E-Mail, dazu eine Erinnerung am Tag selbst.</p>
         <div class="agenda">
           <div><span data-t="0">19:00</span><p>Arbeitsmarkt Schweiz: Lagebild</p></div>
           <div><span data-t="15">19:15</span><p>Deine Chancen nach Branche und Kanton</p></div>
@@ -724,7 +724,7 @@ html:has(.xp[open]) { overflow: hidden; }
       </div>
       <div class="faq reveal">
         <details><summary>Kostet das Webinar etwas?</summary><p>Nein. Das Webinar ist kostenlos und unverbindlich. Am Ende stellen wir kurz unser Begleitprogramm vor, du entscheidest selbst, ob es für dich passt.</p></details>
-        <details><summary>Wie nehme ich teil?</summary><p>Über Zoom im Browser oder in der App. Den Link bekommst du nach der Anmeldung per E-Mail. Kamera und Mikrofon kannst du ausgeschaltet lassen, Fragen gehen auch per Chat.</p></details>
+        <details><summary>Wie nehme ich teil?</summary><p>Über Google Meet direkt im Browser, ohne Installation, oder am Handy mit der Meet-App. Den Link bekommst du nach der Anmeldung per E-Mail. Kamera und Mikrofon kannst du ausgeschaltet lassen, Fragen gehen auch per Chat.</p></details>
         <details><summary>Für wen ist das Webinar gedacht?</summary><p>Für alle, die über einen Umzug in die Schweiz nachdenken, egal ob die Idee noch frisch ist oder die Bewerbungen schon laufen. Der Fokus liegt auf Personen aus Deutschland, Österreich und anderen EU/EFTA-Ländern.</p></details>
         <details><summary>Gibt es eine Aufzeichnung?</summary><p>Plane am besten live teilzunehmen, nur dann kannst du Fragen stellen. Ob es eine Aufzeichnung gibt, sagen wir dir in der Bestätigungs-E-Mail.</p></details>
         <details><summary>Hilft mir das Webinar bei der Jobsuche?</summary><p>Ja. Du bekommst einen ehrlichen Überblick über deine Chancen und konkrete Tipps vom Recruiter für deine Bewerbung. Eine Stelle garantieren kann seriöserweise niemand, aber du gehst mit einem klaren Plan raus und auf Wunsch begleiten wir dich weiter.</p></details>
@@ -779,7 +779,7 @@ html:has(.xp[open]) { overflow: hidden; }
           <p class="check-note" data-check-note hidden></p>
           <p class="form-err" id="xpErr" role="alert"></p>
           <button class="btn btn-gold" type="submit">Kostenlos anmelden <span class="arr" aria-hidden="true">→</span></button>
-          <p class="xp-safe">Gratis · live per Zoom · 60 Min + Fragerunde</p>
+          <p class="xp-safe">Gratis · live per Google Meet · 60 Min + Fragerunde</p>
           <button class="xp-later" type="button" data-xp-close>Nein danke, ich schaue mich erst weiter um</button>
         </form>
       </div>
@@ -1075,7 +1075,7 @@ html:has(.xp[open]) { overflow: hidden; }
     var end = new Date(start.getTime() + (W.durationMin || 75) * 60000);
     var z = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
     var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Lebenplus//Webinar//DE", "BEGIN:VEVENT", "UID:webinar-" + z(start) + "@lebenplus", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(start), "DTEND:" + z(end),
-      "SUMMARY:Lebenplus Livewebinar: Arbeiten in der Schweiz", "DESCRIPTION:Den Zoom-Link findest du in deiner Bestätigungs-E-Mail.", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      "SUMMARY:Lebenplus Livewebinar: Arbeiten in der Schweiz", "DESCRIPTION:Den Google-Meet-Link findest du in deiner Bestätigungs-E-Mail.", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "lebenplus-webinar.ics";
     document.body.appendChild(a); a.click(); a.remove();
