@@ -4,13 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Fast geschafft! · Lebenplus</title>
-<meta name="robots" content="noindex" />
 <meta name="description" content="Auswandern in die Schweiz, ohne Chaos. Hol dir den kostenlosen Schweiz-Fahrplan und komm in die Lebenplus-Community." />
 <meta name="theme-color" content="#0c0b09" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Lebenplus" />
 <meta property="og:locale" content="de_DE" />
-<meta property="og:url" content="https://lebenplus-community.ch/" />
+<meta property="og:url" content="https://lebenplus-community.ch/danke.html" />
 <meta property="og:title" content="Lebenplus – Dein Neustart in der Schweiz" />
 <meta property="og:description" content="Auswandern in die Schweiz, ohne Chaos. Hol dir den kostenlosen Schweiz-Fahrplan und komm in die Lebenplus-Community." />
 <meta property="og:image" content="https://lebenschweiz.github.io/in30Tagen_schweiz/community/og-image.jpg" />
@@ -251,6 +250,15 @@ footer a:hover { color: var(--text); }
 .dl .dl-parts img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); transition: transform .4s var(--ease); }
 .dl .dl-parts a:hover img { transform: translateY(-3px); border-color: var(--gold); }
 .dl .dl-parts b { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); font-weight: 500; }
+
+/* V2 */
+.card .row { display: flex; flex-wrap: wrap; gap: 12px; }
+.card.next { border-color: var(--gold); background: linear-gradient(160deg, rgba(203,166,92,.14), var(--ink-2) 60%); }
+.card.web { background: var(--cream); color: var(--on-cream); border-color: var(--cream-2); }
+.card.web p { color: var(--on-cream-muted); }
+.card.web .step { color: #8a6420; }
+.vframe { border-radius: 18px; overflow: hidden; background: #000; }
+.vframe video { width: 100%; height: auto; }
 </style>
 </head>
 <body>
@@ -265,13 +273,19 @@ footer a:hover { color: var(--text); }
 <main class="thanks">
   <div class="wrap">
     <div class="okc" aria-hidden="true">✓</div>
-    <h1>Geschafft, <span class="gold">dein Schweiz-Fahrplan ist bereit!</span></h1>
-    <p class="lead">Hier ist dein <b style="color:var(--text)">Schweiz-Fahrplan</b>: der komplette Guide mit 20 Seiten und die 4 Teile einzeln zum Download.</p>
+    <h1>Willkommen<span id="hiName"></span>! <span class="gold">Dein Schweiz-Fahrplan ist bereit.</span></h1>
+    <p class="lead">Schön, dass du da bist. Du hast gerade den ersten Schritt gemacht: Du schaust dir deine Möglichkeiten an. Mehr musst du heute nicht entscheiden.</p>
+
+    <!-- Persönliche Begrüssung (LP2.dankeVideo), sonst unsichtbar -->
+    <section class="card welcome" id="welcome" hidden>
+      <span class="step">Persönlich von Johannes &amp; Eugen</span>
+      <div class="vframe"><video id="welcomeVideo" controls playsinline preload="metadata"></video></div>
+    </section>
 
     <section class="card dl">
-      <span class="step">Dein Guide</span>
+      <span class="step">Schritt 1 · Dein Guide</span>
       <h2>Online abhaken oder herunterladen</h2>
-      <p>In der Online-Version hakst du die Checkliste direkt ab, dein Stand wird automatisch gespeichert. Die PDFs kannst du ausdrucken oder am Rechner ausfüllen.</p>
+      <p>In der Online-Version hakst du die Checkliste direkt ab, dein Stand wird automatisch gespeichert. Den Link bekommst du zusätzlich per E-Mail.</p>
       <div class="dl-main">
         <a class="btn btn-gold" href="fahrplan/">Online öffnen &amp; abhaken <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="fahrplan/Lebenplus_Schweiz-Fahrplan_2027.pdf" download>Komplettes PDF (20 Seiten)</a>
@@ -285,31 +299,44 @@ footer a:hover { color: var(--text); }
     </section>
 
     <section class="card" id="survey" aria-live="polite">
-      <span class="step">Noch ein Schritt</span>
+      <span class="step">Schritt 2 · Ein Klick</span>
       <h2>Wo stehst du gerade?</h2>
-      <p>Dein Guide ist oben bereit. Mit <b style="color:var(--text)">diesem einen Klick</b> schalten wir dir zusätzlich den direkten Community-Zugang frei und schicken dir genau die nächsten Schritte, die zu deiner Situation passen.</p>
+      <p>Damit wir dir nur das schicken, was zu deiner Situation passt, und nicht alles an alle.</p>
       <div class="opts">
-        <button type="button" class="opt" data-phase="planung">🔴 Ich will <b>konkret bald</b> auswandern (in Planung)</button>
-        <button type="button" class="opt" data-phase="gedanke">🟡 Ich spiele mit dem Gedanken</button>
-        <button type="button" class="opt" data-phase="neugierig">⚪ Nur neugierig, informiere mich</button>
-        <button type="button" class="opt" data-phase="ausgewandert">🟢 Ich lebe <b>schon</b> in der Schweiz</button>
+        <button type="button" class="opt" data-phase="planung">Ich will <b>konkret bald</b> auswandern</button>
+        <button type="button" class="opt" data-phase="gedanke">Ich spiele <b>ernsthaft</b> mit dem Gedanken</button>
+        <button type="button" class="opt" data-phase="neugierig">Ich informiere mich erst einmal unverbindlich</button>
+        <button type="button" class="opt" data-phase="ausgewandert">Ich lebe <b>schon</b> in der Schweiz</button>
       </div>
       <button type="button" class="skipb" id="skip">Überspringen</button>
     </section>
 
+    <!-- Nächster Schritt je nach Entscheidungsstand -->
+    <section class="card next" id="next" hidden aria-live="polite"></section>
+
+    <!-- Webinar immer prominent -->
+    <section class="card web" id="webinar">
+      <span class="step">Kostenloses Livewebinar · <span data-date="short">Di., 22. Dezember · 19:00 Uhr</span></span>
+      <h2>Was wäre dein Leben in der Schweiz wert?</h2>
+      <p>60 Minuten live mit Johannes, Eugen und einem Recruiter aus Zürich: deine Perspektive, was am Ende übrig bleibt und die Fehler, die du vermeiden solltest. Kein Verkaufsgespräch.</p>
+      <a class="btn btn-gold" href="webinar/" style="justify-self:start">Kostenlosen Platz sichern <span class="arr" aria-hidden="true">→</span></a>
+    </section>
+
     <section class="card">
-      <span class="step">Dein nächster Schritt</span>
-      <h2>Dein Community-Zugang</h2>
-      <p>Der Guide ist der Anfang. Den direkten Zugang findest du oben, den Einladungs-Link bekommst du zusätzlich in deiner E-Mail.</p>
+      <span class="step">Gemeinschaft</span>
+      <h2>Du musst diesen Weg nicht alleine gehen.</h2>
+      <p>In der Community findest du über 600 Menschen, die sich dieselben Fragen gestellt haben wie du, oder die den Schritt schon gemacht haben.</p>
       <div class="perks">
         <div><b>Direkter Austausch</b><span>Stell deine Fragen, bekomm ehrliche Antworten aus erster Hand.</span></div>
-        <div><b>Experten &amp; Q&amp;As</b><span>Jobs, Wohnung, Behörden, Steuern, alles an einem Ort.</span></div>
-        <div><b>Echte Meetups</b><span>Lern andere Auswanderer kennen, digital und vor Ort.</span></div>
+        <div><b>Erfahrungen</b><span>Jobs, Wohnung, Behörden, Steuern, alles an einem Ort.</span></div>
+        <div><b>Echte Kontakte</b><span>Lern andere kennen, digital und vor Ort.</span></div>
       </div>
+      <a class="btn btn-ghost" id="tgBtn" href="#" target="_blank" rel="noopener" style="justify-self:start">Zur Community ↗</a>
     </section>
     <p class="hint">Fragen oder Probleme beim Download? Schreib uns an <a href="mailto:team@lebenplus-consulting.ch" style="color:var(--gold-hi)">team@lebenplus-consulting.ch</a>.</p>
   </div>
 </main>
+
 <footer>
   <div class="wrap">
     <img src="wordmark.png" alt="Lebenplus" width="115" height="18" />
@@ -318,33 +345,54 @@ footer a:hover { color: var(--text); }
   </div>
 </footer>
 <script>
+  /* V2: persönliches Begrüssungsvideo (30–60 Sek.). Leer = Abschnitt bleibt unsichtbar. */
+  window.LP2 = { dankeVideo: "", dankeVideoPoster: "" };
+</script>
+<script>
 (function () {
-  var LP = window.LP || {};
-  var p = new URLSearchParams(location.search), email = (p.get("e") || "").trim();
-  var survey = document.getElementById("survey"), skip = document.getElementById("skip");
+  var LP = window.LP || {}, LP2 = window.LP2 || {};
+  var p = new URLSearchParams(location.search), email = (p.get("e") || "").trim(), name = (p.get("n") || "").trim(), pre = (p.get("p") || "").trim();
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
-  function finish(msg) {
-    survey.innerHTML = '<span class="step">Zugang freigeschaltet</span><h2>Alles klar!</h2><p>' + esc(msg) + '</p>' +
-      '<a class="btn btn-gold" href="' + LP.telegramBot + '" target="_blank" rel="noopener" style="justify-self:start">Jetzt der Community beitreten <span class="arr" aria-hidden="true">→</span></a>';
+  function track(n, d) { try { if (window.umami && umami.track) umami.track(n, d); } catch (e) {} }
+  if (name) document.getElementById("hiName").textContent = ", " + name;
+  document.getElementById("tgBtn").href = LP.telegramBot || "https://t.me/+cY61Ux9mP_4zZTdk";
+  if (LP2.dankeVideo) { var v = document.getElementById("welcomeVideo"); v.src = LP2.dankeVideo; if (LP2.dankeVideoPoster) v.poster = LP2.dankeVideoPoster; document.getElementById("welcome").hidden = false; }
+  var start = new Date(LP.webinarStart || "2026-12-22T19:00:00+01:00");
+  if (start < new Date()) document.getElementById("webinar").hidden = true;
+
+  var survey = document.getElementById("survey"), next = document.getElementById("next");
+  var NEXT = {
+    planung: { tag: "Für dich als Nächstes", h: "Lass uns persönlich sprechen.", p: "Du willst konkret los. Dann ist ein persönliches Perspektivgespräch der schnellste Weg: 30 Minuten, kostenlos, mit deinen Zahlen und deinem Beruf. Danach weisst du, wie dein Weg aussehen kann.", a: ["90tage.html#gespraech", "Perspektivgespräch anfragen"], b: ["webinar/", "Oder erst ins Webinar"] },
+    gedanke: { tag: "Für dich als Nächstes", h: "Lerne uns im Webinar kennen.", p: "Du spielst ernsthaft mit dem Gedanken. Im Livewebinar bekommst du in einer Stunde ein ehrliches Bild: Chancen, Zahlen und die typischen Fehler. Ohne Verkaufsdruck.", a: ["webinar/", "Webinarplatz sichern"], b: ["https://t.me/+cY61Ux9mP_4zZTdk", "Community ansehen ↗"] },
+    neugierig: { tag: "Für dich als Nächstes", h: "Schau dich in Ruhe um.", p: "Kein Druck. Fang mit dem Fahrplan an, hör in unseren Podcast rein und schau dir die Community an. Wenn du mehr wissen willst, ist das Webinar der nächste Schritt.", a: ["https://www.youtube.com/@lebenplus", "Podcast auf YouTube ↗"], b: ["webinar/", "Zum Webinar"] },
+    ausgewandert: { tag: "Schön, dass du schon da bist", h: "Teil deine Erfahrung.", p: "In der Community triffst du andere, die schon in der Schweiz leben, und hilfst denen, die gerade am Anfang stehen. Wenn du deine Geschichte erzählen magst, schreib uns, wir freuen uns.", a: [LP.telegramBot || "https://t.me/+cY61Ux9mP_4zZTdk", "Zur Community ↗"], b: ["mailto:team@lebenplus-consulting.ch?subject=Meine%20Geschichte", "Geschichte erzählen"] }
+  };
+  function showNext(phase) {
+    var n = NEXT[phase]; if (!n) return;
+    var ext = function (u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""; };
+    next.innerHTML = '<span class="step">' + esc(n.tag) + '</span><h2>' + esc(n.h) + '</h2><p>' + esc(n.p) + '</p><div class="row"><a class="btn btn-gold" href="' + n.a[0] + '"' + ext(n.a[0]) + '>' + esc(n.a[1]) + ' <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="' + n.b[0] + '"' + ext(n.b[0]) + '>' + esc(n.b[1]) + '</a></div>';
+    next.hidden = false; survey.hidden = true;
+    if (phase === "gedanke") document.getElementById("webinar").hidden = true;
+    track("danke-phase", { phase: phase });
   }
-  var MSG = { ausgewandert: "Cool, dass du schon da bist! In der Community bekommst du Austausch mit anderen vor Ort, Live-Events in Zürich und mehr. Komm direkt rein:", other: "Wir schicken dir ab jetzt genau die Schritte, die für deine Situation zählen. Und der schnellste Weg zu echten Antworten ist die Community. Komm direkt rein:" };
-  var pre = (p.get("p") || "").trim();
-  // Phase kommt seit 08.12. direkt mit dem Anmeldeformular: Frage hier nur noch als Fallback (alte Links)
-  if (/^(planung|gedanke|neugierig|ausgewandert)$/.test(pre)) { finish(pre === "ausgewandert" ? MSG.ausgewandert : MSG.other); return; }
+  if (NEXT[pre]) { showNext(pre); return; } // Phase kommt seit 08.12. immer mit dem Anmeldeformular; Frage unten nur noch als Fallback
   if (!email) { survey.hidden = true; return; }
-  skip.addEventListener("click", function () { survey.hidden = true; });
+  document.getElementById("skip").addEventListener("click", function () { survey.hidden = true; });
   survey.querySelectorAll(".opt").forEach(function (b) {
     b.addEventListener("click", function () {
       var phase = b.getAttribute("data-phase");
       survey.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
       b.textContent = "Speichere …";
-      var done = function () { finish(phase === "ausgewandert" ? MSG.ausgewandert : MSG.other); };
+      var done = function () { showNext(phase); };
       if (!LP.tagEndpoint) { done(); return; }
       var fd = new FormData(); fd.append("EMAIL", email); fd.append("PHASE", phase); fd.append("email_address_check", ""); fd.append("locale", "de");
       fetch(LP.tagEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(done, done);
     });
   });
+  var f = function (o) { return new Intl.DateTimeFormat("de-CH", Object.assign({ timeZone: "Europe/Zurich" }, o)).format(start); };
+  document.querySelectorAll('[data-date="short"]').forEach(function (el) { el.textContent = f({ weekday: "short", day: "numeric", month: "long" }) + " · " + f({ hour: "2-digit", minute: "2-digit" }) + " Uhr"; });
 })();
 </script>
+
 </body>
 </html>

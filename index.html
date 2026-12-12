@@ -25,6 +25,10 @@
 <link rel="stylesheet" href="fonts/fonts.css" />
 <script src="community/config.js"></script>
 <script src="community/tracking.js"></script>
+<script>
+  /* V2: Einladungsvideo der Hauptseite. Leer = nur die schriftliche Zusammenfassung ist sichtbar. */
+  window.LP2 = { video: "", videoPoster: "", videoCaptions: "" };
+</script>
 <style>
 :root {
   --ink: #0c0b09;
@@ -290,6 +294,139 @@ footer a:hover { color: var(--text); }
 @media (max-width: 760px) { .webinar-teaser { grid-template-columns: minmax(0, 1fr); } }
 .webinar-teaser h2 { font-size: clamp(30px, 4vw, 48px); margin: 12px 0 10px; }
 
+/* ===== V2 (Masterplan 5.0) ===== */
+.check { border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(180deg, var(--panel), var(--ink-2)); padding: clamp(24px, 4vw, 40px); min-height: 430px; display: grid; }
+.check-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+.check-bar { height: 3px; background: var(--line); border-radius: 3px; margin: 14px 0 26px; overflow: hidden; }
+.check-bar i { display: block; height: 100%; width: 0; background: var(--gold-grad); transition: width .5s var(--ease); }
+.check-q { font-family: var(--f-display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; margin-bottom: 20px; font-weight: 700; }
+.check-opts { display: grid; gap: 10px; }
+.check-opts button { text-align: left; padding: 15px 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.02); transition: border-color .2s, background .2s, transform .2s; }
+.check-opts button:hover { border-color: var(--gold); background: rgba(203,166,92,.07); transform: translateX(3px); }
+.check-start { display: grid; align-content: center; justify-items: center; text-align: center; gap: 24px; }
+.check-start p { color: var(--muted); max-width: 440px; }
+.check-result { display: grid; gap: 16px; align-content: center; }
+.check-result .lvl { font-family: var(--f-mono); font-size: 13px; color: var(--gold); letter-spacing: .14em; }
+.check-result h3 { font-size: clamp(30px, 3.4vw, 42px); }
+.check-result p { color: var(--muted); }
+.check-result .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.vid-sec { padding-top: clamp(60px, 8vw, 100px); padding-bottom: 0; }
+.vid-head { text-align: center; }
+.vid-head .h2 { margin-bottom: 30px; }
+.vid-frame { max-width: 960px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 30px 80px -30px rgba(203,166,92,.35); background: #000; }
+.vid-frame video { width: 100%; height: auto; max-height: 80vh; }
+.vid-frame.portrait { max-width: 400px; }
+.check-note { font-size: 13.5px; color: var(--gold-hi); border-left: 2px solid var(--gold); padding-left: 10px; }
+.vid-frame { position: relative; }
+.check-back { background: none; border: 0; padding: 0; color: var(--muted); font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.check-back:hover { color: var(--text); }
+
+/* ===== V2 (Masterplan 5.0): neue Abschnitte ===== */
+.safe { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: #ddd3bf; }
+.safe li { display: flex; align-items: center; gap: 8px; }
+.safe li::before { content: "✓"; color: var(--gold); font-weight: 700; }
+.dark-safe { margin-top: 22px; color: var(--muted); }
+.sec-cta { margin-top: 44px; display: flex; justify-content: center; }
+a.inline { color: var(--gold-hi); }
+.muted { color: var(--muted); }
+
+/* Video + Zusammenfassung */
+.vid-block { margin-bottom: clamp(48px, 7vw, 80px); }
+.vid-frame { position: relative; }
+.vid-sound { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 12px 22px; font-weight: 600; background: var(--gold-grad); color: var(--on-gold); box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); }
+.vid-cta { display: flex; justify-content: center; margin-top: 28px; }
+.summary { border: 1px solid var(--line); border-radius: 26px; background: var(--ink-2); padding: clamp(26px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 60px); }
+@media (max-width: 900px) { .summary { grid-template-columns: minmax(0, 1fr); } }
+.h3x { font-family: var(--f-display); font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; margin-top: 14px; }
+.sum-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
+.sum-list li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 4px 14px; counter-increment: s; }
+.sum-list li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font-family: var(--f-mono); font-size: 13px; color: var(--gold); padding-top: 3px; }
+.sum-list b { font-size: 18px; }
+.sum-list span { color: var(--muted); }
+
+/* Fünf Jahre */
+.still { background: radial-gradient(800px 420px at 10% 50%, rgba(203,166,92,.08), transparent 70%), var(--ink); }
+.still-copy { display: grid; gap: 18px; justify-items: start; }
+.still-copy p { color: var(--muted); font-size: 18px; }
+.still-copy .big { font-family: var(--f-display); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; color: var(--text); font-weight: 600; }
+.still-copy em { font-style: normal; color: var(--gold-hi); }
+.still-copy .soft { color: var(--text); border-left: 2px solid var(--gold); padding-left: 16px; }
+
+/* Motive: 4 Fragen */
+.motives.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .motives.four { grid-template-columns: minmax(0, 1fr); } }
+.motives.four .motive h3 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; }
+
+/* Zukunftsbild */
+.future { overflow: hidden; isolation: isolate; }
+.future-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,11,9,.92) 0%, rgba(12,11,9,.6) 60%, rgba(12,11,9,.35) 100%), url("media/schweiz/vierwaldstaettersee.jpg") center/cover; }
+@media (max-width: 820px) { .future-bg { background: linear-gradient(180deg, rgba(12,11,9,.55), rgba(12,11,9,.92)), url("media/schweiz/vierwaldstaettersee.jpg") center/cover; } }
+.future-card { max-width: 640px; display: grid; gap: 16px; justify-items: start; }
+.future-card p { color: #ddd3bf; font-size: 18px; }
+.future-card .q { font-family: var(--f-display); font-size: 26px; font-weight: 700; color: var(--gold-hi); }
+.fine { font-size: 12.5px; color: var(--dim); }
+
+/* Drei Fehler */
+.mistakes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 52px; }
+@media (max-width: 900px) { .mistakes { grid-template-columns: minmax(0, 1fr); } }
+.mistakes article { border: 1px solid var(--line); border-radius: 22px; background: var(--ink-2); padding: 28px; display: grid; gap: 12px; align-content: start; }
+.mistakes .n { font-family: var(--f-display); font-weight: 800; font-size: 54px; line-height: .9; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mistakes h3 { font-size: 24px; }
+.mistakes p { color: var(--muted); font-size: 15.5px; }
+
+/* Vertrauen */
+
+/* Community (helles Band) */
+.comm { display: grid; gap: 16px; align-self: end; }
+.comm p { color: var(--on-cream-muted); font-size: 18px; }
+.comm .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.btn-dark { background: var(--ink); color: var(--text); }
+.btn-dark .arr { background: rgba(240,220,160,.16); }
+.btn-line { background: transparent; color: var(--on-cream); border: 1px solid rgba(26,22,15,.3); padding: 13px 24px; }
+
+/* Einwände */
+.objections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; margin-top: 44px; }
+.objections article { border: 1px solid var(--line); border-radius: 20px; background: var(--ink-2); padding: 26px; display: grid; gap: 10px; align-content: start; }
+.objections h3 { font-size: 22px; line-height: 1.2; color: var(--gold-hi); }
+.objections p { color: var(--muted); font-size: 15.5px; }
+
+/* Check: zurück */
+.check-back { background: none; border: 0; padding: 0; color: var(--muted); font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.check-back:hover { color: var(--text); }
+
+/* Dauerhafter Handy-CTA ersetzt dort die Popup-Karte */
+.mcta { display: none; }
+@media (max-width: 600px) {
+  .toast { display: none !important; }
+  .mcta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(16,14,11,.94); border-top: 1px solid var(--line-strong); backdrop-filter: blur(12px); transform: translateY(110%); transition: transform .5s var(--ease); }
+  .mcta.show { transform: none; }
+  .mcta span { display: grid; line-height: 1.2; }
+  .mcta b { font-size: 14px; }
+  .mcta small { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+  footer { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+}
+.trustq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 8px; }
+@media (max-width: 700px) { .trustq { grid-template-columns: minmax(0, 1fr); } }
+.trustq span { font-family: var(--f-display); font-size: 18px; font-weight: 600; line-height: 1.2; border-left: 2px solid var(--gold); padding-left: 12px; }
+.founders-band { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.founders-band img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 26px; border: 1px solid var(--line-strong); }
+@media (max-width: 900px) { .founders-band { grid-template-columns: minmax(0, 1fr); } .founders-band img { aspect-ratio: 4 / 3; object-position: center 20%; } }
+.podcast { margin-top: 40px; border: 1px solid var(--line); border-radius: 22px; background: var(--ink-2); padding: 26px 28px; display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; }
+.podcast > div { max-width: 680px; display: grid; gap: 10px; }
+.podcast h3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; }
+.podcast p { color: var(--muted); }
+.entry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+@media (max-width: 1000px) { .entry { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .entry { grid-template-columns: minmax(0, 1fr); } }
+.entry a { display: grid; gap: 8px; align-content: start; text-decoration: none; background: #fffaf0; border: 1px solid var(--cream-2); border-radius: 22px; padding: 24px; color: var(--on-cream); transition: transform .3s var(--ease), border-color .3s; }
+.entry a:hover { transform: translateY(-3px); border-color: var(--gold); }
+.entry small { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-cream-muted); }
+.entry b { font-family: var(--f-display); font-size: 22px; line-height: 1.1; }
+.entry span { color: var(--on-cream-muted); font-size: 15px; }
+.entry i { font-style: normal; font-weight: 600; color: #8a6420; margin-top: 6px; }
+.c-hero .safe { margin-top: -6px; }
+.c-hero h1 { font-size: clamp(38px, 4.8vw, 66px); }
+
 /* Pflichtfrage Phase im Anmeldeformular */
 .phase-pick { border: 0; padding: 0; margin: 0; min-width: 0; }
 .phase-pick legend { font-size: 14px; color: var(--muted); padding: 0; margin-bottom: 8px; }
@@ -310,45 +447,45 @@ footer a:hover { color: var(--text); }
     <div class="nav-pill">
       <a class="nav-brand" href="#top" aria-label="Lebenplus, nach oben"><img src="wordmark.png" alt="Lebenplus" width="140" height="22" /></a>
       <nav class="nav-links" aria-label="Seitenbereiche">
-        <a href="#warum">Warum Lebenplus</a>
-        <a href="#gehalt">Gehalt</a>
-        <a href="#paket">Gratis-Guide</a>
-        <a href="#erfahrungen">Erfahrungen</a>
+        <a href="#warum">Perspektive</a>
+        <a href="#check">Potenzial-Check</a>
+        <a href="#erfahrungen">Menschen wie du</a>
+        <a href="#wir">Über uns</a>
         <a href="webinar/">Webinar</a>
-        <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-gold btn-sm" href="#freebie-form">Gratis sichern <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-gold btn-sm" href="#freebie-form">Fahrplan sichern <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <!-- Hero mit Formular -->
+  <!-- 1 Emotionaler Einstieg (Headline wechselt mit ?thema=…) + Einstieg Schweiz-Fahrplan -->
   <section class="hero c-hero">
     <div class="hero-poster" aria-hidden="true"></div>
     <video id="heroVideo" muted loop playsinline preload="none" aria-hidden="true"
       data-src="media/hero_mix.mp4" data-src-portrait="media/hero_mix_portrait.mp4"></video>
     <div class="wrap c-hero-grid">
       <div class="hero-copy hero-load">
-        <span class="eyebrow"><span class="dot"></span>Auswandern &amp; Leben in der Schweiz</span>
-        <h1>Dein Neustart in der Schweiz, <span class="gold">ohne Chaos.</span></h1>
-        <p class="lead"><b style="color:var(--text)">Die eine Zahl, die fast jeder unterschätzt.</b> Bevor du auswanderst, solltest du wissen, was in der Schweiz am Ende wirklich auf deinem Konto landet. Die meisten liegen um Tausende daneben. Drinnen zeigen wir dir die echten Werte, statt Verwirrung und leerer Google-Ergebnisse.</p>
+        <span class="eyebrow" data-mm="eyebrow"><span class="dot"></span>Lebenplus · Für Menschen, die mehr wollen</span>
+        <h1><span data-mm="h1">Hör auf, auf bessere Zeiten zu warten.</span> <span class="gold" data-mm="h1b">Nimm deine Zukunft selbst in die Hand.</span></h1>
+        <p class="lead" data-mm="lead">Du kannst nicht alles verändern, was um dich herum passiert. Aber du kannst entscheiden, wie deine eigene Zukunft aussieht. Wir sind diesen Weg in die Schweiz selbst gegangen und zeigen dir, welche Möglichkeiten du hast.</p>
+        <ul class="safe"><li>Kostenlos</li><li>Unverbindlich</li><li>Keine Verpflichtung zur Auswanderung</li></ul>
         <div class="trust"><span class="stars" aria-hidden="true">★★★★★</span> Über 100 Auswanderer erfolgreich begleitet</div>
         <div class="founders"><img src="media/lebenplus_founders.jpg" alt="" width="52" height="52" /> Johannes und Eugen, Gründer von Lebenplus</div>
       </div>
       <div class="form-card reveal" id="freebie-form">
-        <span class="tag">Gratis-Guide + Community-Zugang</span>
-        <h2>Der Schweiz-Fahrplan</h2>
-        <p class="sub">Unser Guide mit 20 Seiten: 90-Tage-Plan, ehrliche Lohnrechnung, Bewerben nach Schweizer Art und eine Checkliste zum Abhaken. Dazu dein exklusiver Zugang zur Community. Sofort zum Download, komplett kostenlos. Mit deiner Nummer meldet sich unser Team bei Fragen auch gern persönlich.</p>
+        <span class="tag">Kostenlos · Dein erster Schritt</span>
+        <h2>Starte deinen persönlichen Schweiz-Fahrplan</h2>
+        <p class="sub">Unser Guide mit 20 Seiten: 90-Tage-Plan, ehrliche Lohnrechnung, Bewerben nach Schweizer Art und eine Checkliste zum Abhaken. Dazu dein Zugang zur Community. Sofort und kostenlos.</p>
         <form id="lpform" novalidate>
           <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? <span style="color:var(--dim)">(1 Klick)</span></legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
-          <div class="field"><label for="em">E-Mail</label><input id="em" name="email" type="email" placeholder="deine@email.ch" required autocomplete="email" /></div>
-          <div class="field"><label for="fn">Vorname <span style="color:var(--dim)">(optional)</span></label><input id="fn" name="firstname" type="text" placeholder="Dein Vorname" autocomplete="given-name" /></div>
-          <div class="field"><label for="ph">Telefonnummer <span style="color:var(--dim)">(mit +49)</span></label><input id="ph" name="phone" type="tel" inputmode="tel" placeholder="+49 151 23456789" required autocomplete="tel" /></div>
-          <label class="consent" for="waok"><input id="waok" name="whatsapp_ok" type="checkbox" value="1" /><span>Ja, Lebenplus darf mich unter dieser Nummer per WhatsApp kontaktieren (z. B. Webinar-Erinnerungen und Terminabsprachen). Freiwillig, jederzeit mit „STOP“ widerrufbar.</span></label>
+          <div class="field"><label for="fn">Vorname</label><input id="fn" name="firstname" type="text" placeholder="Dein Vorname" autocomplete="given-name" /></div>
+          <div class="field"><label for="ph">Handynummer <span style="color:var(--dim)">(mit +49)</span></label><input id="ph" name="phone" type="tel" inputmode="tel" placeholder="+49 151 23456789" required autocomplete="tel" /></div>
+          <div class="field"><label for="em">E-Mail <span style="color:var(--dim)">(dahin kommt dein Fahrplan)</span></label><input id="em" name="email" type="email" placeholder="deine@email.ch" required autocomplete="email" /></div>
+          <label class="consent" for="waok"><input id="waok" name="whatsapp_ok" type="checkbox" value="1" /><span>Ja, Lebenplus darf mich unter dieser Nummer per WhatsApp kontaktieren (z. B. Webinar-Erinnerungen und Terminabsprachen). Freiwillig, jederzeit mit „STOP“ widerrufbar. Keine Werbeanrufe.</span></label>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="form-err" id="lpmsg" role="alert"></p>
-          <button class="btn btn-gold" type="submit">Guide + Community-Zugang sichern <span class="arr" aria-hidden="true">→</span></button>
+          <button class="btn btn-gold" type="submit">Schweiz-Fahrplan kostenlos sichern <span class="arr" aria-hidden="true">→</span></button>
           <p class="test-note" id="testNote" hidden>Vorschau: Das Formular ist noch nicht mit Brevo verbunden, Eingaben werden nicht gespeichert.</p>
         </form>
         <p class="fine">Kein Spam. Jederzeit abmeldbar. DSGVO-konform.</p>
@@ -356,98 +493,90 @@ footer a:hover { color: var(--text); }
     </div>
   </section>
 
-  <!-- Themen -->
-  <div class="strip" aria-label="Themen der Community">
-    <div class="strip-track">
-      <span>Jobs &amp; Gehälter</span><span>Wohnungssuche</span><span>Checklisten &amp; Vorlagen</span><span>Behörden &amp; Steuern</span><span>Echte Kontakte</span><span>Meetups vor Ort</span>
-      <span aria-hidden="true">Jobs &amp; Gehälter</span><span aria-hidden="true">Wohnungssuche</span><span aria-hidden="true">Checklisten &amp; Vorlagen</span><span aria-hidden="true">Behörden &amp; Steuern</span><span aria-hidden="true">Echte Kontakte</span><span aria-hidden="true">Meetups vor Ort</span>
+  <!-- VSL (aus LP2.video) + schriftliche Zusammenfassung -->
+  <section class="section vid-sec" id="video">
+    <div class="wrap">
+      <div class="vid-block" id="vidBlock" hidden>
+        <div class="vid-head reveal"><span class="eyebrow"><span class="dot"></span>Persönlich</span><h2 class="h2">Johannes und Eugen sprechen mit dir.</h2></div>
+        <div class="vid-frame reveal" id="vidFrame"><video id="mainVideo" controls playsinline preload="metadata"></video><button class="vid-sound" type="button" id="vidSound" hidden>🔊 Ton einschalten</button></div>
+        <div class="vid-cta"><a class="btn btn-gold" href="#freebie-form" data-cta="video">Entdecke deine Möglichkeiten <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="summary reveal">
+        <div><span class="eyebrow"><span class="dot"></span><span id="sumEyebrow">Worum es bei Lebenplus geht</span></span><h2 class="h3x" id="sumTitle">Das Wichtigste auf einen Blick.</h2></div>
+        <ol class="sum-list">
+          <li><b>Deine Situation</b><span>Du arbeitest hart, aber hast das Gefühl, nicht wirklich voranzukommen? Damit bist du nicht allein.</span></li>
+          <li><b>Deine Perspektive</b><span>Die Schweiz kann dir beruflich, finanziell und persönlich neue Möglichkeiten eröffnen. Ob das für dich gilt, finden wir gemeinsam heraus.</span></li>
+          <li><b>Warum wir</b><span>Wir haben den Schritt selbst gemacht, über 100 Menschen dabei begleitet und eine Community mit über 600 Mitgliedern aufgebaut.</span></li>
+          <li><b>Dein nächster Schritt</b><span>Kostenlos: Schweiz-Fahrplan, Livewebinar oder ein persönliches Gespräch. Du entscheidest, wie weit du gehen willst.</span></li>
+        </ol>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Warum Lebenplus -->
+  <!-- 2 Problembewusstsein -->
+  <section class="section still" id="heute">
+    <div class="wrap split">
+      <div class="reveal"><span class="eyebrow"><span class="dot"></span>Ehrliche Frage</span><h2 class="h2">Du arbeitest hart. Aber kommst du wirklich voran?</h2></div>
+      <div class="reveal still-copy">
+        <p class="big">Wo siehst du dich in fünf Jahren? Im gleichen Job? Mit den gleichen finanziellen Möglichkeiten? Mit den gleichen Sorgen und den gleichen Diskussionen?</p>
+        <p>Steigende Kosten, wenig Perspektive, das Gefühl, dass sich Leistung immer weniger lohnt. Viele kennen das. Die wenigsten fragen sich: <em>Was passiert, wenn ich nichts verändere?</em></p>
+        <p class="soft">Du musst heute noch nicht wissen, ob du auswandern möchtest. Aber du kannst heute herausfinden, welche Möglichkeiten du hast.</p>
+        <a class="btn btn-gold" href="#check" data-cta="problem">Entdecke deine Möglichkeiten <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Die Schweiz als Perspektive: Rot, Gelb, Grün, Blau -->
   <section class="section" id="warum">
     <div class="wrap">
       <div class="split reveal">
-        <div>
-          <span class="eyebrow"><span class="dot"></span>Warum Lebenplus</span>
-          <h2 class="h2">Kein Rätselraten. Nur Klartext.</h2>
-        </div>
-        <p class="intro" style="align-self:end">In der Community lernst du von echten Auswanderern, Coaches und Experten, die genau da standen, wo du jetzt bist.</p>
+        <div><span class="eyebrow"><span class="dot"></span>Die Schweiz als Perspektive</span><h2 class="h2">Es geht nicht um ein Land. Es geht um dein Leben.</h2></div>
+        <p class="intro" style="align-self:end">Niemand wandert wegen Checklisten aus. Es geht um Freiheit, Wohlstand, Sicherheit und Lebensqualität, und darum, was du aus deinem Leben machen willst.</p>
       </div>
-      <div class="motives">
-        <article class="motive reveal"><span class="ico" aria-hidden="true">01</span><h3>Job &amp; Gehalt</h3><p>Erfahre, welche Jobs, Regionen und Gehälter wirklich zu dir passen, mit realen Erfahrungswerten statt Spekulation.</p></article>
-        <article class="motive reveal"><span class="ico" aria-hidden="true">02</span><h3>Wohnung finden</h3><p>Tipps, Kontakte und Bewerbungs-Vorlagen für die Wohnungssuche, damit du nicht bei Null anfängst.</p></article>
-        <article class="motive reveal"><span class="ico" aria-hidden="true">03</span><h3>Echte Community</h3><p>Knüpfe Kontakte zu anderen Auswanderern, tausch dich aus und triff dich bei echten Meetups, digital &amp; vor Ort.</p></article>
+      <div class="motives four">
+        <article class="motive reveal"><span class="ico" aria-hidden="true">↗</span><h3>Du gibst jeden Tag 100 %. Bekommst du auch 100 % zurück?</h3><p>Erfolg, Karriere, Eigenverantwortung: In der Schweiz werden Fachkräfte gesucht und Leistung wird bezahlt.</p></article>
+        <article class="motive reveal"><span class="ico" aria-hidden="true">✦</span><h3>Wie würde dein Leben aussehen, wenn du noch einmal neu anfangen könntest?</h3><p>Berge und Seen vor der Haustür, neue Menschen, ein neues Kapitel. Was würdest du daraus machen?</p></article>
+        <article class="motive reveal"><span class="ico" aria-hidden="true">◎</span><h3>Welche Zukunft möchtest du deiner Familie ermöglichen?</h3><p>Stabilität, gute Schulen, ein planbarer Alltag und eine Gemeinschaft, die dich auffängt.</p></article>
+        <article class="motive reveal"><span class="ico" aria-hidden="true">CHF</span><h3>Was bleibt dir nach Steuern und Lebenshaltungskosten wirklich übrig?</h3><p>Die Schweiz ist teuer. Entscheidend ist, was am Monatsende übrig bleibt. Weiter unten rechnen wir es vor.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- Gehalt -->
-  <section class="section" id="gehalt" style="padding-top:0">
+  <!-- 5 Future Pacing -->
+  <section class="section future" id="zukunft">
+    <div class="future-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="future-card reveal">
+        <span class="eyebrow"><span class="dot"></span>Stell dir vor</span>
+        <h2 class="h2">Es ist ein Jahr später.</h2>
+        <p>Du hast einen neuen Job gefunden, dich in der Schweiz eingelebt und neue Menschen kennengelernt. Du beginnst, dir beruflich und finanziell etwas aufzubauen.</p>
+        <p>Du beschäftigst dich nicht mehr nur damit, was dich zurückhält, sondern mit den Möglichkeiten, die vor dir liegen.</p>
+        <p class="q">Wie würde sich das für dich anfühlen?</p>
+        <a class="btn btn-gold" href="#check" data-cta="zukunft">Entdecke dein Schweiz-Potenzial <span class="arr" aria-hidden="true">→</span></a>
+        <small class="fine">Ein Zukunftsbild, kein Versprechen. Wie dein Weg aussieht, hängt von deinem Beruf und deiner Situation ab.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Schweiz-Potenzial-Check -->
+  <section class="section" id="check">
     <div class="wrap split">
       <div class="reveal">
-        <span class="eyebrow"><span class="dot"></span>Dein Gehalt in der Schweiz</span>
-        <h2 class="h2">Was zahlt <span class="gold">dein</span> Beruf wirklich?</h2>
-        <p class="intro">Aus echten Gehältern und Erfahrungswerten. Die meisten unterschätzen ihre Zahl deutlich. Trag dich kurz ein, und du bekommst den Zugang zum kostenlosen Rechner direkt per Mail.</p>
+        <span class="eyebrow"><span class="dot"></span>Schweiz-Potenzial-Check</span>
+        <h2 class="h2">Was ist für dich möglich?</h2>
+        <p class="intro">3 kurze Fragen, eine pro Bildschirm. Kein Eignungstest, sondern ein erster Blick auf das, was dir wichtig ist.</p>
+        <p class="intro" style="margin-top:14px">Lieber direkt starten? <a href="#freebie-form" class="inline">Hier geht's zum Fahrplan</a>, der Check ist freiwillig.</p>
       </div>
-      <div class="calc reveal">
-        <form class="calc-row" id="calcForm">
-          <label class="hp" for="beruf">Dein Beruf</label>
-          <input id="beruf" type="text" placeholder="Dein Beruf, z.B. Pflegefachkraft" autocomplete="organization-title" />
-          <button class="btn btn-ghost" type="submit">Zahl anzeigen</button>
-        </form>
-        <div class="calc-res" aria-live="polite">
-          <small id="calcLabel">Typische Spanne in der Schweiz</small>
-          <div class="calc-val" id="calcVal">CHF 5’800 – 8’200 <em>/ Monat</em></div>
-          <p class="lock"><svg width="16" height="18" viewBox="0 0 24 26" fill="none" aria-hidden="true"><rect x="4" y="11" width="16" height="12" rx="2" fill="#CBA65C"/><path d="M7 11 V8 a5 5 0 0 1 10 0 v3" stroke="#CBA65C" stroke-width="2.4" fill="none"/></svg> Deinen exakten Wert für deinen Beruf bekommst du nach der Anmeldung per Mail</p>
-        </div>
-        <a class="btn btn-gold" href="#freebie-form" style="justify-self:start">Gehalt freischalten <span class="arr" aria-hidden="true">→</span></a>
-      </div>
+      <div class="check reveal" id="quiz" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- Gratis-Guide: Der Schweiz-Fahrplan -->
-  <section class="section" id="paket" style="padding-top:0">
-    <div class="wrap">
-      <div class="split reveal">
-        <div>
-          <span class="eyebrow"><span class="dot"></span>Dein kostenloser Start</span>
-          <h2 class="h2">Der Schweiz-Fahrplan + Community-Zugang</h2>
-        </div>
-        <p class="intro" style="align-self:end">Trag deine E-Mail ein und du kannst den kompletten Guide sofort herunterladen oder online abhaken, inklusive deinem exklusiven Zugang zur Community.</p>
-      </div>
-      <div class="docs">
-        <figure class="doc reveal"><div class="img"><img src="fahrplan/covers/job-und-lohn.jpg" alt="Cover Teil 1: Job, Lohn und Bewerbung" width="520" height="735" loading="lazy" /><span class="pill">Teil 1</span></div><figcaption><b>Job, Lohn &amp; Bewerbung</b><br /><span>Dein 90-Tage-Plan, die ehrliche Lohnrechnung und was Schweizer HR zuerst sehen will.</span></figcaption></figure>
-        <figure class="doc reveal"><div class="img"><img src="fahrplan/covers/wohnung-und-ankommen.jpg" alt="Cover Teil 2: Wohnung und Ankommen" width="520" height="735" loading="lazy" /><span class="pill">Teil 2</span></div><figcaption><b>Wohnung &amp; Ankommen</b><br /><span>Das Wohnungsdossier, das dich aus 50 Bewerbern rauszieht, und deine ersten 14 Tage.</span></figcaption></figure>
-        <figure class="doc reveal"><div class="img"><img src="fahrplan/covers/versicherung-steuern-alltag.jpg" alt="Cover Teil 3: Krankenkasse, Steuern und Alltag" width="520" height="735" loading="lazy" /><span class="pill">Teil 3</span></div><figcaption><b>Krankenkasse, Steuern &amp; Alltag</b><br /><span>Wo die meisten jedes Jahr mehrere Hundert Franken liegen lassen.</span></figcaption></figure>
-        <figure class="doc reveal"><div class="img"><img src="fahrplan/covers/master-checkliste.jpg" alt="Cover Teil 4: Master-Checkliste" width="520" height="735" loading="lazy" /><span class="pill">Teil 4</span></div><figcaption><b>Master-Checkliste</b><br /><span>Über 50 Punkte zum Abhaken und die 9 teuersten Fehler.</span></figcaption></figure>
-      </div>
-      <div class="member reveal">
-        <div>
-          <span class="eyebrow"><span class="dot"></span>Exklusiv für Mitglieder</span>
-          <h3>Exklusiver Zugang zur Community</h3>
-          <p>Der Guide ist dein Start. Der eigentliche Vorsprung liegt in der Community, und der Zugang ist Mitgliedern vorbehalten. Deinen persönlichen Einladungs-Link bekommst du direkt per E-Mail dazu.</p>
-          <ul class="checks">
-            <li>Der komplette Guide (20 Seiten) plus 4 Themen-PDFs sofort zum Download</li>
-            <li>Persönlicher Community-Zugang, exklusiv für Mitglieder</li>
-            <li>Austausch mit Menschen, die den Schritt schon gegangen sind</li>
-            <li>Antworten zu Job, Wohnung, Behörden &amp; Steuern an einem Ort</li>
-          </ul>
-        </div>
-        <a class="btn btn-gold" href="#freebie-form">Zugang jetzt sichern <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Erfahrungen -->
+  <!-- 7 Menschen wie du -->
   <section class="section" id="erfahrungen" style="padding-top:0">
     <div class="wrap">
       <div class="split reveal">
-        <div>
-          <span class="eyebrow"><span class="dot"></span>Erfahrungen</span>
-          <h2 class="h2">Das sagen unsere Mitglieder</h2>
-        </div>
-        <p class="intro" style="align-self:end">Echte Menschen, echte Neustarts in der Schweiz.</p>
+        <div><span class="eyebrow"><span class="dot"></span>Menschen wie du</span><h2 class="h2">Sie haben den Schritt gemacht.</h2></div>
+        <p class="intro" style="align-self:end">Ärzte, IT-Leiter, Berater: unterschiedliche Berufe, ähnliche Fragen am Anfang.</p>
       </div>
       <div class="quotes">
         <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Nach Monaten erfolgloser Wohnungssuche bin ich über YouTube auf Lebenplus gestoßen. Johannes hat mir geholfen, eine Wohnung in Schaffhausen zu finden, dafür bin ich bis heute unendlich dankbar.“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">RS</span><span><b>Roland Siewe</b><span>Arzt für Innere Medizin, Schaffhausen</span></span></figcaption></figure>
@@ -458,50 +587,119 @@ footer a:hover { color: var(--text); }
     </div>
   </section>
 
-  <!-- Webinar-Hinweis -->
-  <section class="section band-cream" style="padding-block:clamp(60px,8vw,96px)">
-    <div class="wrap webinar-teaser reveal">
-      <div>
-        <span class="eyebrow">Kostenloses Livewebinar · <span data-date="short">Di., 22. Dezember · 19:00 Uhr</span></span>
-        <h2>Arbeiten in der Schweiz: Wo stehst du?</h2>
-        <p class="intro" style="max-width:620px">60 Minuten live mit Johannes, Eugen und einem Recruiter aus Zürich: Arbeitsmarkt, deine Chancen, Bewerbungstipps und dein Plan.</p>
+  <!-- 8 Eugen & Johannes + 9 Podcast -->
+  <section class="section" id="wir" style="padding-top:0">
+    <div class="wrap">
+      <div class="founders-band reveal">
+        <img src="media/lebenplus_founders.jpg" alt="Johannes und Eugen, Gründer von Lebenplus" width="800" height="800" loading="lazy" />
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Eugen &amp; Johannes</span>
+          <h2 class="h2">Wir standen einmal genau dort, wo du heute stehst.</h2>
+          <p class="intro">Wir haben Deutschland selbst verlassen und uns in der Schweiz etwas aufgebaut. Heute begleiten wir andere auf diesem Weg, persönlich, direkt und ehrlich. Ohne Marketingfloskeln, so wie wir auch im Podcast reden.</p>
+          <div class="trustq"><span>Warum solltest du uns vertrauen?</span><span>Warum sind wir die richtigen Ansprechpartner?</span><span>Was können wir vorweisen?</span></div>
+          <div class="facts"><div><b>100+</b><span>begleitete Auswanderer</span></div><div><b>600+</b><span>Mitglieder in der Community</span></div><div><b>Podcast</b><span>Leben Plus auf YouTube</span></div></div>
+        </div>
       </div>
-      <a class="btn btn-gold" href="webinar/">Zum Webinar <span class="arr" aria-hidden="true">→</span></a>
+      <div class="podcast reveal">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Podcast &amp; Medien</span>
+          <h3>Hast du uns im Podcast gehört? Dann reden wir hier einfach weiter.</h3>
+          <p>Freiheit, Eigenverantwortung, Geld, Leistung und die Unterschiede zwischen Deutschland und der Schweiz: offen, direkt und manchmal unbequem.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">Podcast auf YouTube ↗</a>
+      </div>
+      <div class="sec-cta reveal"><a class="btn btn-gold" href="#freebie-form" data-cta="wir">Kostenlos den nächsten Schritt machen <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- 11 Zahlen, Daten, Fakten -->
+  <section class="section" id="gehalt" style="padding-top:0">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Zahlen, Daten, Fakten</span>
+        <h2 class="h2">Was ist deine Arbeit in der Schweiz wert?</h2>
+        <p class="intro">Ein Beispiel aus unserem Fahrplan: Einzelperson, Bruttolohn CHF 90'000 im Jahr, Agglomeration Zürich. Nach Sozialabzügen, Quellensteuer, Miete, Krankenkasse und Lebenshaltung bleiben rund <em>CHF 2'265 im Monat</em> zum Sparen.</p>
+        <p class="fine" style="margin-top:12px;text-align:left">Gerundete Richtwerte, kein Kundenergebnis. Steuern und Kosten hängen von Kanton, Gemeinde und deiner Situation ab.</p>
+      </div>
+      <div class="calc reveal">
+        <form class="calc-row" id="calcForm">
+          <label class="hp" for="beruf">Dein Beruf</label>
+          <input id="beruf" type="text" placeholder="Dein Beruf, z.B. Pflegefachkraft" autocomplete="organization-title" />
+          <button class="btn btn-ghost" type="submit">Zahl anzeigen</button>
+        </form>
+        <div class="calc-res" aria-live="polite">
+          <small id="calcLabel">Typische Spanne in der Schweiz</small>
+          <div class="calc-val" id="calcVal">CHF 5’800 – 8’200 <em>/ Monat</em></div>
+          <p class="lock"><svg width="16" height="18" viewBox="0 0 24 26" fill="none" aria-hidden="true"><rect x="4" y="11" width="16" height="12" rx="2" fill="#CBA65C"/><path d="M7 11 V8 a5 5 0 0 1 10 0 v3" stroke="#CBA65C" stroke-width="2.4" fill="none"/></svg> Deine persönliche Rechnung bekommst du im Fahrplan und im Perspektivgespräch</p>
+        </div>
+        <a class="btn btn-gold" href="#freebie-form" style="justify-self:start" data-cta="zahlen">Berechne deine finanzielle Perspektive <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Einstiegsmöglichkeiten -->
+  <section class="section band-cream" id="einstieg">
+    <div class="wrap">
+      <div class="split reveal">
+        <div><span class="eyebrow">Dein Einstieg</span><h2 class="h2">Wie weit willst du heute gehen?</h2></div>
+        <p class="intro" style="align-self:end">Du musst noch keinen Auswanderungsplan haben. Wähl den Schritt, der zu dir passt. Alles kostenlos und unverbindlich.</p>
+      </div>
+      <div class="entry">
+        <a class="reveal" href="#freebie-form" data-cta="einstieg-fahrplan"><small>Zum Lesen</small><b>Schweiz-Fahrplan</b><span>20 Seiten Guide plus Community-Zugang, sofort.</span><i>Fahrplan sichern →</i></a>
+        <a class="reveal" href="webinar/" data-cta="einstieg-webinar"><small>Live · <span data-date="short">Di., 22. Dezember · 19:00 Uhr</span></small><b>Livewebinar</b><span>Lerne uns persönlich kennen, mit Recruiter aus Zürich.</span><i>Webinarplatz sichern →</i></a>
+        <a class="reveal" href="90tage.html#gespraech" data-cta="einstieg-gespraech"><small>Persönlich</small><b>Perspektivgespräch</b><span>30 Minuten zu deiner Situation, mit deinen Zahlen.</span><i>Gespräch anfragen →</i></a>
+        <a class="reveal" href="https://t.me/+cY61Ux9mP_4zZTdk" target="_blank" rel="noopener" data-cta="einstieg-community"><small>Gemeinschaft</small><b>Community</b><span>Über 600 Menschen auf demselben Weg.</span><i>Reinschauen ↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 Ängste und Einwände -->
+  <section class="section" id="einwaende">
+    <div class="wrap">
+      <div class="reveal"><span class="eyebrow"><span class="dot"></span>Ganz ehrlich</span><h2 class="h2">Vielleicht denkst du gerade …</h2></div>
+      <div class="objections">
+        <article class="reveal"><h3>«Die Schweiz ist doch viel zu teuer.»</h3><p>Entscheidend ist nicht allein, wie teuer ein Land ist, sondern was dir nach allen Ausgaben übrig bleibt. Lass uns herausfinden, wie deine Situation aussehen könnte.</p></article>
+        <article class="reveal"><h3>«Ich kenne dort niemanden.»</h3><p>Genau deshalb ist eine Gemeinschaft von Menschen, die denselben Weg gegangen sind, so wertvoll. Du musst ihn nicht alleine gehen.</p></article>
+        <article class="reveal"><h3>«Ich weiss nicht, ob ich überhaupt einen Job finde.»</h3><p>Finde zuerst heraus, welche Möglichkeiten dir deine heutige Qualifikation in der Schweiz bietet.</p></article>
+        <article class="reveal"><h3>«Ich bin noch gar nicht bereit auszuwandern.»</h3><p>Das musst du auch nicht sein. Es geht erst einmal darum, deine Möglichkeiten kennenzulernen.</p></article>
+        <article class="reveal"><h3>«Was ist mit meiner Familie?»</h3><p>Familie und Kinder haben im Fahrplan ein eigenes Kapitel: Schulen, Betreuung, Kosten. Und im persönlichen Gespräch schauen wir auf eure Situation als Familie.</p></article>
+        <article class="reveal"><h3>«Was, wenn ich eine falsche Entscheidung treffe?»</h3><p>Eine gute Entscheidung beginnt mit den richtigen Informationen, realistischen Erwartungen und einem Plan. Du musst nicht heute entscheiden. Aber du kannst heute anfangen.</p></article>
+      </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section" id="faq">
+  <section class="section" id="faq" style="padding-top:0">
     <div class="wrap split">
-      <div class="reveal">
-        <span class="eyebrow"><span class="dot"></span>FAQ</span>
-        <h2 class="h2">Häufige Fragen</h2>
-      </div>
+      <div class="reveal"><span class="eyebrow"><span class="dot"></span>FAQ</span><h2 class="h2">Häufige Fragen</h2></div>
       <div class="faq reveal">
-        <details><summary>Was kostet der Schweiz-Fahrplan?</summary><p>Nichts. Der Guide und die 4 Themen-PDFs sind komplett kostenlos. Trag einfach deine E-Mail ein und du kannst alles sofort herunterladen, zusammen mit deinem Zugang zur Community.</p></details>
-        <details><summary>Wie komme ich in die Community?</summary><p>Sobald du deine E-Mail hinterlegt hast, schicken wir dir deinen persönlichen Einladungs-Link direkt per Mail. Einen öffentlichen Beitritts-Button gibt es bewusst nicht, so bleibt die Community ein Kreis aus wirklich interessierten Menschen.</p></details>
-        <details><summary>Was habe ich von der Community?</summary><p>Direkten Austausch mit Menschen, die den Schritt schon gegangen sind, konkrete Antworten zu Job, Wohnung, Behörden und Steuern, sowie Meetups digital und vor Ort. Kein anonymes Forum, sondern echte Kontakte.</p></details>
-        <details><summary>Ist der Community-Zugang wirklich kostenlos?</summary><p>Der Einstieg in die offene Community ist gratis. Wer später mehr will, kann optional Premium freischalten und bekommt zusätzliche Tools und den geschlossenen Kanal, das ist aber komplett freiwillig.</p></details>
-        <details><summary>Wann bekomme ich den Zugang?</summary><p>Sofort. Direkt nach dem Eintragen kannst du den Schweiz-Fahrplan herunterladen oder online abhaken, und du bekommst deinen Community-Zugang.</p></details>
-        <details><summary>Für wen ist Lebenplus?</summary><p>Für alle, die den Schritt in die Schweiz nicht dem Zufall überlassen wollen, egal ob du gerade planst, mitten im Umzug bist oder schon dort lebst.</p></details>
+        <details><summary>Was kostet der Schweiz-Fahrplan?</summary><p>Nichts. Der Guide und die 4 Themen-PDFs sind kostenlos, zusammen mit deinem Zugang zur Community.</p></details>
+        <details><summary>Muss ich mich schon entschieden haben?</summary><p>Nein. Viele starten mit dem Fahrplan, um überhaupt herauszufinden, ob die Schweiz für sie infrage kommt. Eine Verpflichtung gehst du nicht ein.</p></details>
+        <details><summary>Wofür braucht ihr meine Telefonnummer?</summary><p>Damit wir dir bei Fragen zum Fahrplan persönlich helfen können. Per WhatsApp schreiben wir dir nur, wenn du das Häkchen setzt. Werbeanrufe gibt es nicht.</p></details>
+        <details><summary>Wie komme ich in die Community?</summary><p>Deinen persönlichen Einladungs-Link bekommst du direkt nach dem Eintragen, auf der nächsten Seite und per E-Mail.</p></details>
+        <details><summary>Für wen ist Lebenplus?</summary><p>Für Menschen aus Deutschland und Österreich, die ihre Zukunft aktiv gestalten wollen, egal ob du gerade erst nachdenkst, planst oder schon in der Schweiz lebst.</p></details>
       </div>
     </div>
   </section>
 
+  <!-- 14 Finaler CTA -->
   <section class="final">
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span>Zugang zur Lebenplus-Community</span>
-      <h2 class="h2">Direkter Austausch. <span class="gold">Echte Kontakte.</span></h2>
-      <p>Antworten von Menschen, die den Weg schon gegangen sind. Der Zugang ist Mitgliedern vorbehalten: Deinen persönlichen Einladungs-Link bekommst du zusammen mit deinem Schweiz-Fahrplan.</p>
-      <a class="btn btn-gold" href="#freebie-form">Zugang freischalten <span class="arr" aria-hidden="true">→</span></a>
+      <span class="eyebrow"><span class="dot"></span>Dein erster Schritt</span>
+      <h2 class="h2">Du musst heute nicht entscheiden, ob du auswanderst. <span class="gold">Aber du kannst herausfinden, was möglich ist.</span></h2>
+      <p>Kostenlos. Unverbindlich. Keine Verpflichtung zur Auswanderung.</p>
+      <a class="btn btn-gold" href="#freebie-form" data-cta="final">Jetzt deine Möglichkeiten entdecken <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
 
+<div class="mcta" id="mcta" aria-hidden="true"><span><b>Schweiz-Fahrplan</b><small>kostenlos · sofort</small></span><a class="btn btn-gold btn-sm" href="#freebie-form" data-cta="mobil" tabindex="-1">Sichern <span class="arr" aria-hidden="true">→</span></a></div>
+
+
 <footer>
   <div class="wrap">
     <img src="wordmark.png" alt="Lebenplus" width="115" height="18" />
-    <nav aria-label="Links"><a href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/lebenplusofficial/" target="_blank" rel="noopener">Instagram</a><a href="webinar/">Webinar</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav>
+    <nav aria-label="Links"><a href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/lebenplusofficial/" target="_blank" rel="noopener">Instagram</a><a href="webinar/">Webinar</a><a href="90tage.html">Begleitung</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav>
     <span>© 2026 Lebenplus · Auswandern &amp; Leben in der Schweiz</span>
   </div>
 </footer>
@@ -543,6 +741,71 @@ footer a:hover { color: var(--text); }
     document.querySelectorAll('[data-date="short"]').forEach(function (el) { el.textContent = f({ weekday: "short", day: "numeric", month: "long" }) + " · " + f({ hour: "2-digit", minute: "2-digit" }) + " Uhr"; });
   }
 
+  /* Messpunkte (Umami/Meta laufen nur auf der Live-Domain) */
+  function track(n, d) { try { if (window.umami && umami.track) umami.track(n, d); } catch (e) {} try { if (window.fbq) fbq("trackCustom", n, d || {}); } catch (e) {} }
+  document.querySelectorAll("[data-cta]").forEach(function (a) { a.addEventListener("click", function () { track("cta-klick", { stelle: a.dataset.cta, thema: thema || "standard" }); }); });
+
+  /* Message Match: Einstieg passend zur Anzeige (?thema=politik|geld|familie|geschichte|arbeit) */
+  var VAR = {
+    politik: { h1: "Genug von politischen Diskussionen?", h1b: "Entdecke, welche Möglichkeiten du selbst hast.", lead: "Du kannst nicht alles verändern, was um dich herum passiert. Aber du kannst entscheiden, wie deine eigene Zukunft aussieht." },
+    geld: { h1: "Was ist deine Arbeit", h1b: "in der Schweiz wert?", lead: "Finde heraus, was du mit deinem heutigen Beruf in der Schweiz verdienen könntest und was dir nach Steuern, Miete und Krankenkasse wirklich übrig bleibt." },
+    familie: { h1: "Neue Perspektiven", h1b: "für dich und deine Familie.", lead: "Welche Zukunft möchtest du deinen Kindern ermöglichen? Wir zeigen dir, wie Familien den Schritt in die Schweiz planen und worauf es ankommt." },
+    geschichte: { h1: "Wir standen einmal genau dort,", h1b: "wo du heute stehst.", lead: "Wir haben Deutschland selbst verlassen. Heute zeigen wir anderen, wie sie herausfinden, ob dieser Weg auch für sie passt." },
+    arbeit: { h1: "Du arbeitest hart.", h1b: "Aber kommst du wirklich voran?", lead: "Mehr verdienen. Mehr erreichen. Mehr vom Leben haben. Finde heraus, welche Möglichkeiten dir die Schweiz bietet." }
+  };
+  var thema = ""; try { thema = (new URLSearchParams(location.search).get("thema") || "").toLowerCase(); } catch (e) {}
+  if (VAR[thema]) { document.querySelectorAll("[data-mm]").forEach(function (el) { var v = VAR[thema][el.dataset.mm]; if (v) el.textContent = v; }); } else thema = "";
+
+  /* Einladungsvideo (LP2.video), startet stumm, Ton per Knopf */
+  var LP2 = window.LP2 || {};
+  if (LP2.video) {
+    var mv = document.getElementById("mainVideo"), snd = document.getElementById("vidSound"), userSound = false;
+    if (LP2.videoPoster) mv.poster = LP2.videoPoster;
+    if (LP2.videoCaptions) { var tr = document.createElement("track"); tr.kind = "captions"; tr.srclang = "de"; tr.label = "Deutsch"; tr.src = LP2.videoCaptions; tr.default = true; mv.appendChild(tr); }
+    mv.src = LP2.video; document.getElementById("vidBlock").hidden = false;
+    document.getElementById("sumEyebrow").textContent = "Keine Zeit für das Video?"; document.getElementById("sumTitle").textContent = "Hier ist das Wichtigste auf einen Blick.";
+    mv.addEventListener("play", function () { track("video-start"); }, { once: true });
+    mv.addEventListener("volumechange", function () { if (!mv.muted && !userSound) { userSound = true; snd.hidden = true; track("video-ton-an"); } });
+    snd.addEventListener("click", function () { mv.muted = false; mv.currentTime = 0; mv.play(); });
+    if (!reduce && "IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting && mv.paused && !userSound && !mv.dataset.stopped) { mv.muted = true; snd.hidden = false; var pp = mv.play(); if (pp && pp.catch) pp.catch(function () {}); } else if (!es[0].isIntersecting && !mv.paused && !userSound) mv.pause(); }, { threshold: .5 }).observe(mv);
+  }
+
+  /* Schweiz-Potenzial-Check: Entscheidungsstand geht als PHASE an Brevo */
+  var Q = [
+    { q: "Was würdest du aktuell am liebsten in deinem Leben verändern?", a: ["Meine finanzielle Situation", "Meine berufliche Perspektive", "Meine Lebensqualität", "Meine persönliche Freiheit", "Die Zukunft meiner Familie"] },
+    { q: "Hast du schon einmal über eine Auswanderung nachgedacht?", a: ["Ja, sehr konkret", "Ja, aber ich bin noch unsicher", "Gelegentlich", "Bisher noch nicht wirklich", "Ich lebe schon in der Schweiz"] },
+    { q: "Was hält dich aktuell am meisten zurück?", a: ["Fehlende Informationen", "Finanzielle Unsicherheit", "Job- und Wohnungssuche", "Familie und soziales Umfeld", "Angst vor einer falschen Entscheidung"] }
+  ];
+  var PH = ["planung", "gedanke", "neugierig", "neugierig", "ausgewandert"];
+  var quiz = document.getElementById("quiz"), qi = 0, picks = [], phase = "";
+  try { phase = sessionStorage.getItem("lp-phase") || ""; } catch (e) {}
+  var escq = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+  function qStart() { quiz.innerHTML = '<div class="check-start"><span class="eyebrow">3 Fragen · 30 Sekunden · freiwillig</span><p>Es gibt kein Richtig oder Falsch. Antworte einfach aus dem Bauch heraus.</p><button class="btn btn-gold" type="button" id="qStart">Check starten <span class="arr" aria-hidden="true">→</span></button></div>'; document.getElementById("qStart").onclick = function () { qi = 0; picks = []; track("check-start"); qShow(); }; }
+  function qShow() {
+    var q = Q[qi];
+    quiz.innerHTML = '<div><div class="check-head"><span>Frage ' + (qi + 1) + ' / 3</span>' + (qi ? '<button type="button" class="check-back" id="qBack">← Zurück</button>' : '<span>Schweiz-Potenzial</span>') + '</div><div class="check-bar"><i style="width:' + (qi / 3 * 100) + '%"></i></div><p class="check-q">' + q.q + '</p><div class="check-opts">' + q.a.map(function (a, i) { return '<button type="button" data-v="' + i + '">' + a + '</button>'; }).join("") + '</div></div>';
+    quiz.querySelectorAll("[data-v]").forEach(function (b) { b.onclick = function () { picks[qi] = +b.dataset.v; qi++; qi < 3 ? qShow() : qDone(); }; });
+    var bk = document.getElementById("qBack"); if (bk) bk.onclick = function () { qi--; qShow(); };
+  }
+  function prePick(v) { var r = document.querySelector('#lpform input[name=phase][value="' + v + '"]'); if (r) r.checked = true; }
+  if (phase) setTimeout(function () { prePick(phase); }, 0);
+  function qDone() {
+    phase = PH[picks[1]]; try { sessionStorage.setItem("lp-phase", phase); } catch (e) {}
+    track("check-fertig", { phase: phase });
+    var motiv = Q[0].a[picks[0]], h = Q[2].a[picks[2]];
+    var t = phase === "ausgewandert" ? "Du bist schon da." : phase === "planung" ? "Du bist bereit für den nächsten Schritt." : phase === "gedanke" ? "Der Gedanke lässt dich nicht los." : "Schön, dass du neugierig bist.";
+    var p = phase === "ausgewandert" ? "Dann ist unsere Community genau richtig für dich: Austausch, Kontakte und Treffen vor Ort." : "Dir geht es um <b>" + escq(motiv.replace("Meine ", "deine ").replace("Die Zukunft meiner", "die Zukunft deiner")) + "</b>, und dich hält vor allem <b>" + escq(h) + "</b> zurück. Genau dafür ist der Schweiz-Fahrplan da: ehrliche Zahlen, die richtige Reihenfolge und Menschen, die den Weg kennen.";
+    prePick(phase);
+    quiz.innerHTML = '<div class="check-result"><div class="check-bar"><i style="width:100%"></i></div><span class="lvl">Dein Schwerpunkt: ' + escq(motiv) + '</span><h3>' + t + '</h3><p>' + p + '</p><p style="font-size:13px;color:var(--dim)">Keine Eignungsprüfung, sondern eine erste Orientierung.</p><div class="row"><a class="btn btn-gold" href="#freebie-form" data-cta="check">Lass uns deine Möglichkeiten entdecken <span class="arr" aria-hidden="true">→</span></a><button class="btn btn-ghost" type="button" id="qAgain">Nochmal</button></div></div>';
+    document.getElementById("qAgain").onclick = qStart;
+  }
+  qStart();
+
+  /* Handy: dauerhafte CTA-Leiste */
+  var mcta = document.getElementById("mcta"), ff = document.getElementById("freebie-form");
+  function onMcta() { var r = ff.getBoundingClientRect(); mcta.classList.toggle("show", window.scrollY > window.innerHeight * 0.9 && !(r.top < window.innerHeight && r.bottom > 0)); }
+  window.addEventListener("scroll", onMcta, { passive: true }); onMcta();
+
   /* Gehalts-Teaser */
   var calc = document.getElementById("calcForm");
   calc.addEventListener("submit", function (e) {
@@ -550,7 +813,7 @@ footer a:hover { color: var(--text); }
     var b = document.getElementById("beruf").value.trim();
     if (b) document.getElementById("calcLabel").textContent = "Typische Spanne als " + b;
     document.getElementById("calcVal").classList.add("locked");
-    setTimeout(function () { document.getElementById("freebie-form").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); document.getElementById("em").focus({ preventScroll: true }); }, 900);
+    setTimeout(function () { document.getElementById("freebie-form").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); document.getElementById("fn").focus({ preventScroll: true }); }, 900);
   });
 
   /* Herkunft (UTM) erfassen und merken (First-Touch) */
@@ -566,9 +829,9 @@ footer a:hover { color: var(--text); }
   })();
 
   /* Anmeldung → Brevo-Formular, danach Danke-Seite */
-  var form = document.getElementById("lpform"), msg = document.getElementById("lpmsg"), phase = "";
+  var form = document.getElementById("lpform"), msg = document.getElementById("lpmsg");
   if (!LP.formEndpoint) document.getElementById("testNote").hidden = false;
-  form.addEventListener("change", function (e) { if (e.target.name === "phase") { form.querySelector("[data-phase-pick]").classList.remove("err"); if (msg.textContent.indexOf("wo du gerade stehst") > -1) msg.textContent = ""; } });
+  form.addEventListener("change", function (e) { if (e.target.name === "phase") { form.querySelector("[data-phase-pick]").classList.remove("err"); if (msg.textContent.indexOf("wo du gerade stehst") > -1) msg.textContent = ""; try { sessionStorage.setItem("lp-phase", e.target.value); } catch (x) {} } });
   form.addEventListener("submit", function (e) {
     e.preventDefault(); msg.textContent = "";
     if (form.company.value) return; // Spam-Falle
@@ -580,7 +843,7 @@ footer a:hover { color: var(--text); }
     pp.classList.remove("err"); phase = pick.value;
     var btn = form.querySelector("button[type=submit]"), old = btn.innerHTML;
     btn.disabled = true; btn.textContent = "Wird gesendet …";
-    var next = function () { location.href = "danke.html?e=" + encodeURIComponent(mail) + "&n=" + encodeURIComponent(name) + "&p=" + phase; };
+    var next = function () { track("anmeldung", { thema: thema || "standard", phase: phase || "" }); location.href = "danke.html?e=" + encodeURIComponent(mail) + "&n=" + encodeURIComponent(name) + (phase ? "&p=" + phase : ""); };
     if (!LP.formEndpoint) {
       if (live) { btn.disabled = false; btn.innerHTML = old; msg.textContent = "Die Anmeldung ist gerade nicht möglich. Bitte schreib uns an team@lebenplus-consulting.ch."; return; }
       console.info("Vorschau: LP.formEndpoint ist leer, Anmeldung wird nicht gespeichert."); next(); return;
@@ -593,6 +856,7 @@ footer a:hover { color: var(--text); }
     // Brevo-Attribute: SOURCE, MEDIUM, CAMPAIGN, CONTENT (utm_term wird nicht gespeichert)
     ["source", "medium", "campaign", "content"].forEach(function (k) { fd.append(k.toUpperCase(), UTM["utm_" + k] || ""); });
     fd.append("REFERRER", UTM.ref || document.referrer || "");
+    if (thema && !UTM.utm_content) fd.set("CONTENT", "thema-" + thema);
     fd.append("email_address_check", ""); fd.append("locale", "de");
     fetch(LP.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(next).catch(function () {
       btn.disabled = false; btn.innerHTML = old; msg.textContent = "Da ist etwas schiefgelaufen. Bitte versuch es nochmal.";

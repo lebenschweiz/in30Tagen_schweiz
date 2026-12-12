@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c0b09">
 <link rel="icon" href="../favicon-32.png" sizes="32x32">
 
-<title>Der Schweiz-Fahrplan – Lebenplus Guide</title>
+<title>V2 · Der Schweiz-Fahrplan – Lebenplus Guide</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 @page { size: A4; margin: 0; }
@@ -120,12 +119,28 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
 .lp-dl-h{max-width:794px;margin:0 auto 10px;padding:0 6px;font:500 11px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 @media (max-width:600px){.lp-dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media print{.lp-dl,.lp-dl-h{display:none}}
+
+/* ---------- V2: Zwischenkarten zwischen den Seiten (nur online, nicht im Druck) ---------- */
+.lp-br{max-width:794px;margin:0 auto 18px;padding:22px 26px;border-radius:10px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(203,166,92,.14),var(--ink2) 60%);font-family:var(--fb);display:grid;gap:10px}
+.lp-br small{font:500 11px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.lp-br h3{font-family:var(--fd);font-size:24px;line-height:1.15;margin:0}
+.lp-br p{color:var(--muted);font-size:15px;line-height:1.55;margin:0}
+.lp-br .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.lp-br a.b{display:inline-block;background:var(--grad);color:#1a1305;font-weight:700;font-size:14px;border-radius:30px;padding:10px 18px;text-decoration:none}
+.lp-br a.g{display:inline-block;border:1px solid var(--line2);color:var(--gold-hi);font-weight:600;font-size:14px;border-radius:30px;padding:9px 18px;text-decoration:none}
+.lp-br .q{font-family:var(--fd);font-size:19px;color:var(--gold-hi)}
+.lp-br.hello{grid-template-columns:84px minmax(0,1fr);align-items:center;gap:8px 18px}
+.lp-br.hello img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);grid-row:span 3}
+.lp-br video{width:100%;border-radius:8px;background:#000;grid-column:1/-1}
+@media (max-width:600px){.lp-br{margin-left:6px;margin-right:6px;padding:18px}.lp-br h3{font-size:20px}.lp-br.hello{grid-template-columns:60px minmax(0,1fr)}.lp-br.hello img{width:60px;height:60px}}
+@media print{.lp-br{display:none}}
 </style></head>
 <body>
 <div class="lp-bar" role="region" aria-label="Fortschritt"><div class="in">
   <img src="../wordmark.png" alt="LEBENPLUS">
   <div class="prog"><span><b id="lpDone">0</b> / <span id="lpTotal">0</span> <span class="t">erledigt</span></span><div class="track"><i id="lpTrack"></i></div></div>
   <a class="jump" href="#checkliste">Zur Checkliste</a>
+  <a class="jump" href="../webinar/">Webinar</a>
   <a href="Lebenplus_Schweiz-Fahrplan_2027.pdf" download>PDF</a>
 </div></div>
 <p class="lp-dl-h">Downloads (PDF)</p>
@@ -135,6 +150,15 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   <a href="Lebenplus_Fahrplan_Teil2_Wohnung-und-Ankommen.pdf" download><img src="covers/wohnung-und-ankommen.jpg" alt="" width="520" height="735"><span><b>Teil 2</b>Wohnung &amp; Ankommen</span></a>
   <a href="Lebenplus_Fahrplan_Teil3_Versicherung-Steuern-Alltag.pdf" download><img src="covers/versicherung-steuern-alltag.jpg" alt="" width="520" height="735"><span><b>Teil 3</b>Krankenkasse, Steuern &amp; Alltag</span></a>
   <a href="Lebenplus_Fahrplan_Teil4_Master-Checkliste.pdf" download><img src="covers/master-checkliste.jpg" alt="" width="520" height="735"><span><b>Teil 4</b>Master-Checkliste</span></a>
+</div>
+
+
+<div class="lp-br hello" id="hallo">
+  <img src="../media/lebenplus_founders.jpg" alt="Johannes und Eugen">
+  <small>Persönlich von Johannes &amp; Eugen</small>
+  <h3>Schön, dass du da bist. Wir standen einmal genau dort, wo du heute stehst.</h3>
+  <p>Dieser Fahrplan beantwortet die Fragen, die wir uns damals selbst gestellt haben. Lies ihn in Ruhe, hak ab, was du erledigt hast, und stell dir bei jedem Kapitel eine Frage: Was würde das für mich bedeuten?</p>
+  <video id="fpVideo" controls playsinline preload="metadata" hidden></video>
 </div>
 
 <!-- ============ 1 COVER ============ -->
@@ -329,6 +353,12 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   <p class="small">Beispielrechnung mit gerundeten Richtwerten. Pensionskassen-, NBU- und Quellensteuersätze hängen von Alter, Arbeitgeber, Kanton, Zivilstand und Konfession ab.</p>
   <div class="foot"><img src="../wordmark.png" alt=""><span>03 · Lohn-Realität · 5</span></div>
 </section>
+<div class="lp-br">
+  <small>Frage an dich</small>
+  <p class="q">Wie viel könntest du mit deiner heutigen Qualifikation in der Schweiz verdienen, und was bliebe dir übrig?</p>
+  <p>Das Beispiel oben ist ein Durchschnitt. Deine Rechnung hängt von Beruf, Kanton und Familie ab. In einer persönlichen Potenzialanalyse rechnen wir sie mit deinen echten Zahlen durch, kostenlos und unverbindlich.</p>
+  <div class="row"><a class="b" href="../90tage.html#gespraech">Meine Zahlen durchrechnen lassen →</a></div>
+</div>
 
 <!-- ============ 6 BEWERBEN ============ -->
 <section class="page">
@@ -418,6 +448,12 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   </div>
   <div class="foot"><img src="../wordmark.png" alt=""><span>05 · Gespräch · 7</span></div>
 </section>
+<div class="lp-br">
+  <small>Live mit einem Recruiter aus Zürich</small>
+  <h3>Woran Bewerbungen aus Deutschland scheitern, hörst du im Webinar aus erster Hand.</h3>
+  <p>Im kostenlosen Livewebinar zeigen wir dir, wie Schweizer Recruiter lesen, was am Ende übrig bleibt und welche Fehler du vermeiden solltest. Kein Verkaufsgespräch.</p>
+  <div class="row"><a class="b" href="../webinar/">Kostenlosen Webinarplatz sichern →</a></div>
+</div>
 
 <!-- ============ 8 BEWILLIGUNGEN ============ -->
 <section class="page">
@@ -489,6 +525,12 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   <div class="tip"><strong>Hausordnung ernst nehmen:</strong> Waschküchen-Plan, Ruhezeiten und Mülltrennung sind Teil des Mietvertrags. Wer sich daran hält, hat schnell gute Nachbarn.</div>
   <div class="foot"><img src="../wordmark.png" alt=""><span>07 · Wohnung · 9</span></div>
 </section>
+<div class="lp-br">
+  <small>Du musst das nicht alleine machen</small>
+  <h3>Wohnungssuche ist der Teil, an dem die meisten verzweifeln.</h3>
+  <p>In unserer Community tauschen sich über 600 Menschen aus, die genau das gerade durchmachen oder schon hinter sich haben: Tipps zu Regionen, Verwaltungen und Besichtigungen.</p>
+  <div class="row"><a class="g" href="https://t.me/+cY61Ux9mP_4zZTdk" target="_blank" rel="noopener">Zur Community ↗</a></div>
+</div>
 
 <!-- ============ 10 ERSTE 14 TAGE ============ -->
 <section class="page">
@@ -692,6 +734,12 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   <div class="tip"><strong>Wohnort mit Kindern wählen:</strong> Schau dir neben Miete und Steuern auch Schulweg, Tagesstrukturen und Kita-Angebot der Gemeinde an. Die Webseite der Gemeinde zeigt fast alles.</div>
   <div class="foot"><img src="../wordmark.png" alt=""><span>12 · Familie · 14</span></div>
 </section>
+<div class="lp-br">
+  <small>Frage an dich</small>
+  <p class="q">Welche Zukunft möchtest du deiner Familie ermöglichen?</p>
+  <p>Mit Familie ist der Schritt grösser, und jede Situation ist anders. Im persönlichen Perspektivgespräch schauen wir gemeinsam auf eure Lage: Schule, Betreuung, Kosten und was für euch realistisch ist.</p>
+  <div class="row"><a class="b" href="../90tage.html#gespraech">Perspektivgespräch anfragen →</a></div>
+</div>
 
 <!-- ============ ARBEITSRECHT ============ -->
 <section class="page">
@@ -790,6 +838,12 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   </div>
   <div class="foot"><img src="../wordmark.png" alt=""><span>15 · Fehler · 17</span></div>
 </section>
+<div class="lp-br">
+  <small>Ehrlich gefragt</small>
+  <p class="q">Welcher dieser Fehler wäre dir passiert?</p>
+  <p>Die meisten davon kosten nicht nur Geld, sondern Monate. Im Livewebinar gehen wir die wichtigsten durch, zusammen mit einem Recruiter aus Zürich, und beantworten deine Fragen live.</p>
+  <div class="row"><a class="b" href="../webinar/">Kostenlosen Webinarplatz sichern →</a><a class="g" href="../90tage.html#gespraech">Lieber persönlich sprechen</a></div>
+</div>
 
 <!-- ============ 15 CHECKLISTE 1 ============ -->
 <section class="page" id="checkliste">
@@ -905,11 +959,11 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   <div style="position:absolute;left:18mm;right:18mm;top:70mm">
     <div class="chap"><span class="n">17</span><p class="eyebrow" style="margin:0">Dein nächster Schritt</p></div>
     <h2 style="font-size:34pt">Du musst den Weg<br><span class="g">nicht allein gehen.</span></h2>
-    <p class="lead" style="max-width:155mm">Dieser Guide gibt dir den Plan. Wenn du ihn mit jemandem gehen willst, der ihn kennt, hast du drei Möglichkeiten:</p>
+    <p class="lead" style="max-width:155mm">Du musst heute nicht entscheiden, ob du auswanderst. Aber du kannst herausfinden, was für dich möglich ist. Drei Wege, alle kostenlos:</p>
     <div class="grid3" style="margin-top:6mm">
       <div class="card gold"><span class="tag">Kostenlos · Live</span><h3>Livewebinar</h3><p>Dienstag, 22. Dezember 2026, 19:00 Uhr. Arbeitsmarkt, Chancen, Bewerben nach Schweizer Art, mit Blick eines Schweizer Recruiters.</p><p style="margin:0"><a href="https://lebenplus-community.ch/webinar/">lebenplus-community.ch/webinar</a></p></div>
       <div class="card"><span class="tag">Kostenlos</span><h3>Community</h3><p>Über 600 Menschen auf dem Weg in die Schweiz. Fragen stellen, Erfahrungen teilen, Kontakte knüpfen.</p><p style="margin:0"><a href="https://t.me/+cY61Ux9mP_4zZTdk">Zur Telegram-Community</a></p></div>
-      <div class="card"><span class="tag">Persönlich</span><h3>90-Tage-Begleitung</h3><p>Wir gehen den Fahrplan mit dir: Unterlagen, Bewerbungen, Training bis zur Zusage. Start mit einem kostenlosen Aufnahme-Check.</p><p style="margin:0"><a href="https://lebenplus-community.ch/90tage.html">Aufnahme-Check anfragen</a></p></div>
+      <div class="card"><span class="tag">Persönlich</span><h3>Perspektivgespräch</h3><p>30 Minuten zu deiner Situation, mit deinen Zahlen. Wenn du willst, gehen wir den Fahrplan danach gemeinsam, bis zur Zusage.</p><p style="margin:0"><a href="https://lebenplus-community.ch/90tage.html#gespraech">Gespräch anfragen</a></p></div>
     </div>
     <div style="margin-top:10mm;display:flex;align-items:center;gap:6mm">
       <a class="cta" href="https://lebenplus-community.ch/webinar/">Platz im Webinar sichern →</a>
@@ -919,6 +973,11 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
   <div class="foot" style="color:var(--dim)"><img src="../wordmark.png" alt=""><span>© Lebenplus Consulting · lebenplus-community.ch</span></div>
 </section>
 
+<script>
+  /* V2: persönliche Videobotschaft (45–90 Sek.) oben im Fahrplan. Leer = kein Video. */
+  window.LP2 = { fahrplanVideo: "", fahrplanVideoPoster: "" };
+  (function(){ var v = window.LP2.fahrplanVideo; if (!v) return; var el = document.getElementById("fpVideo"); el.src = v; if (window.LP2.fahrplanVideoPoster) el.poster = window.LP2.fahrplanVideoPoster; el.hidden = false; })();
+</script>
 <script>
 (function(){
   var KEY="lp-fahrplan-v1", items=[].slice.call(document.querySelectorAll("ul.box li")), state={};
