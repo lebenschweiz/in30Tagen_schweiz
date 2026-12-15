@@ -1,0 +1,20 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>LEBENPLUS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://lebenplus-community.ch/">
+<!-- YouTube-Kanal-Link: lebenplus-community.ch/yt → Startseite mit Herkunft "youtube".
+     Die Startseite speichert die UTM-Werte (First-Touch, localStorage "lp_utm") und schickt sie mit jeder Anmeldung an Brevo (SOURCE/MEDIUM/CAMPAIGN).
+     Umami und Meta-Pixel sehen die UTM-Werte in der Adresse der Startseite. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!q.get("utm_source")) q.set("utm_source", "youtube");
+  if (!q.get("utm_medium")) q.set("utm_medium", "bio");
+  if (!q.get("utm_campaign")) q.set("utm_campaign", "linkinbio");
+  location.replace("/?" + q.toString() + location.hash);
+})();
+</script>
+<meta http-equiv="refresh" content="1; url=/?utm_source=youtube&amp;utm_medium=bio&amp;utm_campaign=linkinbio">
+</head>
+<body style="background:#0b0b0b;color:#cba65c;font-family:system-ui,sans-serif;text-align:center;padding-top:40vh">
+<p><a href="/?utm_source=youtube&amp;utm_medium=bio&amp;utm_campaign=linkinbio" style="color:#cba65c">Weiter zu LEBENPLUS</a></p>
+</body></html>
