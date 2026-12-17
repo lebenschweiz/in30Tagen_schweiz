@@ -555,6 +555,27 @@ a.inline { color: var(--gold-hi); }
 .phase-opts label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
 .phase-pick.err .phase-opts label { border-color: #d9826b; }
 @media (max-width: 380px) { .phase-opts { grid-template-columns: 1fr; } }
+
+/* 2027: Startrampe */
+.launch { position: relative; overflow: hidden; isolation: isolate; padding: clamp(90px, 12vw, 150px) 0; }
+.launch-bg { position: absolute; inset: 0; z-index: -2; background: url(../media/schweiz/brienzersee.jpg) center 35%/cover no-repeat; transform: scale(1.06); }
+.launch::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,11,9,.92) 0%, rgba(12,11,9,.7) 45%, rgba(12,11,9,.25) 100%), linear-gradient(180deg, rgba(12,11,9,.9), rgba(12,11,9,0) 30%, rgba(12,11,9,0) 70%, rgba(12,11,9,.95)); }
+.launch-year { position: absolute; right: 3vw; top: 50%; transform: translateY(-50%); z-index: -1; font-family: var(--f-display); font-weight: 800; font-size: clamp(150px, 30vw, 420px); line-height: .8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(240,220,160,.28); pointer-events: none; user-select: none; }
+.launch-inner { max-width: 640px; }
+.launch h2 { font-size: clamp(38px, 5.6vw, 72px); margin: 14px 0 18px; }
+.launch .intro { font-size: clamp(17px, 1.6vw, 19px); color: var(--text); opacity: .86; margin: 0 0 34px; }
+.launch-steps { list-style: none; margin: 0 0 38px; padding: 0 0 0 30px; position: relative; display: grid; gap: 22px; }
+.launch-steps::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: linear-gradient(0deg, rgba(203,166,92,.15), var(--gold) 60%, #f3dc9c); transform-origin: bottom; transform: scaleY(0); transition: transform 1.6s var(--ease) .2s; }
+.launch-inner:not(.pre) .launch-steps::before { transform: scaleY(1); }
+.launch-steps li { position: relative; }
+.launch-steps li::before { content: ""; position: absolute; left: -29px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(203,166,92,.12); }
+.launch-steps li:last-child::before { background: var(--gold); box-shadow: 0 0 18px 4px rgba(243,220,156,.55); }
+.launch-steps b { display: block; font-family: var(--f-mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.launch-steps span { font-size: 17px; }
+.launch-rocket { display: inline-block; margin-left: 6px; transition: transform .5s var(--ease); }
+.launch .btn:hover .launch-rocket { transform: translate(3px, -4px) rotate(-8deg); }
+@media (max-width: 720px) { .launch-year { top: 14%; right: -6vw; transform: none; font-size: 46vw; } .launch::before { background: linear-gradient(180deg, rgba(12,11,9,.9), rgba(12,11,9,.72) 35%, rgba(12,11,9,.86) 75%, rgba(12,11,9,.97)); } }
+@media (prefers-reduced-motion: reduce) { .launch-steps::before { transition: none; transform: none; } }
 </style>
 </head>
 <body>
@@ -790,6 +811,25 @@ a.inline { color: var(--gold-hi); }
       <div class="reveal comm">
         <p>Über 600 Mitglieder in unserer Telegram-Community tauschen sich zu Jobs, Wohnungen und Behörden aus.</p>
         <div class="row"><a class="btn btn-dark" href="#anmeldung" data-cta="community">Im Webinar dabei sein <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-line" href="https://t.me/+cY61Ux9mP_4zZTdk" target="_blank" rel="noopener">Community ansehen ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2027: Motivation vor der Anmeldung -->
+  <section class="launch" id="2027" aria-labelledby="launchTitle">
+    <div class="launch-bg" aria-hidden="true"></div>
+    <div class="launch-year" aria-hidden="true">2027</div>
+    <div class="wrap">
+      <div class="launch-inner reveal">
+        <span class="eyebrow"><span class="dot"></span>Neues Jahr, neues Leben</span>
+        <h2 class="h2" id="launchTitle">2027 wartet dein <span class="gold">Lebenplus</span> in der Schweiz.</h2>
+        <p class="intro">Wer jetzt plant, startet im neuen Jahr durch wie eine Rakete. Das Webinar ist dein Startschuss.</p>
+        <ol class="launch-steps">
+          <li><b>22. Dezember · Zündung</b><span>Im Webinar erfährst du, was für dich möglich ist.</span></li>
+          <li><b>Januar · Countdown</b><span>Plan, Unterlagen und die ersten Bewerbungen.</span></li>
+          <li><b>2027 · Abheben</b><span>Neuer Job, neues Zuhause, dein Lebenplus.</span></li>
+        </ol>
+        <a class="btn btn-gold" href="#anmeldung" data-cta="2027">2027 durchstarten: Platz sichern <span class="launch-rocket" aria-hidden="true">🚀</span></a>
       </div>
     </div>
   </section>
