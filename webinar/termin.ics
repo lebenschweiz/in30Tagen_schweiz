@@ -7,10 +7,10 @@ BEGIN:VEVENT
 UID:webinar-20261222@lebenplus-community.ch
 DTSTAMP:20261206T140000Z
 DTSTART:20261222T180000Z
-DTEND:20261222T190000Z
+DTEND:20261222T191500Z
 SUMMARY:Lebenplus Livewebinar: Dein Neustart in der Schweiz
-DESCRIPTION:Den Zoom-Link bekommst du vor dem Webinar per E-Mail.
-LOCATION:Online (Zoom)
+DESCRIPTION:Den Google-Meet-Link bekommst du vor dem Webinar per E-Mail.
+LOCATION:Online (Google Meet)
 URL:https://lebenplus-community.ch/webinar/
 BEGIN:VALARM
 TRIGGER:-PT1H
