@@ -250,7 +250,7 @@ home = f"""    <section class="hero-split">
       <div class="container reveal">
         <h2>Miete Deinen Podcastraum</h2>
         <p>Miete jetzt Deinen eigenen Podcastraum inklusive Beratung und Bearbeitung. Wir vermieten unsere Podcasträumlichkeiten und bieten unsere Erfahrung und Beratungsdienste.</p>
-        <a class="btn" href="https://podcastplus.ch/" target="_blank" rel="noopener">Mehr erfahren</a>
+        <a class="btn" href="kontakt/">Mehr erfahren</a>
       </div>
     </section>"""
 page("", "", home)
@@ -465,6 +465,7 @@ nf = """    <section class="container page-head center" style="padding:120px 24p
     </section>"""
 page("404tmp/", "Seite nicht gefunden", nf)
 src = open(os.path.join(OUT, "404tmp/index.html")).read().replace('href="../', 'href="/').replace('src="../', 'src="/')
+src = "\n".join(l for l in src.split("\n") if "/404tmp/" not in l)  # keine Canonical/og:url auf eine nicht existierende Seite
 open(os.path.join(OUT, "404.html"), "w").write(src.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n  <meta name="theme-color"'))
 os.remove(os.path.join(OUT, "404tmp/index.html")); os.rmdir(os.path.join(OUT, "404tmp"))
 
