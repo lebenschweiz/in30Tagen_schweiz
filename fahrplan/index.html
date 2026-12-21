@@ -134,6 +134,39 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
 .lp-br video{width:100%;border-radius:8px;background:#000;grid-column:1/-1}
 @media (max-width:600px){.lp-br{margin-left:6px;margin-right:6px;padding:18px}.lp-br h3{font-size:20px}.lp-br.hello{grid-template-columns:60px minmax(0,1fr)}.lp-br.hello img{width:60px;height:60px}}
 @media print{.lp-br{display:none}}
+
+/* ---------- Handy: Seiten nicht als verkleinertes A4 zeigen, sondern lesbar umbrechen ---------- */
+@media screen and (max-width:700px){
+  body{padding-top:58px}
+  .page{width:auto;height:auto;overflow:visible;margin:0 6px 14px;padding:30px 18px 64px;border-radius:10px}
+  .page[style*="padding:0"]{padding:0!important;display:flex;flex-direction:column}
+  .page>div[style*="position:absolute"]{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;padding:22px 18px}
+  .page[style*="padding:0"]>div[style*="bottom:26mm"]{margin-top:auto;padding-top:200px;padding-bottom:60px}
+  .page:first-of-type{min-height:calc(100svh - 70px)}
+  .page[style*="padding:0"]>div[style*="top:70mm"]{padding-top:120px;padding-bottom:70px}
+  .page h1{font-size:42px!important;line-height:1!important}
+  .page>div[style*="bottom:26mm"]>div[style*="display:flex"]{flex-wrap:wrap;gap:6px 14px!important}
+  h2,.page h2[style]{font-size:28px!important;line-height:1.1}
+  .chap .n{font-size:40px}
+  .lead{font-size:15px!important}
+  .grid2,.grid3,.steps,.weeks{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .steps{gap:8px!important}
+  .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-8px;transform:translate(-50%,50%)}
+  .phase{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  .card p,ul.ck li,.err p,.weeks div,.step p,.tip,td{font-size:13.5px}
+  ul.box li{font-size:14.5px;padding:9px 0 9px 32px}
+  ul.box li::before{width:20px;height:20px;top:8px;border-radius:5px}
+  ul.box li.done::after{left:7px;top:11px;width:6px;height:11px;border-width:0 2.5px 2.5px 0}
+  .small{font-size:12px}
+  .page table:has(th:nth-child(4)) tr:first-child{display:none}
+  .page table:has(th:nth-child(4)) tr{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+  .page table:has(th:nth-child(4)) td{border:0;padding:2px 0}
+  .page table:has(th:nth-child(4)) td:first-child{grid-row:span 3}
+  .page table:has(th:nth-child(4)) td:nth-child(3)::before{content:"Dauer: ";color:var(--gold)}
+  .foot{left:18px;right:18px;bottom:20px;gap:10px}
+  .foot span{text-align:right}
+  .page>div[style*="display:flex"],.page div[style*="margin-top:10mm"]{flex-wrap:wrap}
+}
 </style></head>
 <body>
 <div class="lp-bar" role="region" aria-label="Fortschritt"><div class="in">
@@ -196,7 +229,7 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
     <div>
       <p class="eyebrow">Inhalt</p>
       <table style="font-size:9.6pt">
-        <tr><td>01 · Die richtige Reihenfolge</td><td class="r">3</td></tr>
+        <tr><td>01 · Die bewährte Reihenfolge</td><td class="r">3</td></tr>
         <tr><td>02 · Dein 90-Tage-Fahrplan</td><td class="r">4</td></tr>
         <tr><td>03 · Die Lohn-Realität</td><td class="r">5</td></tr>
         <tr><td>04 · Bewerben nach Schweizer Art</td><td class="r">6</td></tr>
@@ -223,8 +256,8 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
 <!-- ============ 3 REIHENFOLGE ============ -->
 <section class="page">
   <div class="chap"><span class="n">01</span><p class="eyebrow" style="margin:0">Das Prinzip</p></div>
-  <h2>Die richtige <span class="g">Reihenfolge.</span></h2>
-  <p class="lead">Für EU- und EFTA-Bürger ist nicht die Bewilligung der Engpass, sondern der Job. Wer die Schritte in dieser Reihenfolge geht, spart Monate und viel Geld.</p>
+  <h2>Die bewährte <span class="g">Reihenfolge.</span></h2>
+  <p class="lead">Für EU- und EFTA-Bürger ist meist nicht die Bewilligung der Engpass, sondern der Job. In den meisten Fällen spart diese Reihenfolge Monate und viel Geld. Jede Situation ist aber anders: Ob bei dir zuerst Job, Wohnung oder Kanton kommt, schauen wir uns individuell mit dir an.</p>
   <div class="steps">
     <div class="step"><div class="n">SCHRITT 1</div><h3>Job</h3><p>Schweizer Unterlagen, gezielte Bewerbungen, Gespräche.</p></div>
     <div class="step"><div class="n">SCHRITT 2</div><h3>Vertrag</h3><p>Unterschriebener Arbeitsvertrag mit Lohn, Pensum, Start.</p></div>
@@ -236,7 +269,7 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
     <div class="card">
       <span class="tag">Mythos</span>
       <h3>«Ich brauche erst eine Wohnung, dann suche ich Arbeit.»</h3>
-      <p>Ohne Arbeitsvertrag und Schweizer Einkommen sind deine Chancen bei Vermietern gering. Und solange du keinen Job hast, zahlst du doppelt Miete. <strong>Erst der Vertrag, dann die Wohnung.</strong> Für den Übergang reicht ein möbliertes Zimmer.</p>
+      <p>Ohne Arbeitsvertrag und Schweizer Einkommen sind deine Chancen bei Vermietern gering. Und solange du keinen Job hast, zahlst du doppelt Miete. <strong>Meist gilt: erst der Vertrag, dann die Wohnung.</strong> Für den Übergang reicht ein möbliertes Zimmer.</p>
     </div>
     <div class="card">
       <span class="tag">Mythos</span>
@@ -269,7 +302,7 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
     <div>
       <h3>Unterlagen &amp; Vorbereitung</h3>
       <div class="weeks">
-        <div><b>Woche 1:</b> Standort klären. Welche Rolle, welche Region, welches Lohnband? Drei Zielkantone festlegen.</div>
+        <div><b>Woche 1:</b> Standort klären. Welche Rolle, welche Region, welches Lohnband? Zielkantone eingrenzen (wir schauen sie individuell mit dir an).</div>
         <div><b>Woche 2:</b> Lebenslauf auf Schweizer Standard bringen (Seite 6). Arbeitszeugnisse sammeln, Referenzen anfragen.</div>
         <div><b>Woche 3:</b> Diplome prüfen: Ist dein Beruf reglementiert? Falls ja, Anerkennung jetzt starten.</div>
         <div><b>Woche 4:</b> LinkedIn auf Schweiz ausrichten (Standort, «open to work» für CH), Lohn-Realität durchrechnen.</div>
@@ -821,7 +854,7 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
     <div>
       <div class="err"><div class="x">1</div><div><h3>Deutsche Bewerbung 1:1 verschicken</h3><p>Ohne Zeugnisse, Referenzen und CHF-Lohnwunsch wirkt sie unvollständig.</p></div></div>
       <div class="err"><div class="x">2</div><div><h3>Lohn in Euro denken</h3><p>Wer umrechnet, verlangt zu wenig und verliert über Jahre viel Geld.</p></div></div>
-      <div class="err"><div class="x">3</div><div><h3>Erst Wohnung, dann Job</h3><p>Doppelte Miete, schwaches Dossier, unnötiger Druck.</p></div></div>
+      <div class="err"><div class="x">3</div><div><h3>Erst Wohnung, dann Job</h3><p>Ohne Plan heisst das oft: doppelte Miete, schwaches Dossier, unnötiger Druck.</p></div></div>
       <div class="err"><div class="x">4</div><div><h3>Massenbewerbungen</h3><p>50 gleiche Mails bringen weniger als 8 gezielte mit Bezug zur Firma.</p></div></div>
       <div class="err"><div class="x">5</div><div><h3>Krankenkasse vergessen</h3><p>Nach 3 Monaten wird es teuer: Die Kasse kann einen Prämienzuschlag verlangen, und der Kanton weist dich zu.</p></div></div>
     </div>
@@ -993,7 +1026,7 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
     li.addEventListener("click",toggle);
     li.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle();}});});
   update();
-  function fit(){var vw=Math.min(window.innerWidth,(window.screen&&screen.width)||window.innerWidth);var w=Math.min(1,(vw-12)/794);document.querySelectorAll(".page").forEach(function(p){p.style.zoom=w<1?w:""});}
+  function fit(){var vw=Math.min(window.innerWidth,(window.screen&&screen.width)||window.innerWidth);var w=vw<=700?1:Math.min(1,(vw-12)/794);document.querySelectorAll(".page").forEach(function(p){p.style.zoom=w<1?w:""});}
   window.addEventListener("resize",fit);fit();
 })();
 </script>
