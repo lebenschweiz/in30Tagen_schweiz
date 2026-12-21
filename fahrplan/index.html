@@ -134,6 +134,39 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
 .lp-br video{width:100%;border-radius:8px;background:#000;grid-column:1/-1}
 @media (max-width:600px){.lp-br{margin-left:6px;margin-right:6px;padding:18px}.lp-br h3{font-size:20px}.lp-br.hello{grid-template-columns:60px minmax(0,1fr)}.lp-br.hello img{width:60px;height:60px}}
 @media print{.lp-br{display:none}}
+
+/* ---------- Handy: Seiten nicht als verkleinertes A4 zeigen, sondern lesbar umbrechen ---------- */
+@media screen and (max-width:700px){
+  body{padding-top:58px}
+  .page{width:auto;height:auto;overflow:visible;margin:0 6px 14px;padding:30px 18px 64px;border-radius:10px}
+  .page[style*="padding:0"]{padding:0!important;display:flex;flex-direction:column}
+  .page>div[style*="position:absolute"]{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;padding:22px 18px}
+  .page[style*="padding:0"]>div[style*="bottom:26mm"]{margin-top:auto;padding-top:200px;padding-bottom:60px}
+  .page:first-of-type{min-height:calc(100svh - 70px)}
+  .page[style*="padding:0"]>div[style*="top:70mm"]{padding-top:120px;padding-bottom:70px}
+  .page h1{font-size:42px!important;line-height:1!important}
+  .page>div[style*="bottom:26mm"]>div[style*="display:flex"]{flex-wrap:wrap;gap:6px 14px!important}
+  h2,.page h2[style]{font-size:28px!important;line-height:1.1}
+  .chap .n{font-size:40px}
+  .lead{font-size:15px!important}
+  .grid2,.grid3,.steps,.weeks{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .steps{gap:8px!important}
+  .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-8px;transform:translate(-50%,50%)}
+  .phase{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  .card p,ul.ck li,.err p,.weeks div,.step p,.tip,td{font-size:13.5px}
+  ul.box li{font-size:14.5px;padding:9px 0 9px 32px}
+  ul.box li::before{width:20px;height:20px;top:8px;border-radius:5px}
+  ul.box li.done::after{left:7px;top:11px;width:6px;height:11px;border-width:0 2.5px 2.5px 0}
+  .small{font-size:12px}
+  .page table:has(th:nth-child(4)) tr:first-child{display:none}
+  .page table:has(th:nth-child(4)) tr{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+  .page table:has(th:nth-child(4)) td{border:0;padding:2px 0}
+  .page table:has(th:nth-child(4)) td:first-child{grid-row:span 3}
+  .page table:has(th:nth-child(4)) td:nth-child(3)::before{content:"Dauer: ";color:var(--gold)}
+  .foot{left:18px;right:18px;bottom:20px;gap:10px}
+  .foot span{text-align:right}
+  .page>div[style*="display:flex"],.page div[style*="margin-top:10mm"]{flex-wrap:wrap}
+}
 </style></head>
 <body>
 <div class="lp-bar" role="region" aria-label="Fortschritt"><div class="in">
@@ -993,7 +1026,7 @@ ul.box li.done::after{content:"";position:absolute;left:1.15mm;top:2.25mm;width:
     li.addEventListener("click",toggle);
     li.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle();}});});
   update();
-  function fit(){var vw=Math.min(window.innerWidth,(window.screen&&screen.width)||window.innerWidth);var w=Math.min(1,(vw-12)/794);document.querySelectorAll(".page").forEach(function(p){p.style.zoom=w<1?w:""});}
+  function fit(){var vw=Math.min(window.innerWidth,(window.screen&&screen.width)||window.innerWidth);var w=vw<=700?1:Math.min(1,(vw-12)/794);document.querySelectorAll(".page").forEach(function(p){p.style.zoom=w<1?w:""});}
   window.addEventListener("resize",fit);fit();
 })();
 </script>
