@@ -23,7 +23,7 @@
   // Brevo: Starter-Formular (Liste #3) mit FUNNEL = perspektivgespraech, wie /90tage.html. Leer = Testmodus.
   window.LP_CONFIG = {
     formEndpoint: "https://890eaa84.sibforms.com/serve/MUIFADBFo6Efs6YHSFBMXxQKTWIcsoRgmRCZpVs0Y7Vsf73yMczE0prXCdxrm1TqWvjrNgH2FoKeM_hRpQbD_YItatsTuHKmu0RLyf-dpm6uf_1aUqhJXiNXfZTAMElpfpPw-4gA0N5Vk582BgnTXEuplKePpXQbudEwGB4dSvmtmFHVGylpoNW6yqkAFy1XyBHUAqNHo9sgp8_MSQ==",
-    calendarUrl: ""
+    calendarUrl: "https://calendly.com/lebenplus/lebenplus-perspektivgesprach"
   };
 </script>
 <style>
@@ -291,6 +291,19 @@ p { margin: 0; }
 .final { text-align: center; padding-block: clamp(90px, 12vw, 150px); background: radial-gradient(700px 360px at 50% 100%, rgba(203,166,92,.18), transparent 70%), var(--ink); }
 .final .h2 { margin-inline: auto; max-width: 900px; }
 .final p { color: var(--muted); max-width: 560px; margin: 0 auto 32px; }
+
+.cal-card { padding: 0; overflow: hidden; }
+.cal-head { padding: clamp(22px, 3.4vw, 32px) clamp(22px, 3.4vw, 32px) 6px; display: grid; gap: 6px; }
+.cal-head h2 { font-size: clamp(24px, 2.6vw, 30px); }
+.cal-head p { color: var(--muted); font-size: 15px; }
+.cal-embed { min-width: 280px; height: 720px; background: #fff; }
+@media (max-width: 600px) { .cal-embed { height: 860px; } }
+.cal-foot { padding: 16px clamp(22px, 3.4vw, 32px) 22px; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.cal-foot a, .cal-foot button { color: var(--gold-hi); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.cal-booked { padding: 26px clamp(22px, 3.4vw, 32px); }
+.rueckruf { margin-top: 18px; }
+.to-cal { display: none; margin: 4px 0 30px; }
+@media (max-width: 900px) { .to-cal { display: inline-flex; } }
 footer { border-top: 1px solid var(--line); padding-block: 36px calc(36px + env(safe-area-inset-bottom, 0px)); color: var(--dim); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
 footer img { height: 18px; width: auto; opacity: .85; }
@@ -394,13 +407,31 @@ footer a:hover { color: var(--text); }
         <span class="eyebrow"><span class="dot"></span>Kostenloses Perspektivgespräch</span>
         <h1 class="h2">Lass uns gemeinsam herausfinden, welcher Weg zu dir passt.</h1>
         <p class="intro">Wir schauen gemeinsam auf deine Situation, deine Ziele und deine Fragen. Du bekommst eine ehrliche Einschätzung, egal wie du dich danach entscheidest. Kostenlos, unverbindlich, keine Verpflichtung zur Auswanderung.</p>
+        <a class="btn btn-gold to-cal" href="#termin">Termin wählen <span class="arr" aria-hidden="true">↓</span></a>
         <div class="agenda">
           <div><span>01</span><p><b>Deine Chancen.</b> Wie gefragt ist dein Beruf, brauchst du eine Anerkennung, und was verdienst du realistisch?</p></div>
           <div><span>02</span><p><b>Deine Startkosten.</b> Kaution, Umzug, Übergang: welche Summe du konkret einplanen solltest.</p></div>
           <div><span>03</span><p><b>Dein Fahrplan.</b> Welches Aufenthaltsmodell zu dir passt und welche Region für deine Wohnungssuche Sinn ergibt.</p></div>
         </div>
       </div>
-      <div class="form-card">
+      <div>
+      <div class="form-card cal-card" id="termin">
+        <div class="cal-head">
+          <h2>Wähl deinen Termin</h2>
+          <p>30 Minuten am Telefon, kostenlos und unverbindlich. Jonas oder Emre ruft dich zur gewählten Zeit an.</p>
+        </div>
+        <div class="calendly-inline-widget cal-embed" id="calEmbed" data-url="https://calendly.com/lebenplus/lebenplus-perspektivgesprach?hide_gdpr_banner=1&amp;background_color=1b1813&amp;text_color=f4efe4&amp;primary_color=cba65c"></div>
+        <div class="form-done cal-booked" id="calBooked" hidden>
+          <div class="ok" aria-hidden="true">✓</div>
+          <h3>Dein Termin steht!</h3>
+          <p>Du bekommst gleich eine Bestätigung per E-Mail. Wir rufen dich zur gewählten Zeit an.</p>
+        </div>
+        <div class="cal-foot">
+          <a href="https://calendly.com/lebenplus/lebenplus-perspektivgesprach" target="_blank" rel="noopener" id="calOpen">Kalender in neuem Fenster öffnen ↗</a>
+          <button type="button" id="showForm">Kein passender Termin? Rückruf anfragen</button>
+        </div>
+      </div>
+      <div class="form-card rueckruf" id="rueckruf" hidden>
         <form id="signupForm" novalidate>
           <div class="two">
             <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
@@ -413,15 +444,15 @@ footer a:hover { color: var(--text); }
           </div>
           <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ihr dürft mich per E-Mail, Telefon oder WhatsApp kontaktieren, um den Termin für mein Perspektivgespräch abzustimmen. Keine Werbeanrufe. Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
           <p class="form-err" id="formErr" role="alert"></p>
-          <button class="btn btn-gold" type="submit">Perspektivgespräch anfragen <span class="arr" aria-hidden="true">→</span></button>
+          <button class="btn btn-gold" type="submit">Rückruf anfragen <span class="arr" aria-hidden="true">→</span></button>
           <p class="fine" style="text-align:center">Kostenlos und unverbindlich. Deine Daten geben wir nicht weiter.</p>
         </form>
         <div class="form-done" id="formDone" hidden>
           <div class="ok" aria-hidden="true">✓</div>
           <h3>Danke, <span id="doneName"></span>!</h3>
           <p id="doneText">Wir melden uns in Kürze bei dir, um einen Termin für dein Perspektivgespräch zu finden.</p>
-          <div class="row"><a class="btn btn-gold" id="calLink" href="#" target="_blank" rel="noopener" hidden>Jetzt Termin wählen <span class="arr" aria-hidden="true">↗</span></a></div>
         </div>
+      </div>
       </div>
     </div>
   </main>
@@ -449,10 +480,6 @@ footer a:hover { color: var(--text); }
     var done = function () {
       form.hidden = true;
       document.getElementById("doneName").textContent = name;
-      if (C.calendarUrl) {
-        var cl = document.getElementById("calLink"); cl.href = C.calendarUrl; cl.hidden = false;
-        document.getElementById("doneText").textContent = "Wähl jetzt direkt deinen Wunschtermin für das Perspektivgespräch. Falls der Kalender nicht öffnet, melden wir uns per E-Mail bei dir.";
-      }
       document.getElementById("formDone").hidden = false;
       try { if (window.umami) umami.track("perspektivgespraech-anfrage"); if (window.fbq) fbq("track", "Lead"); } catch (e2) {}
     };
@@ -471,5 +498,28 @@ footer a:hover { color: var(--text); }
 })();
 </script>
 <script src="../community/phone.js"></script>
+<script>
+(function () {
+  var emb = document.getElementById("calEmbed");
+  try {
+    var q = new URLSearchParams(location.search), add = [];
+    ["source", "medium", "campaign", "content", "term"].forEach(function (k) { var v = q.get("utm_" + k); if (v) add.push("utm_" + k + "=" + encodeURIComponent(v)); });
+    if (!q.get("utm_source")) add.push("utm_source=gespraech-seite");
+    emb.setAttribute("data-url", emb.getAttribute("data-url") + "&" + add.join("&"));
+  } catch (e) {}
+  var sb = document.getElementById("showForm"), rc = document.getElementById("rueckruf");
+  sb.addEventListener("click", function () { rc.hidden = false; rc.scrollIntoView({ behavior: "smooth", block: "start" }); try { if (window.umami) umami.track("gespraech-rueckruf-oeffnen"); } catch (e) {} });
+  document.getElementById("calOpen").addEventListener("click", function () { try { if (window.umami) umami.track("gespraech-calendly-tab"); } catch (e) {} });
+  window.addEventListener("message", function (e) {
+    if (e.origin !== "https://calendly.com" || !e.data || typeof e.data.event !== "string") return;
+    if (e.data.event === "calendly.event_scheduled") {
+      document.getElementById("calBooked").hidden = false;
+      try { if (window.umami) umami.track("perspektivgespraech-gebucht"); if (window.fbq) fbq("track", "Schedule"); } catch (e2) {}
+    }
+  });
+  var s = document.createElement("script"); s.src = "https://assets.calendly.com/assets/external/widget.js"; s.async = true;
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
