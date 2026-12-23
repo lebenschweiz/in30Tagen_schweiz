@@ -6,6 +6,9 @@
     // Status-Frage auf der Danke-Seite (EMAIL + PHASE) geht an dasselbe Brevo-Formular.
     tagEndpoint: "https://890eaa84.sibforms.com/serve/MUIFADBFo6Efs6YHSFBMXxQKTWIcsoRgmRCZpVs0Y7Vsf73yMczE0prXCdxrm1TqWvjrNgH2FoKeM_hRpQbD_YItatsTuHKmu0RLyf-dpm6uf_1aUqhJXiNXfZTAMElpfpPw-4gA0N5Vk582BgnTXEuplKePpXQbudEwGB4dSvmtmFHVGylpoNW6yqkAFy1XyBHUAqNHo9sgp8_MSQ==",
     telegramBot: "https://t.me/LEBENPLUS_BOT",
+    // Nächstes Livewebinar (Schweizer Zeit). Startseite + Danke-Seite lesen es von hier.
+    // Gleiches Datum auch in webinar/index.html (WEBINAR.start) und webinar/termin.ics eintragen.
+    webinarStart: "2027-01-26T19:00:00+01:00",
     // Tracking läuft nur auf der echten Domain, nicht in der Vorschau.
     liveHost: "lebenplus-community.ch",
     metaPixel: "1052385937673207",

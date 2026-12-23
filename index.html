@@ -479,7 +479,7 @@ a.inline { color: var(--gold-hi); }
       <div class="hero-copy hero-load">
         <a class="web-cta" id="heroWebinar" href="webinar/" data-cta="hero-webinar">
           <span class="pulse" aria-hidden="true"></span>
-          <span class="web-cta-txt"><small>Kostenloses Livewebinar</small><b data-date="short">Di., 22. Dezember · 19:00 Uhr</b></span>
+          <span class="web-cta-txt"><small>Kostenloses Livewebinar</small><b data-date="short">Di., 26. Januar · 19:00 Uhr</b></span>
           <span class="web-cta-go">Platz sichern <span aria-hidden="true">→</span></span>
         </a>
         <span class="eyebrow" data-mm="eyebrow"><span class="dot"></span>Lebenplus · Für Menschen, die mehr wollen</span>
@@ -662,7 +662,7 @@ a.inline { color: var(--gold-hi); }
       </div>
       <div class="entry">
         <a class="reveal" href="#freebie-form" data-cta="einstieg-fahrplan"><small>Zum Lesen</small><b>Schweiz-Fahrplan</b><span>20 Seiten Guide plus Community-Zugang, sofort.</span><i>Fahrplan sichern →</i></a>
-        <a class="reveal" href="webinar/" data-cta="einstieg-webinar"><small>Live · <span data-date="short">Di., 22. Dezember · 19:00 Uhr</span></small><b>Livewebinar</b><span>Lerne uns persönlich kennen, mit Recruiter aus Zürich.</span><i>Webinarplatz sichern →</i></a>
+        <a class="reveal" href="webinar/" data-cta="einstieg-webinar"><small>Live · <span data-date="short">Di., 26. Januar · 19:00 Uhr</span></small><b>Livewebinar</b><span>Lerne uns persönlich kennen, mit Recruiter aus Zürich.</span><i>Webinarplatz sichern →</i></a>
         <a class="reveal" href="90tage.html#gespraech" data-cta="einstieg-gespraech"><small>Persönlich</small><b>Perspektivgespräch</b><span>30 Minuten zu deiner Situation, mit deinen Zahlen.</span><i>Gespräch anfragen →</i></a>
         <a class="reveal" href="https://t.me/+cY61Ux9mP_4zZTdk" target="_blank" rel="noopener" data-cta="einstieg-community"><small>Gemeinschaft</small><b>Community</b><span>Über 600 Menschen auf demselben Weg.</span><i>Reinschauen ↗</i></a>
       </div>
@@ -750,8 +750,8 @@ a.inline { color: var(--gold-hi); }
     });
   }
 
-  /* Webinar-Datum aus der Webinar-Seite übernehmen (Di 22.12.2026 19:00) */
-  var start = new Date(LP.webinarStart || "2026-12-22T19:00:00+01:00");
+  /* Webinar-Datum aus der Webinar-Seite übernehmen (Di 26.01.2027 19:00) */
+  var start = new Date(LP.webinarStart || "2027-01-26T19:00:00+01:00");
   if (!(start > new Date())) { var hw = document.getElementById("heroWebinar"); if (hw) hw.hidden = true; }
   if (start > new Date()) {
     var f = function (o) { return new Intl.DateTimeFormat("de-CH", Object.assign({ timeZone: "Europe/Zurich" }, o)).format(start); };

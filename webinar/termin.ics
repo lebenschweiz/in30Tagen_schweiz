@@ -4,10 +4,10 @@ PRODID:-//Lebenplus//Webinar//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:webinar-20261222@lebenplus-community.ch
-DTSTAMP:20261206T140000Z
-DTSTART:20261222T180000Z
-DTEND:20261222T191500Z
+UID:webinar-20270126@lebenplus-community.ch
+DTSTAMP:20261223T170000Z
+DTSTART:20270126T180000Z
+DTEND:20270126T191500Z
 SUMMARY:Lebenplus Livewebinar: Dein Neustart in der Schweiz
 DESCRIPTION:Den Google-Meet-Link bekommst du vor dem Webinar per E-Mail.
 LOCATION:Online (Google Meet)
