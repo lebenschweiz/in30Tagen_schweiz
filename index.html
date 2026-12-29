@@ -449,6 +449,22 @@ a.inline { color: var(--gold-hi); }
 .phase-opts label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
 .phase-pick.err .phase-opts label { border-color: #d9826b; }
 @media (max-width: 380px) { .phase-opts { grid-template-columns: 1fr; } }
+/* Lebenplus-Song: startet nur per Klick */
+.song { display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(16,14,11,.55); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; text-align: left; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .2s, background .2s; }
+.song:hover { border-color: rgba(203,166,92,.6); }
+.song:focus-visible, .song-dock:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.song-ic { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink); }
+.song-ic svg { width: 16px; height: 16px; fill: currentColor; }
+.song .ic-pause, .song.playing .ic-play, .song-dock .ic-play, .song-dock.paused .ic-pause { display: none; }
+.song.playing .ic-pause, .song-dock.paused .ic-play { display: block; }
+.song-txt { display: grid; gap: 5px; min-width: 150px; }
+.song-txt small { color: var(--muted); font-size: 12px; }
+.song-bar { height: 3px; border-radius: 3px; background: var(--line-strong); overflow: hidden; }
+.song-bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+.song-dock { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(16,14,11,.88); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.song-dock .song-ic { width: 32px; height: 32px; }
+.song-dock[hidden] { display: none; }
+@media (max-width: 600px) { .song-dock { left: 12px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 </style>
 </head>
 <body>
@@ -488,6 +504,8 @@ a.inline { color: var(--gold-hi); }
         <ul class="safe"><li>Kostenlos</li><li>Unverbindlich</li><li>Keine Verpflichtung zur Auswanderung</li></ul>
         <div class="trust"><span class="stars" aria-hidden="true">★★★★★</span> Über 100 Auswanderer erfolgreich begleitet</div>
         <div class="founders"><img src="media/lebenplus_founders.jpg" alt="" width="52" height="52" /> Johannes und Eugen, Gründer von Lebenplus</div>
+        <button class="song" id="songBtn" type="button" aria-pressed="false" aria-label="Lebenplus-Song abspielen"><span class="song-ic"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></span><span class="song-txt"><span><b>Hör rein:</b> Der Lebenplus-Song</span><span class="song-bar" aria-hidden="true"><i id="songBar"></i></span><small id="songTime">3:44</small></span></button>
+        <audio id="songAudio" src="media/lebenplus-song.mp3" preload="none"></audio>
       </div>
       <div class="form-card reveal" id="freebie-form">
         <span class="tag">Kostenlos · Dein erster Schritt</span>
@@ -719,6 +737,7 @@ a.inline { color: var(--gold-hi); }
     <span>© 2026 Lebenplus · Auswandern &amp; Leben in der Schweiz</span>
   </div>
 </footer>
+<button class="song-dock" id="songDock" type="button" hidden aria-label="Lebenplus-Song pausieren"><span class="song-ic"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></span>Lebenplus-Song</button>
 <script src="community/phone.js"></script>
 <script>
 (function () {
@@ -761,6 +780,29 @@ a.inline { color: var(--gold-hi); }
   /* Messpunkte (Umami/Meta laufen nur auf der Live-Domain) */
   function track(n, d) { try { if (window.umami && umami.track) umami.track(n, d); } catch (e) {} try { if (window.fbq) fbq("trackCustom", n, d || {}); } catch (e) {} }
   document.querySelectorAll("[data-cta]").forEach(function (a) { a.addEventListener("click", function () { track("cta-klick", { stelle: a.dataset.cta, thema: thema || "standard" }); }); });
+
+
+  /* Lebenplus-Song: spielt nur nach Klick, Mini-Knopf unten links beim Scrollen */
+  var song = document.getElementById("songAudio"), sBtn = document.getElementById("songBtn"), sDock = document.getElementById("songDock"), sBar = document.getElementById("songBar"), sTime = document.getElementById("songTime"), sInView = true, sStarted = false;
+  if (song && sBtn) {
+    var mmss = function (t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); };
+    var sToggle = function () { if (song.paused) { var pp = song.play(); if (pp && pp.catch) pp.catch(function () {}); } else song.pause(); };
+    var sSync = function () {
+      var on = !song.paused;
+      sBtn.classList.toggle("playing", on); sBtn.setAttribute("aria-pressed", on ? "true" : "false"); sBtn.setAttribute("aria-label", on ? "Lebenplus-Song pausieren" : "Lebenplus-Song abspielen");
+      sDock.classList.toggle("paused", !on); sDock.setAttribute("aria-label", on ? "Lebenplus-Song pausieren" : "Lebenplus-Song weiter abspielen");
+      sDock.hidden = !sStarted || sInView || song.ended;
+    };
+    sBtn.addEventListener("click", sToggle); sDock.addEventListener("click", sToggle);
+    song.addEventListener("play", function () { if (!sStarted) { sStarted = true; track("song-start"); } sSync(); });
+    song.addEventListener("pause", sSync);
+    song.addEventListener("ended", function () { song.currentTime = 0; sBar.style.width = "0"; sTime.textContent = mmss(song.duration); track("song-ende"); sSync(); });
+    song.addEventListener("timeupdate", function () { if (song.duration) { sBar.style.width = (song.currentTime / song.duration * 100) + "%"; sTime.textContent = mmss(song.currentTime) + " / " + mmss(song.duration); } });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { sInView = es[0].isIntersecting; sSync(); }).observe(sBtn);
+    var mvS = document.getElementById("mainVideo");
+    if (mvS) mvS.addEventListener("volumechange", function () { if (!mvS.muted && !song.paused) song.pause(); });
+    song.addEventListener("play", function () { if (mvS && !mvS.muted && !mvS.paused) mvS.pause(); });
+  }
 
   /* Message Match: Einstieg passend zur Anzeige (?thema=politik|geld|familie|geschichte|arbeit) */
   var VAR = {
