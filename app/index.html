@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Die Lebenplus-App – Dein Weg in die Schweiz in einer App</title>
-<meta name="description" content="Community, Chats, dein persönlicher Erfolgsplan und Werkzeuge für deinen Umzug in die Schweiz. Direkt im Browser, ohne Download und ohne Telegram." />
+<meta name="description" content="Chatgruppen, dein Weg Schritt für Schritt, Jobs, Wohnungen und Tools für deinen Umzug in die Schweiz. Direkt im Browser, ohne Download und ohne Telegram." />
 <meta name="theme-color" content="#0c0b09" />
 <link rel="canonical" href="https://lebenplus-community.ch/app/" />
 <meta property="og:type" content="website" />
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="de_DE" />
 <meta property="og:url" content="https://lebenplus-community.ch/app/" />
 <meta property="og:title" content="Die Lebenplus-App – Dein Weg in die Schweiz in einer App" />
-<meta property="og:description" content="Community, Chats, Erfolgsplan und Mini-Apps an einem Ort. Direkt im Browser, ohne Download." />
+<meta property="og:description" content="Chatgruppen, Jobs, Wohnungen und Tools an einem Ort. Direkt im Browser, ohne Download." />
 <meta property="og:image" content="https://lebenschweiz.github.io/in30Tagen_schweiz/community/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -28,7 +28,7 @@
      url:   Adresse der Lebenplus-App. Leer = Knöpfe führen auf die Warteliste (Fahrplan-Formular der Startseite).
      video: Werbevideo. Geht als MP4-Datei (z. B. "../media/app-werbevideo.mp4") oder als Link von
             YouTube, Vimeo, Instagram-Reel oder Google Drive. Leer = Abschnitt ausgeblendet, im Handy steht die App-Vorschau. */
-  window.APP = { url: "", video: "", videoPoster: "", waitlistUrl: "" };
+  window.APP = { url: "https://lebenplus-webchat-production.up.railway.app/", video: "", videoPoster: "", waitlistUrl: "" };
 </script>
 <style>
 :root {
@@ -556,7 +556,7 @@ a.inline { color: var(--gold-hi); }
       <div class="hero-load">
         <span class="app-new"><b>Neu</b> Die Lebenplus-App</span>
         <h1>Dein Weg in die Schweiz. <span class="gold">Jetzt in einer App.</span></h1>
-        <p class="lead">Community, Chats, dein persönlicher Erfolgsplan und alle Werkzeuge für deinen Umzug an einem Ort. Direkt im Browser, ohne Download und ohne Telegram.</p>
+        <p class="lead">Chatgruppen, dein Weg Schritt für Schritt, Jobs, Wohnungen und Tools für deinen Umzug an einem Ort. Direkt im Browser, ohne Download und ohne Telegram.</p>
         <div class="app-ctas">
           <a class="btn btn-gold" href="#start" data-app-link data-cta="hero">Lebenplus-App öffnen <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#video" id="heroVideoBtn" data-cta="hero-video">▶ Video ansehen</a>
@@ -574,11 +574,11 @@ a.inline { color: var(--gold-hi); }
               <div class="mock-chat">
                 <span class="grp">Chat · Jobs</span>
                 <div class="bub"><small>Sandra</small>Hat jemand Erfahrung mit Bewerbungen in der Pflege im Kanton Zürich?</div>
-                <div class="bub"><small>Lebenplus-Team</small>Ja! Schau in deinen Erfolgsplan, Schritt 3. Dort ist die Vorlage für den Schweizer Lebenslauf.</div>
+                <div class="bub"><small>Lebenplus-Team</small>Ja! Schau unter «Dein Weg», Schritt 3. Dort ist die Vorlage für den Schweizer Lebenslauf.</div>
                 <div class="bub me">Danke, genau das hab ich gesucht 🙌</div>
               </div>
-              <div class="mock-plan"><b>Dein Erfolgsplan</b> · 3 von 7 Schritten<div class="bar"><i></i></div></div>
-              <div class="mock-tabs"><span class="on" data-i="💬">Chats</span><span data-i="🗺️">Plan</span><span data-i="🧩">Mini-Apps</span><span data-i="📅">Termin</span></div>
+              <div class="mock-plan"><b>Dein Weg</b> · 3 von 7 Schritten<div class="bar"><i></i></div></div>
+              <div class="mock-tabs"><span class="on" data-i="💬">Chats</span><span data-i="🗺️">Plan</span><span data-i="🧩">Tools</span><span data-i="📅">Termin</span></div>
             </div>
           </div>
         </div>
@@ -610,11 +610,11 @@ a.inline { color: var(--gold-hi); }
         <p class="intro">Bisher lief die Community über Telegram. Jetzt hast du alles in einer eigenen App, die genau für deinen Weg in die Schweiz gebaut ist.</p>
       </div>
       <div class="feat">
-        <article class="reveal"><div class="ic" aria-hidden="true">💬</div><h3>Community-Chats</h3><p>Tausch dich in Themen-Chats mit Menschen aus, die den gleichen Weg gehen, zum Beispiel zu Jobs. Fragen stellen, Erfahrungen teilen, gegenseitig helfen.</p></article>
-        <article class="reveal"><div class="ic" aria-hidden="true">🗺️</div><h3>Dein Erfolgsplan</h3><p>Geh deinen Weg in die Schweiz Schritt für Schritt durch. Du siehst jederzeit, wo du stehst und was als Nächstes kommt.</p></article>
-        <article class="reveal"><div class="ic" aria-hidden="true">🧩</div><h3>Mini-Apps <span class="pill">Premium</span></h3><p>Praktische Werkzeuge für deine Planung, direkt in der App. Für Premium-Mitglieder freigeschaltet.</p></article>
+        <article class="reveal"><div class="ic" aria-hidden="true">💬</div><h3>Chatgruppen</h3><p>Tausch dich mit Menschen aus, die den gleichen Weg gehen. Fragen stellen, Erfahrungen teilen, gegenseitig helfen.</p></article>
+        <article class="reveal"><div class="ic" aria-hidden="true">🗺️</div><h3>Dein Weg</h3><p>Geh deinen Umzug in die Schweiz Schritt für Schritt durch. Du siehst jederzeit, wo du stehst und was als Nächstes kommt.</p></article>
+        <article class="reveal"><div class="ic" aria-hidden="true">🧩</div><h3>Tools</h3><p>Praktische Werkzeuge für deine Planung, direkt in der App. Dazu Hilfe bei Bewerbungen nach Schweizer Art.</p></article>
         <article class="reveal"><div class="ic" aria-hidden="true">📅</div><h3>Perspektivgespräch buchen</h3><p>Du willst wissen, was für dich möglich ist? Buch dein persönliches Gespräch mit uns direkt aus der App.</p></article>
-        <article class="reveal"><div class="ic" aria-hidden="true">🌐</div><h3>Ohne Download</h3><p>Einfach Link öffnen und loslegen. Die App läuft im Browser auf Handy, Tablet und Computer.</p></article>
+        <article class="reveal"><div class="ic" aria-hidden="true">🏠</div><h3>Jobs, Wohnungen, Umzug</h3><p>Alles Wichtige für dein neues Leben, sortiert nach Thema: Jobs, Wohnungen, Umzug und Versicherungen.</p></article>
         <article class="reveal"><div class="ic" aria-hidden="true">🇨🇭</div><h3>Von Auswanderern gebaut</h3><p>Hinter der App stehen Johannes und Eugen, die den Schritt in die Schweiz selbst gemacht haben, und die Lebenplus-Community mit über 600 Mitgliedern.</p></article>
       </div>
     </div>
@@ -628,8 +628,8 @@ a.inline { color: var(--gold-hi); }
         <h2 class="h2">Schluss mit <span class="gold">App-Chaos.</span></h2>
       </div>
       <div class="compare">
-        <div class="old reveal"><h3>Bisher mit Telegram</h3><ul><li>Extra App herunterladen und Konto anlegen</li><li>Infos gehen im Chatverlauf unter</li><li>Erfolgsplan und Werkzeuge an verschiedenen Orten</li></ul></div>
-        <div class="new reveal"><h3>Jetzt mit der Lebenplus-App</h3><ul><li>Link öffnen, mit E-Mail anmelden, fertig</li><li>Chats nach Themen geordnet</li><li>Erfolgsplan, Mini-Apps und Termin an einem Ort</li><li>Im Lebenplus-Design, auf jedem Gerät</li></ul></div>
+        <div class="old reveal"><h3>Bisher mit Telegram</h3><ul><li>Extra App herunterladen und Konto anlegen</li><li>Infos gehen im Chatverlauf unter</li><li>Plan und Werkzeuge an verschiedenen Orten</li></ul></div>
+        <div class="new reveal"><h3>Jetzt mit der Lebenplus-App</h3><ul><li>Link öffnen und loslegen</li><li>Alles nach Themen geordnet</li><li>Dein Weg, Tools, Jobs und Wohnungen an einem Ort</li><li>Im Lebenplus-Design, auf jedem Gerät</li></ul></div>
       </div>
     </div>
   </section>
@@ -643,8 +643,8 @@ a.inline { color: var(--gold-hi); }
       </div>
       <ol class="steps">
         <li class="reveal"><b>App öffnen</b><span>Tipp auf den Knopf. Die App öffnet sich direkt im Browser.</span></li>
-        <li class="reveal"><b>Anmelden</b><span>Mit deiner E-Mail-Adresse. Optional deine Handynummer, damit wir dich bei Fragen erreichen.</span></li>
-        <li class="reveal"><b>Loslegen</b><span>Stell dich im Chat vor, öffne deinen Erfolgsplan und mach den ersten Schritt.</span></li>
+        <li class="reveal"><b>Zustimmen</b><span>Einmal AGB und Datenschutz bestätigen. Dann siehst du das Menü mit allen Bereichen.</span></li>
+        <li class="reveal"><b>Loslegen</b><span>Öffne «Dein Weg», tritt einer Chatgruppe bei und mach den ersten Schritt.</span></li>
       </ol>
       <div class="homescreen reveal">
         <div><b>Tipp fürs iPhone</b>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. So hast du die App wie jede andere auf dem Handy.</div>
@@ -663,10 +663,10 @@ a.inline { color: var(--gold-hi); }
       </div>
       <div class="faq">
         <details class="reveal"><summary>Muss ich etwas herunterladen?</summary><p>Nein. Die Lebenplus-App läuft direkt im Browser. Wenn du sie wie eine normale App auf dem Handy haben willst, leg sie auf deinen Home-Bildschirm (Anleitung oben).</p></details>
-        <details class="reveal"><summary>Brauche ich noch Telegram?</summary><p>Nein. Chats, Erfolgsplan und Mini-Apps findest du jetzt alle in der Lebenplus-App.</p></details>
-        <details class="reveal"><summary>Was ist der Unterschied zu Premium?</summary><p>Chats und Erfolgsplan stehen dir in der App offen. Die Mini-Apps sind für Premium-Mitglieder freigeschaltet.</p></details>
+        <details class="reveal"><summary>Brauche ich noch Telegram?</summary><p>Nein. Chatgruppen, dein Weg und die Tools sind jetzt alle in der Lebenplus-App.</p></details>
+        <details class="reveal"><summary>Kostet die App etwas?</summary><p>Du kannst die App direkt öffnen und ausprobieren. Welche Bereiche zu Premium gehören, siehst du in der App.</p></details>
         <details class="reveal"><summary>Muss ich auswandern, um mitzumachen?</summary><p>Nein. Viele in der Community informieren sich erst einmal. Du entscheidest selbst, wie weit du gehst.</p></details>
-        <details class="reveal"><summary>Was passiert mit meinen Daten?</summary><p>Wir nutzen deine E-Mail-Adresse und, falls du sie angibst, deine Handynummer nur, um dich in der App anzumelden und bei Fragen zu erreichen. Mehr dazu in unserer <a href="../datenschutz.html" style="color:var(--gold-hi)">Datenschutzerklärung</a>.</p></details>
+        <details class="reveal"><summary>Was passiert mit meinen Daten?</summary><p>Bevor du startest, bestätigst du in der App einmal AGB und Datenschutz. Mehr dazu in unserer <a href="../datenschutz.html" style="color:var(--gold-hi)">Datenschutzerklärung</a>.</p></details>
       </div>
     </div>
   </section>
@@ -675,7 +675,7 @@ a.inline { color: var(--gold-hi); }
     <div class="wrap">
       <span class="eyebrow"><span class="dot"></span>Dein nächster Schritt</span>
       <h2 class="h2">Hol dir die Schweiz <span class="gold">in die Hosentasche.</span></h2>
-      <p>Kostenlos starten. Kein Download. Keine Verpflichtung zur Auswanderung.</p>
+      <p>Direkt im Browser. Kein Download. Keine Verpflichtung zur Auswanderung.</p>
       <a class="btn btn-gold" href="#start" data-app-link data-cta="final">Lebenplus-App öffnen <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
