@@ -8,6 +8,11 @@
     // SMS-Bestätigung der Handynummer (Cloudflare Worker, Code in sms-verify/). Leer = aus, Formular wie bisher.
     // Gesetzt = Fahrplan-Formular auf der Startseite verlangt einen SMS-Code, erst dann geht der Kontakt an Brevo.
     verifyEndpoint: "",
+    // Fahrplan per WhatsApp holen (Johannes 29.12.2026, gratis-Variante): WhatsApp-Business-Nummer nur mit Ziffern,
+    // z. B. "41783210165". Gesetzt = Danke-Seite zeigt statt der Downloads einen Knopf, der eine fertige Nachricht an
+    // diese Nummer öffnet; die Begrüssungsnachricht der WhatsApp-Business-App schickt den Fahrplan-Link.
+    // Leer = aus. (Wenn verifyEndpoint gesetzt ist, hat die SMS-Bestätigung Vorrang.)
+    whatsappVerify: "",
     telegramBot: "https://t.me/LEBENPLUS_BOT",
     // Nächstes Livewebinar (Schweizer Zeit). Startseite + Danke-Seite lesen es von hier.
     // Gleiches Datum auch in webinar/index.html (WEBINAR.start) und webinar/termin.ics eintragen.
