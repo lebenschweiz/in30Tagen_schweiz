@@ -150,6 +150,15 @@ p { margin: 0; }
 .expert figcaption { color: var(--muted); font-size: 15px; }
 @media (max-width: 600px) { .expert { grid-template-columns: 1fr; } }
 
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+@media (max-width: 900px) { .app { grid-template-columns: minmax(0, 1fr); } }
+.app-shot { display: block; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 40px 80px -40px rgba(0,0,0,.9); position: relative; }
+.app-shot img { width: 100%; height: auto; }
+.app-shot span { position: absolute; left: 16px; bottom: 16px; font-size: 13px; padding: 7px 14px; border-radius: 999px; background: rgba(12,11,9,.8); border: 1px solid var(--line-strong); }
+.app-list { list-style: none; padding: 0; margin: 22px 0 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+.app-list li { font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); color: #e8dfcc; }
+.app-note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.app-note a { color: var(--gold-hi); }
 .cta-band { border: 1px solid var(--line-strong); border-radius: 28px; padding: clamp(28px, 5vw, 56px); background: radial-gradient(circle at 85% 0%, rgba(203,166,92,.18), rgba(203,166,92,0) 55%), var(--ink-2); display: grid; gap: 18px; justify-items: start; }
 .cta-band h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; }
 .cta-band p { color: var(--muted); max-width: 640px; }
@@ -217,6 +226,7 @@ footer a:hover { color: var(--text); }
             <a href="Lebenplus_LinkedIn-Guide_Schweiz.pdf" download data-ev="linkedinguide-pdf"><span class="ic">PDF</span><span><b>LinkedIn-Guide Schweiz</b><span>10 Kapitel + Vorlagen</span></span><em>↓</em></a>
           </div>
           <p class="online">Lieber am Handy lesen? <a href="bewerbung.html">Bewerbungsguide online</a> · <a href="linkedin.html">LinkedIn-Guide online</a></p>
+          <p class="app-note">Neu: Bewerbungen, Jobs, Wohnungen und Chatgruppen an einem Ort in der <a href="../app/?utm_source=bewerbungsguide&amp;utm_medium=danke" data-ev="bewerbungsguide-app-danke">Lebenplus-App</a>.</p>
         </div>
       </div>
     </div>
@@ -288,6 +298,24 @@ footer a:hover { color: var(--text); }
         <img id="exPhoto" alt="" />
         <div><blockquote id="exQuote"></blockquote><figcaption><b id="exName"></b>, <span id="exRole"></span></figcaption></div>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="app">
+    <div class="wrap app">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Neu: die Lebenplus-App</span>
+        <h2 class="h2">Nach dem Guide <span class="gold">nicht allein weitermachen.</span></h2>
+        <p class="intro">In der Lebenplus-App findest du Bewerbungen, Jobs, Wohnungen und Tools für deinen Umzug an einem Ort, dazu Chatgruppen mit anderen, die den gleichen Weg gehen. Direkt im Browser, ohne Download.</p>
+        <ul class="app-list"><li>Dein Weg</li><li>Bewerbungen</li><li>Jobs</li><li>Wohnungen</li><li>Umzug</li><li>Tools</li><li>Chatgruppen</li></ul>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="../app/?utm_source=bewerbungsguide&amp;utm_medium=landingpage" data-ev="bewerbungsguide-app">App entdecken <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="app-shot" href="../app/?utm_source=bewerbungsguide&amp;utm_medium=landingpage" data-ev="bewerbungsguide-app-bild" aria-label="Zur Lebenplus-App">
+        <img src="../media/app-video-poster.jpg" alt="Vorschau der Lebenplus-App" loading="lazy" />
+        <span>▶ Video zur App ansehen</span>
+      </a>
     </div>
   </section>
 
