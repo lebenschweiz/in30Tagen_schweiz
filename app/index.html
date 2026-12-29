@@ -28,8 +28,8 @@
      url:   Adresse der Lebenplus-App. Leer = Knöpfe führen auf die Warteliste (Fahrplan-Formular der Startseite).
      video: Werbevideo. Geht als MP4-Datei (z. B. "../media/app-werbevideo.mp4") oder als Link von
             YouTube, Vimeo, Instagram-Reel oder Google Drive. Leer = Abschnitt ausgeblendet.
-     videoIntro: kurzes Logo-Intro (stumm, Schleife) vor dem Abspielen. videoPortrait: true für Hochformat-Videos. */
-  window.APP = { url: "https://app.lebenplus-community.ch/", video: "../media/app-video.mp4", videoPoster: "../media/app-video-poster.jpg", videoIntro: "../media/app-intro.mp4", videoPortrait: false, waitlistUrl: "" };
+     videoIntro: optional kurzes Video (stumm, Schleife) als Vorschau vor dem Abspielen, leer = Startbild (videoPoster). videoPortrait: true für Hochformat-Videos. */
+  window.APP = { url: "https://app.lebenplus-community.ch/", video: "../media/app-video.mp4", videoPoster: "../media/app-video-poster.jpg", videoIntro: "", videoPortrait: false, waitlistUrl: "" };
 </script>
 <style>
 :root {
@@ -533,7 +533,7 @@ a.inline { color: var(--gold-hi); }
 .app-vid.portrait { aspect-ratio: 9 / 16; max-width: 400px; }
 .app-vid video, .app-vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; border: 0; background: #000; }
 .vid-cover { position: absolute; inset: 0; padding: 0; border: 0; background: #000; display: block; width: 100%; }
-.vid-cover video { object-fit: cover; }
+.vid-cover video, .vid-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vid-play { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px 14px 14px; border-radius: 999px; background: var(--gold-grad); color: var(--on-gold); font-weight: 700; font-size: 17px; box-shadow: 0 14px 40px -10px rgba(0,0,0,.7); transition: transform .35s var(--ease); white-space: nowrap; }
 .vid-play i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,.85); color: var(--gold-hi); font-style: normal; font-size: 14px; padding-left: 3px; }
 .vid-cover:hover .vid-play { transform: translateX(-50%) scale(1.05); }
@@ -740,17 +740,18 @@ a.inline { color: var(--gold-hi); }
     box.appendChild(v);
     v.addEventListener("play", function () { track("video-start"); }, { once: true });
     v.addEventListener("ended", function () { track("video-ende"); }, { once: true });
-    if (APP.videoIntro) {
+    if (APP.videoIntro || APP.videoPoster) {
       var cover = document.createElement("button"); cover.type = "button"; cover.className = "vid-cover"; cover.setAttribute("aria-label", "Video mit Ton abspielen");
-      var iv = document.createElement("video"); iv.muted = true; iv.loop = true; iv.playsInline = true; iv.preload = "none"; iv.setAttribute("aria-hidden", "true");
-      if (APP.videoPoster) iv.poster = APP.videoPoster;
+      var iv = document.createElement(APP.videoIntro ? "video" : "img"); iv.setAttribute("aria-hidden", "true"); iv.alt = "";
+      if (APP.videoIntro) { iv.muted = true; iv.loop = true; iv.playsInline = true; iv.preload = "none"; if (APP.videoPoster) iv.poster = APP.videoPoster; }
+      else iv.src = APP.videoPoster;
       var play = document.createElement("span"); play.className = "vid-play"; play.innerHTML = '<i aria-hidden="true">▶</i> Video ansehen';
       cover.appendChild(iv); cover.appendChild(play); box.appendChild(cover);
-      if (!reduce && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      if (APP.videoIntro && !reduce && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
         if (!iv.isConnected) return;
         if (es[0].isIntersecting) { if (!iv.src) iv.src = APP.videoIntro; var p = iv.play(); if (p && p.catch) p.catch(function () {}); } else iv.pause();
       }, { threshold: .3 }).observe(box);
-      cover.addEventListener("click", function () { iv.pause(); cover.remove(); v.muted = false; v.play(); });
+      cover.addEventListener("click", function () { if (iv.pause) iv.pause(); cover.remove(); v.muted = false; v.play(); });
     }
   }
   finish();
