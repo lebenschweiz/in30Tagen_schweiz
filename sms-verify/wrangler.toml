@@ -1,0 +1,8 @@
+# Nur für Deploy per Kommandozeile (npx wrangler deploy). Im Dashboard nicht nötig.
+name = "lebenplus-sms"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "CODES"
+id = "HIER_KV_ID_EINTRAGEN"

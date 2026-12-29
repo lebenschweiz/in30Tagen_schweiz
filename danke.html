@@ -282,7 +282,7 @@ footer a:hover { color: var(--text); }
       <div class="vframe"><video id="welcomeVideo" controls playsinline preload="metadata"></video></div>
     </section>
 
-    <section class="card dl">
+    <section class="card dl" id="dlCard">
       <span class="step">Schritt 1 · Dein Guide</span>
       <h2>Online abhaken oder herunterladen</h2>
       <p>In der Online-Version hakst du die Checkliste direkt ab, dein Stand wird automatisch gespeichert. Den Link bekommst du zusätzlich per E-Mail.</p>
@@ -355,6 +355,11 @@ footer a:hover { color: var(--text); }
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
   function track(n, d) { try { if (window.umami && umami.track) umami.track(n, d); } catch (e) {} }
   if (name) document.getElementById("hiName").textContent = ", " + name;
+  /* SMS-Bestätigung aktiv: Downloads nur nach bestätigter Nummer (Startseite setzt lp-verified) */
+  var verified = false; try { verified = sessionStorage.getItem("lp-verified") === "1"; } catch (e) {}
+  if (LP.verifyEndpoint && !verified) {
+    document.getElementById("dlCard").innerHTML = '<span class="step">Schritt 1 · Dein Guide</span><h2>Bestätige zuerst deine Handynummer</h2><p>Den Schweiz-Fahrplan bekommst du, sobald du deine Nummer per SMS-Code bestätigt hast. Das dauert nur einen Moment.</p><div class="dl-main"><a class="btn btn-gold" href="./#freebie-form">Jetzt Nummer bestätigen <span class="arr" aria-hidden="true">→</span></a></div>';
+  }
   document.getElementById("tgBtn").href = LP.telegramBot || "https://t.me/+cY61Ux9mP_4zZTdk";
   if (LP2.dankeVideo) { var v = document.getElementById("welcomeVideo"); v.src = LP2.dankeVideo; if (LP2.dankeVideoPoster) v.poster = LP2.dankeVideoPoster; document.getElementById("welcome").hidden = false; }
   var start = new Date(LP.webinarStart || "2027-01-26T19:00:00+01:00");
