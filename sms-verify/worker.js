@@ -6,7 +6,7 @@
 
    Einstellungen (Cloudflare > Worker > Einstellungen > Variablen):
      BREVO_API_KEY   (Secret)  Brevo > SMTP & API > API-Schlüssel. Nie in den Code schreiben.
-     CODE_SECRET     (Secret)  beliebiger langer Zufallstext
+     CODE_SECRET     optional (Secret), sonst wird BREVO_API_KEY als Salz genutzt
      CODES           (KV-Bindung) KV-Namespace für Codes und Zähler
      SMS_SENDER      optional, Standard "Lebenplus" (max. 11 Zeichen, in Brevo registriert)
      LIST_ID         optional, Standard 3 (Lebenplus Leads)
@@ -110,7 +110,7 @@ export default {
         funnel: clip(body.funnel || 'freebie', 40), source: clip(body.source), medium: clip(body.medium),
         campaign: clip(body.campaign), content: clip(body.content), referrer: clip(body.referrer, 300)
       };
-      await kv.put(key, JSON.stringify({ h: await sha(code + phone + env.CODE_SECRET), tries: 0, sent: now, lead }), { expirationTtl: CODE_TTL });
+      await kv.put(key, JSON.stringify({ h: await sha(code + phone + (env.CODE_SECRET || env.BREVO_API_KEY)), tries: 0, sent: now, lead }), { expirationTtl: CODE_TTL });
       return out(200, { ok: true, wait: RESEND_WAIT });
     }
 
@@ -118,7 +118,7 @@ export default {
       const rec = await kv.get(key, 'json');
       if (!rec) return out(410, { ok: false, msg: 'Der Code ist abgelaufen. Bitte fordere einen neuen an.' });
       const code = String(body.code || '').replace(/\D/g, '');
-      if (code.length !== 6 || (await sha(code + phone + env.CODE_SECRET)) !== rec.h) {
+      if (code.length !== 6 || (await sha(code + phone + (env.CODE_SECRET || env.BREVO_API_KEY))) !== rec.h) {
         rec.tries++;
         if (rec.tries >= MAX_TRIES) { await kv.delete(key); return out(410, { ok: false, msg: 'Zu viele falsche Eingaben. Bitte fordere einen neuen Code an.' }); }
         await kv.put(key, JSON.stringify(rec), { expirationTtl: Math.max(60, CODE_TTL - (now - rec.sent)) });
