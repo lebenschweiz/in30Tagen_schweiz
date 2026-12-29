@@ -5,6 +5,9 @@
     formEndpoint: "https://890eaa84.sibforms.com/serve/MUIFADBFo6Efs6YHSFBMXxQKTWIcsoRgmRCZpVs0Y7Vsf73yMczE0prXCdxrm1TqWvjrNgH2FoKeM_hRpQbD_YItatsTuHKmu0RLyf-dpm6uf_1aUqhJXiNXfZTAMElpfpPw-4gA0N5Vk582BgnTXEuplKePpXQbudEwGB4dSvmtmFHVGylpoNW6yqkAFy1XyBHUAqNHo9sgp8_MSQ==",
     // Status-Frage auf der Danke-Seite (EMAIL + PHASE) geht an dasselbe Brevo-Formular.
     tagEndpoint: "https://890eaa84.sibforms.com/serve/MUIFADBFo6Efs6YHSFBMXxQKTWIcsoRgmRCZpVs0Y7Vsf73yMczE0prXCdxrm1TqWvjrNgH2FoKeM_hRpQbD_YItatsTuHKmu0RLyf-dpm6uf_1aUqhJXiNXfZTAMElpfpPw-4gA0N5Vk582BgnTXEuplKePpXQbudEwGB4dSvmtmFHVGylpoNW6yqkAFy1XyBHUAqNHo9sgp8_MSQ==",
+    // SMS-Bestätigung der Handynummer (Cloudflare Worker, Code in sms-verify/). Leer = aus, Formular wie bisher.
+    // Gesetzt = Fahrplan-Formular auf der Startseite verlangt einen SMS-Code, erst dann geht der Kontakt an Brevo.
+    verifyEndpoint: "",
     telegramBot: "https://t.me/LEBENPLUS_BOT",
     // Nächstes Livewebinar (Schweizer Zeit). Startseite + Danke-Seite lesen es von hier.
     // Gleiches Datum auch in webinar/index.html (WEBINAR.start) und webinar/termin.ics eintragen.
