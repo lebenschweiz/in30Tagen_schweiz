@@ -34,8 +34,8 @@
     // Anmeldung: Ziel-URL des Brevo-Formulars (Brevo > Formulare > Formular-URL "action").
     // Leer = Testmodus, die Anmeldung wird nur angezeigt, nicht gespeichert.
     formEndpoint: "https://890eaa84.sibforms.com/serve/MUIFAEWR-Ch_F7VPxiu7IxLcDVdQe7NZ-1rJWfQU_Huf_4KQmWBWn-kc2pkPpmTuLhERnLR7lEb7PI2ZGPH8wAi1IrdUQFXte4HFW2SZ3Y9P66wnFVmAzIrpkkA3TlVzeqC4D7wcKhSkXebAwTPqIpQ5dc1Z1mW_AsiGySOfcsiEWSjnj_HxWU6XaDfwla-4hgCDYpg28VbwchfyYg==",
-    // Link zur Telegram-Community (optional, erscheint nach der Anmeldung)
-    telegramUrl: "https://t.me/+cY61Ux9mP_4zZTdk",
+    // Link zur Lebenplus-App (optional, erscheint nach der Anmeldung)
+    appUrl: "https://app.lebenplus-community.ch/",
     // Video (z.B. "../../media/webinar-video.mp4"). Leer = Video-Abschnitt bleibt unsichtbar.
     video: "",
     videoPoster: "",
@@ -625,7 +625,7 @@ html:has(.xp[open]) { overflow: hidden; }
         <article class="host reveal"><div class="mono">R</div><span class="role">Gast · Recruiting Zürich</span><h3>Recruiter (Name folgt)</h3><p>Besetzt täglich Stellen in der Schweiz und sagt dir, worauf es bei Bewerbungen aus dem Ausland ankommt.</p></article>
       </div>
       <div class="facts reveal">
-        <div><b>600+</b><span>Mitglieder in der Telegram-Community</span></div>
+        <div><b>600+</b><span>Mitglieder in der Lebenplus-Community</span></div>
         <div><b>60 Min</b><span>kompakter Input, danach Fragerunde</span></div>
         <div><b>0 CHF</b><span>kostenlos und unverbindlich</span></div>
       </div>
@@ -708,7 +708,7 @@ html:has(.xp[open]) { overflow: hidden; }
           <p>Wir haben dir eine Bestätigung an <b id="doneMail"></b> geschickt. Schau auch im Spam-Ordner nach. Trag dir den Termin am besten gleich ein.</p>
           <div class="row">
             <button class="btn btn-gold" type="button" id="icsBtn">In Kalender eintragen <span class="arr" aria-hidden="true">↓</span></button>
-            <a class="btn btn-ghost" id="tgLink" href="#" hidden>Zur Telegram-Community ↗</a>
+            <a class="btn btn-ghost" id="tgLink" href="#" hidden>Zur Lebenplus-App ↗</a>
           </div>
         </div>
       </div>
@@ -745,7 +745,7 @@ html:has(.xp[open]) { overflow: hidden; }
 <footer>
   <div class="wrap">
     <img src="../../wordmark.png" alt="Lebenplus" width="115" height="18" />
-    <nav aria-label="Links"><a href="https://t.me/+cY61Ux9mP_4zZTdk" target="_blank" rel="noopener">Telegram</a><a href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/lebenplusofficial/" target="_blank" rel="noopener">Instagram</a><a href="../../90tage.html">Programm</a><a href="../../impressum.html">Impressum</a><a href="../../datenschutz.html">Datenschutz</a><a href="../../agb.html">AGB</a></nav>
+    <nav aria-label="Links"><a href="https://app.lebenplus-community.ch/" target="_blank" rel="noopener">Lebenplus-App</a><a href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/lebenplusofficial/" target="_blank" rel="noopener">Instagram</a><a href="../../90tage.html">Programm</a><a href="../../impressum.html">Impressum</a><a href="../../datenschutz.html">Datenschutz</a><a href="../../agb.html">AGB</a></nav>
     <span>© 2026 Lebenplus</span>
   </div>
 </footer>
@@ -789,7 +789,7 @@ html:has(.xp[open]) { overflow: hidden; }
         <p>Die Bestätigung geht an <b data-done-mail></b>. Schau auch im Spam-Ordner nach.</p>
         <div class="row">
           <button class="btn btn-gold" type="button" data-ics>In Kalender eintragen <span class="arr" aria-hidden="true">↓</span></button>
-          <a class="btn btn-ghost" data-tg href="#" hidden>Zur Telegram-Community ↗</a>
+          <a class="btn btn-ghost" data-tg href="#" hidden>Zur Lebenplus-App ↗</a>
         </div>
         <button class="xp-later" type="button" data-xp-close>Zurück zur Seite</button>
       </div>
@@ -1035,7 +1035,7 @@ html:has(.xp[open]) { overflow: hidden; }
       var box = document.getElementById(pair[1]); box.hidden = false;
       box.querySelectorAll("[data-done-name], #doneName").forEach(function (el) { el.textContent = name; });
       box.querySelectorAll("[data-done-mail], #doneMail").forEach(function (el) { el.textContent = mail; });
-      if (W.telegramUrl) box.querySelectorAll("[data-tg], #tgLink").forEach(function (tg) { tg.href = W.telegramUrl; tg.target = "_blank"; tg.rel = "noopener"; tg.hidden = false; });
+      if (W.appUrl) box.querySelectorAll("[data-tg], #tgLink").forEach(function (tg) { tg.href = W.appUrl; tg.target = "_blank"; tg.rel = "noopener"; tg.hidden = false; });
     });
     hideToast();
   }

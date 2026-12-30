@@ -17,7 +17,7 @@ def icon(name, cls=""):
 
 
 SOCIAL = [
-    ("Telegram", "https://t.me/+cY61Ux9mP_4zZTdk", "telegram", "#2aa1da"),
+    ("Lebenplus-App", "https://app.lebenplus-community.ch/", "app", "#cba65c"),
     ("YouTube", "https://www.youtube.com/@lebenplus", "youtube", "#cd201f"),
     ("Instagram", "https://www.instagram.com/lebenplusofficial/", "instagram", "#262626"),
     ("TikTok", "https://www.tiktok.com/@lebenplus", "tiktok", "#69727d"),
@@ -51,7 +51,7 @@ POSTS = [
          excerpt="Das Verständnis des Schweizer Krankenversicherungssystems ist entscheidend für einen reibungslosen Übergang als Expat.",
          body=["Das Schweizer Gesundheitssystem ist bekannt für seine Qualität, kann aber für Neuankömmlinge komplex sein. Dieser Leitfaden schlüsselt die wichtigsten Punkte der obligatorischen Krankenversicherung, der Zusatzoptionen und der Wahl des richtigen Plans für Ihre Bedürfnisse auf. Lassen Sie sich nicht von unerwarteten Arztrechnungen überraschen; seien Sie proaktiv und informiert. Wir werden die verschiedenen Arten von Versicherungsanbietern und die Faktoren untersuchen, die Sie bei Ihrer Entscheidung berücksichtigen sollten.",
                "Die Wahl des richtigen Krankenversicherungsplans erfordert ein Verständnis Ihrer individuellen Gesundheitsbedürfnisse und Ihres Budgets. Berücksichtigen Sie Faktoren wie Ihr Alter, Ihre Krankengeschichte und Ihre Risikobereitschaft, wenn Sie verschiedene Pläne vergleichen. Es ist auch wichtig, den Ruf und den Kundenservice der verschiedenen Versicherungsanbieter zu recherchieren. Denken Sie daran, dass die Investition von Zeit in die Auswahl des richtigen Plans Ihnen auf lange Sicht Geld und Stress sparen kann.",
-               "LebenPlus ist hier, um Ihnen bei der Bewältigung dieser Komplexität zu helfen. Wir verbinden Sie mit vertrauenswürdigen Versicherungsberatern, die Ihnen eine persönliche Beratung und Unterstützung bieten können. Unsere Community teilt auch wertvolle Einblicke und Erfahrungen, die Ihnen helfen, fundierte Entscheidungen zu treffen. Treten Sie unserer <a href=\"https://t.me/+cY61Ux9mP_4zZTdk\" target=\"_blank\" rel=\"noopener\">Telegram-Gruppe</a> bei, um Fragen zu stellen und von anderen Expats zu lernen, die sich erfolgreich im Schweizer Gesundheitssystem zurechtgefunden haben."]),
+               "LebenPlus ist hier, um Ihnen bei der Bewältigung dieser Komplexität zu helfen. Wir verbinden Sie mit vertrauenswürdigen Versicherungsberatern, die Ihnen eine persönliche Beratung und Unterstützung bieten können. Unsere Community teilt auch wertvolle Einblicke und Erfahrungen, die Ihnen helfen, fundierte Entscheidungen zu treffen. Treten Sie unserer Community in der <a href=\"https://app.lebenplus-community.ch/\" target=\"_blank\" rel=\"noopener\">Lebenplus-App</a> bei, um Fragen zu stellen und von anderen Expats zu lernen, die sich erfolgreich im Schweizer Gesundheitssystem zurechtgefunden haben."]),
 ]
 
 SITE_NAME = "LebenPlus: Dein Guide für die Schweiz"

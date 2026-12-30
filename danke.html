@@ -360,7 +360,7 @@ footer a:hover { color: var(--text); }
   if (LP.verifyEndpoint && !verified) {
     document.getElementById("dlCard").innerHTML = '<span class="step">Schritt 1 · Dein Guide</span><h2>Bestätige zuerst deine Handynummer</h2><p>Den Schweiz-Fahrplan bekommst du, sobald du deine Nummer per SMS-Code bestätigt hast. Das dauert nur einen Moment.</p><div class="dl-main"><a class="btn btn-gold" href="./#freebie-form">Jetzt Nummer bestätigen <span class="arr" aria-hidden="true">→</span></a></div>';
   }
-  document.getElementById("tgBtn").href = LP.telegramBot || "https://t.me/+cY61Ux9mP_4zZTdk";
+  document.getElementById("tgBtn").href = LP.appUrl || "https://app.lebenplus-community.ch/";
   if (LP2.dankeVideo) { var v = document.getElementById("welcomeVideo"); v.src = LP2.dankeVideo; if (LP2.dankeVideoPoster) v.poster = LP2.dankeVideoPoster; document.getElementById("welcome").hidden = false; }
   var start = new Date(LP.webinarStart || "2027-01-26T19:00:00+01:00");
   if (start < new Date()) document.getElementById("webinar").hidden = true;
@@ -368,9 +368,9 @@ footer a:hover { color: var(--text); }
   var survey = document.getElementById("survey"), next = document.getElementById("next");
   var NEXT = {
     planung: { tag: "Für dich als Nächstes", h: "Lass uns persönlich sprechen.", p: "Du willst konkret los. Dann ist ein persönliches Perspektivgespräch der schnellste Weg: 30 Minuten, kostenlos, mit deinen Zahlen und deinem Beruf. Danach weisst du, wie dein Weg aussehen kann.", a: ["90tage.html#gespraech", "Perspektivgespräch anfragen"], b: ["webinar/", "Oder erst ins Webinar"] },
-    gedanke: { tag: "Für dich als Nächstes", h: "Lerne uns im Webinar kennen.", p: "Du spielst ernsthaft mit dem Gedanken. Im Livewebinar bekommst du in einer Stunde ein ehrliches Bild: Chancen, Zahlen und die typischen Fehler. Ohne Verkaufsdruck.", a: ["webinar/", "Webinarplatz sichern"], b: ["https://t.me/+cY61Ux9mP_4zZTdk", "Community ansehen ↗"] },
+    gedanke: { tag: "Für dich als Nächstes", h: "Lerne uns im Webinar kennen.", p: "Du spielst ernsthaft mit dem Gedanken. Im Livewebinar bekommst du in einer Stunde ein ehrliches Bild: Chancen, Zahlen und die typischen Fehler. Ohne Verkaufsdruck.", a: ["webinar/", "Webinarplatz sichern"], b: ["https://app.lebenplus-community.ch/", "Zur Lebenplus-App ↗"] },
     neugierig: { tag: "Für dich als Nächstes", h: "Schau dich in Ruhe um.", p: "Kein Druck. Fang mit dem Fahrplan an, hör in unseren Podcast rein und schau dir die Community an. Wenn du mehr wissen willst, ist das Webinar der nächste Schritt.", a: ["https://www.youtube.com/@lebenplus", "Podcast auf YouTube ↗"], b: ["webinar/", "Zum Webinar"] },
-    ausgewandert: { tag: "Schön, dass du schon da bist", h: "Teil deine Erfahrung.", p: "In der Community triffst du andere, die schon in der Schweiz leben, und hilfst denen, die gerade am Anfang stehen. Wenn du deine Geschichte erzählen magst, schreib uns, wir freuen uns.", a: [LP.telegramBot || "https://t.me/+cY61Ux9mP_4zZTdk", "Zur Community ↗"], b: ["mailto:team@lebenplus-consulting.ch?subject=Meine%20Geschichte", "Geschichte erzählen"] }
+    ausgewandert: { tag: "Schön, dass du schon da bist", h: "Teil deine Erfahrung.", p: "In der Community triffst du andere, die schon in der Schweiz leben, und hilfst denen, die gerade am Anfang stehen. Wenn du deine Geschichte erzählen magst, schreib uns, wir freuen uns.", a: [LP.appUrl || "https://app.lebenplus-community.ch/", "Zur Lebenplus-App ↗"], b: ["mailto:team@lebenplus-consulting.ch?subject=Meine%20Geschichte", "Geschichte erzählen"] }
   };
   function showNext(phase) {
     var n = NEXT[phase]; if (!n) return;
