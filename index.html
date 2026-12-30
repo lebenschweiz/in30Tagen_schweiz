@@ -477,6 +477,21 @@ a.inline { color: var(--gold-hi); }
 .song-dock .song-ic { width: 32px; height: 32px; }
 .song-dock[hidden] { display: none; }
 @media (max-width: 600px) { .song-dock { left: 12px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Bildkacheln (Warum) */
+.ptiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
+@media (max-width: 1000px) { .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ptile { position: relative; min-height: 360px; border-radius: 22px; overflow: hidden; display: grid; align-content: end; gap: 6px; padding: 24px; border: 1px solid var(--line); isolation: isolate; }
+.ptile::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--img) center/cover; transition: transform .8s ease; }
+.ptile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12,11,9,0) 35%, rgba(12,11,9,.88) 100%); }
+.ptile:hover::before { transform: scale(1.05); }
+.ptile h3 { font-size: clamp(21px, 2vw, 25px); line-height: 1.15; }
+.ptile p { color: #ddd3bf; font-size: 15px; }
+@media (max-width: 560px) { .ptile { min-height: 260px; padding: 20px; } }
+.objections { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.final { position: relative; isolation: isolate; overflow: hidden; }
+.final::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12,11,9,.9), rgba(12,11,9,.7) 50%, rgba(12,11,9,.92)), url("media/schweiz/alpweide.jpg") center 30%/cover; }
+.final p { color: #ddd3bf; }
 </style>
 </head>
 <body>
@@ -510,7 +525,7 @@ a.inline { color: var(--gold-hi); }
         </a>
         <span class="eyebrow" data-mm="eyebrow"><span class="dot"></span>Lebenplus · Für Menschen, die mehr wollen</span>
         <h1><span data-mm="h1">Hör auf, auf bessere Zeiten zu warten.</span> <span class="gold" data-mm="h1b">Nimm deine Zukunft selbst in die Hand.</span></h1>
-        <p class="lead" data-mm="lead">Du kannst nicht alles verändern, was um dich herum passiert. Aber du kannst entscheiden, wie deine eigene Zukunft aussieht. Wir sind diesen Weg in die Schweiz selbst gegangen und zeigen dir, welche Möglichkeiten du hast.</p>
+        <p class="lead" data-mm="lead">Wir sind den Weg in die Schweiz selbst gegangen und zeigen dir, welche Möglichkeiten du hast.</p>
         <ul class="safe"><li>Kostenlos</li><li>Unverbindlich</li><li>Keine Verpflichtung zur Auswanderung</li></ul>
         <div class="trust"><span class="stars" aria-hidden="true">★★★★★</span> Über 100 Auswanderer erfolgreich begleitet</div>
         <div class="founders"><img src="media/lebenplus_founders.jpg" alt="" width="52" height="52" /> Johannes und Eugen, Gründer von Lebenplus</div>
@@ -520,7 +535,7 @@ a.inline { color: var(--gold-hi); }
       <div class="form-card reveal" id="freebie-form">
         <span class="tag">Kostenlos · Dein erster Schritt</span>
         <h2>Starte deinen persönlichen Schweiz-Fahrplan</h2>
-        <p class="sub">Unser Guide mit 20 Seiten: 90-Tage-Plan, ehrliche Lohnrechnung, Bewerben nach Schweizer Art und eine Checkliste zum Abhaken. Dazu dein Zugang zur Community. Sofort und kostenlos.</p>
+        <p class="sub">20 Seiten: 90-Tage-Plan, ehrliche Lohnrechnung und Checkliste. Sofort und kostenlos.</p>
         <form id="lpform" novalidate>
           <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? <span style="color:var(--dim)">(1 Klick)</span></legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <div class="field"><label for="fn">Vorname</label><input id="fn" name="firstname" type="text" placeholder="Dein Vorname" autocomplete="given-name" /></div>
@@ -553,15 +568,6 @@ a.inline { color: var(--gold-hi); }
         <div class="vid-frame reveal" id="vidFrame"><video id="mainVideo" controls playsinline preload="metadata"></video><button class="vid-sound" type="button" id="vidSound" hidden>🔊 Ton einschalten</button></div>
         <div class="vid-cta"><a class="btn btn-gold" href="#freebie-form" data-cta="video">Entdecke deine Möglichkeiten <span class="arr" aria-hidden="true">→</span></a></div>
       </div>
-      <div class="summary reveal">
-        <div><span class="eyebrow"><span class="dot"></span><span id="sumEyebrow">Worum es bei Lebenplus geht</span></span><h2 class="h3x" id="sumTitle">Das Wichtigste auf einen Blick.</h2></div>
-        <ol class="sum-list">
-          <li><b>Deine Situation</b><span>Du arbeitest hart, aber hast das Gefühl, nicht wirklich voranzukommen? Damit bist du nicht allein.</span></li>
-          <li><b>Deine Perspektive</b><span>Die Schweiz kann dir beruflich, finanziell und persönlich neue Möglichkeiten eröffnen. Ob das für dich gilt, finden wir gemeinsam heraus.</span></li>
-          <li><b>Warum wir</b><span>Wir haben den Schritt selbst gemacht, über 100 Menschen dabei begleitet und eine Community mit über 600 Mitgliedern aufgebaut.</span></li>
-          <li><b>Dein nächster Schritt</b><span>Kostenlos: Schweiz-Fahrplan, Livewebinar oder ein persönliches Gespräch. Du entscheidest, wie weit du gehen willst.</span></li>
-        </ol>
-      </div>
     </div>
   </section>
 
@@ -570,9 +576,7 @@ a.inline { color: var(--gold-hi); }
     <div class="wrap split">
       <div class="reveal"><span class="eyebrow"><span class="dot"></span>Ehrliche Frage</span><h2 class="h2">Du arbeitest hart. Aber kommst du wirklich voran?</h2></div>
       <div class="reveal still-copy">
-        <p class="big">Wo siehst du dich in fünf Jahren? Im gleichen Job? Mit den gleichen finanziellen Möglichkeiten? Mit den gleichen Sorgen und den gleichen Diskussionen?</p>
-        <p>Steigende Kosten, wenig Perspektive, das Gefühl, dass sich Leistung immer weniger lohnt. Viele kennen das. Die wenigsten fragen sich: <em>Was passiert, wenn ich nichts verändere?</em></p>
-        <p class="soft">Du musst heute noch nicht wissen, ob du auswandern möchtest. Aber du kannst heute herausfinden, welche Möglichkeiten du hast.</p>
+        <p class="big">Steigende Kosten, wenig Perspektive. <em>Was passiert, wenn du nichts veränderst?</em></p>
         <a class="btn btn-gold" href="#check" data-cta="problem">Entdecke deine Möglichkeiten <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -581,15 +585,12 @@ a.inline { color: var(--gold-hi); }
   <!-- 4 Die Schweiz als Perspektive: Rot, Gelb, Grün, Blau -->
   <section class="section" id="warum">
     <div class="wrap">
-      <div class="split reveal">
-        <div><span class="eyebrow"><span class="dot"></span>Die Schweiz als Perspektive</span><h2 class="h2">Es geht nicht um ein Land. Es geht um dein Leben.</h2></div>
-        <p class="intro" style="align-self:end">Niemand wandert wegen Checklisten aus. Es geht um Freiheit, Wohlstand, Sicherheit und Lebensqualität, und darum, was du aus deinem Leben machen willst.</p>
-      </div>
-      <div class="motives four">
-        <article class="motive reveal"><span class="ico" aria-hidden="true">↗</span><h3>Du gibst jeden Tag 100 %. Bekommst du auch 100 % zurück?</h3><p>Erfolg, Karriere, Eigenverantwortung: In der Schweiz werden Fachkräfte gesucht und Leistung wird bezahlt.</p></article>
-        <article class="motive reveal"><span class="ico" aria-hidden="true">✦</span><h3>Wie würde dein Leben aussehen, wenn du noch einmal neu anfangen könntest?</h3><p>Berge und Seen vor der Haustür, neue Menschen, ein neues Kapitel. Was würdest du daraus machen?</p></article>
-        <article class="motive reveal"><span class="ico" aria-hidden="true">◎</span><h3>Welche Zukunft möchtest du deiner Familie ermöglichen?</h3><p>Stabilität, gute Schulen, ein planbarer Alltag und eine Gemeinschaft, die dich auffängt.</p></article>
-        <article class="motive reveal"><span class="ico" aria-hidden="true">CHF</span><h3>Was bleibt dir nach Steuern und Lebenshaltungskosten wirklich übrig?</h3><p>Die Schweiz ist teuer. Entscheidend ist, was am Monatsende übrig bleibt. Weiter unten rechnen wir es vor.</p></article>
+      <div class="reveal"><span class="eyebrow"><span class="dot"></span>Die Schweiz als Perspektive</span><h2 class="h2">Es geht nicht um ein Land. Es geht um dein Leben.</h2></div>
+      <div class="ptiles">
+        <article class="ptile reveal" style="--img:url(media/schweiz/stanserhorn.jpg)"><h3>Leistung wird bezahlt.</h3><p>Fachkräfte sind gesucht.</p></article>
+        <article class="ptile reveal" style="--img:url(media/schweiz/brienzersee.jpg)"><h3>Noch einmal neu anfangen.</h3><p>Berge und Seen vor der Haustür.</p></article>
+        <article class="ptile reveal" style="--img:url(media/schweiz/dampfschiff.jpg)"><h3>Sicherheit für deine Familie.</h3><p>Gute Schulen, stabiles Land.</p></article>
+        <article class="ptile reveal" style="--img:url(media/schweiz/engadin.jpg)"><h3>Am Monatsende bleibt mehr.</h3><p>Weiter unten rechnen wir es vor.</p></article>
       </div>
     </div>
   </section>
@@ -599,11 +600,10 @@ a.inline { color: var(--gold-hi); }
     <div class="future-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div class="future-card reveal">
-        <span class="eyebrow"><span class="dot"></span>Stell dir vor</span>
-        <h2 class="h2">Es ist ein Jahr später.</h2>
-        <p>Du hast einen neuen Job gefunden, dich in der Schweiz eingelebt und neue Menschen kennengelernt. Du beginnst, dir beruflich und finanziell etwas aufzubauen.</p>
-        <p>Du beschäftigst dich nicht mehr nur damit, was dich zurückhält, sondern mit den Möglichkeiten, die vor dir liegen.</p>
-        <p class="q">Wie würde sich das für dich anfühlen?</p>
+        <span class="eyebrow"><span class="dot"></span>Dein Zukunftsbild</span>
+        <h2 class="h2">Stell dir vor, es ist das Jahr 2027 und du …</h2>
+        <p>… hast einen neuen Job, ein Zuhause in der Schweiz und Menschen um dich, die denselben Weg gegangen sind. Du baust dir etwas auf, statt nur durchzuhalten.</p>
+        <p class="q">Wie würde sich das anfühlen?</p>
         <a class="btn btn-gold" href="#check" data-cta="zukunft">Entdecke dein Schweiz-Potenzial <span class="arr" aria-hidden="true">→</span></a>
         <small class="fine">Ein Zukunftsbild, kein Versprechen. Wie dein Weg aussieht, hängt von deinem Beruf und deiner Situation ab.</small>
       </div>
@@ -616,8 +616,7 @@ a.inline { color: var(--gold-hi); }
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span>Schweiz-Potenzial-Check</span>
         <h2 class="h2">Was ist für dich möglich?</h2>
-        <p class="intro">3 kurze Fragen, eine pro Bildschirm. Kein Eignungstest, sondern ein erster Blick auf das, was dir wichtig ist.</p>
-        <p class="intro" style="margin-top:14px">Lieber direkt starten? <a href="#freebie-form" class="inline">Hier geht's zum Fahrplan</a>, der Check ist freiwillig.</p>
+        <p class="intro">3 kurze Fragen, 30 Sekunden. Oder <a href="#freebie-form" class="inline">direkt zum Fahrplan</a>.</p>
       </div>
       <div class="check reveal" id="quiz" aria-live="polite"></div>
     </div>
@@ -626,15 +625,12 @@ a.inline { color: var(--gold-hi); }
   <!-- 7 Menschen wie du -->
   <section class="section" id="erfahrungen" style="padding-top:0">
     <div class="wrap">
-      <div class="split reveal">
-        <div><span class="eyebrow"><span class="dot"></span>Menschen wie du</span><h2 class="h2">Sie haben den Schritt gemacht.</h2></div>
-        <p class="intro" style="align-self:end">Ärzte, IT-Leiter, Berater: unterschiedliche Berufe, ähnliche Fragen am Anfang.</p>
-      </div>
+      <div class="reveal"><span class="eyebrow"><span class="dot"></span>Menschen wie du</span><h2 class="h2">Sie haben den Schritt gemacht.</h2></div>
       <div class="quotes">
-        <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Nach Monaten erfolgloser Wohnungssuche bin ich über YouTube auf Lebenplus gestoßen. Johannes hat mir geholfen, eine Wohnung in Schaffhausen zu finden, dafür bin ich bis heute unendlich dankbar.“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">RS</span><span><b>Roland Siewe</b><span>Arzt für Innere Medizin, Schaffhausen</span></span></figcaption></figure>
-        <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Ihr habt maßgeblich dazu beigetragen, dass ich eine Stelle in der Schweiz gefunden habe. Kein einmaliger Kontakt, wir waren im regelmäßigen Austausch. Sehr wertschätzend.“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">SS</span><span><b>Sascha S.</b><span>Leitung IT, Zürich</span></span></figcaption></figure>
-        <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Ich kam als SAP-Berater und hatte keinen Plan, wie ich anfangen soll. Durch die Community ging plötzlich alles schnell, konkrete Tipps, Job und Wohnung viel entspannter als gedacht.“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">DR</span><span><b>Daniel Rose</b><span>SAP-Berater, Zürich</span></span></figcaption></figure>
-        <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Ich bin vor drei Monaten selbst ausgewandert, eure Videos und der Leben-Plus-Podcast haben mir echt geholfen. Danke für die tollen Inhalte!“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">AB</span><span><b>Artjom Bokskorn</b><span>Versicherungsberater, Zürich</span></span></figcaption></figure>
+        <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Nach Monaten erfolgloser Wohnungssuche bin ich über YouTube auf Lebenplus gestoßen. Johannes hat mir geholfen, eine Wohnung in Schaffhausen zu finden.“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">RS</span><span><b>Roland Siewe</b><span>Arzt für Innere Medizin, Schaffhausen</span></span></figcaption></figure>
+        <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Ihr habt maßgeblich dazu beigetragen, dass ich eine Stelle in der Schweiz gefunden habe. Kein einmaliger Kontakt, wir waren im regelmäßigen Austausch.“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">SS</span><span><b>Sascha S.</b><span>Leitung IT, Zürich</span></span></figcaption></figure>
+        <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Ich habe mich von einer Temporärstelle zur nächsten gekämpft, ohne Sicherheit und wegen der falschen Bewilligung ohne Wohnung. Mit Lebenplus kam der stabile Job. Heute bin ich selbständig.“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">EC</span><span><b>Emre Can</b><span>Selbständig, Kanton Solothurn</span></span></figcaption></figure>
+        <figure class="quote reveal"><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><blockquote>„Ich bin vor drei Monaten selbst ausgewandert, eure Videos und der Leben-Plus-Podcast haben mir echt geholfen.“</blockquote><figcaption class="who"><span class="av" aria-hidden="true">AB</span><span><b>Artjom Bokskorn</b><span>Versicherungsberater, Zürich</span></span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -647,16 +643,14 @@ a.inline { color: var(--gold-hi); }
         <div>
           <span class="eyebrow"><span class="dot"></span>Eugen &amp; Johannes</span>
           <h2 class="h2">Wir standen einmal genau dort, wo du heute stehst.</h2>
-          <p class="intro">Wir haben Deutschland selbst verlassen und uns in der Schweiz etwas aufgebaut. Heute begleiten wir andere auf diesem Weg, persönlich, direkt und ehrlich. Ohne Marketingfloskeln, so wie wir auch im Podcast reden.</p>
-          <div class="trustq"><span>Warum solltest du uns vertrauen?</span><span>Warum sind wir die richtigen Ansprechpartner?</span><span>Was können wir vorweisen?</span></div>
+          <p class="intro">Wir haben uns in der Schweiz etwas aufgebaut. Heute helfen wir anderen auf diesem Weg: persönlich, direkt, ehrlich.</p>
           <div class="facts"><div><b>100+</b><span>begleitete Auswanderer</span></div><div><b>600+</b><span>Mitglieder in der Community</span></div><div><b>Podcast</b><span>Leben Plus auf YouTube</span></div></div>
         </div>
       </div>
       <div class="podcast reveal">
         <div>
           <span class="eyebrow"><span class="dot"></span>Podcast &amp; Medien</span>
-          <h3>Hast du uns im Podcast gehört? Dann reden wir hier einfach weiter.</h3>
-          <p>Freiheit, Eigenverantwortung, Geld, Leistung und die Unterschiede zwischen Deutschland und der Schweiz: offen, direkt und manchmal unbequem.</p>
+          <h3>Hast du uns im Podcast gehört? Dann reden wir hier weiter.</h3>
         </div>
         <a class="btn btn-ghost" href="https://www.youtube.com/@lebenplus" target="_blank" rel="noopener">Podcast auf YouTube ↗</a>
       </div>
@@ -670,7 +664,7 @@ a.inline { color: var(--gold-hi); }
       <div class="reveal">
         <span class="eyebrow"><span class="dot"></span>Zahlen, Daten, Fakten</span>
         <h2 class="h2">Was ist deine Arbeit in der Schweiz wert?</h2>
-        <p class="intro">Ein Beispiel aus unserem Fahrplan: Einzelperson, Bruttolohn CHF 90'000 im Jahr, Agglomeration Zürich. Nach Sozialabzügen, Quellensteuer, Miete, Krankenkasse und Lebenshaltung bleiben rund <em>CHF 2'265 im Monat</em> zum Sparen.</p>
+        <p class="intro">Beispiel aus dem Fahrplan: CHF 90'000 brutto, Raum Zürich. Nach Steuern, Miete und Krankenkasse bleiben rund <em>CHF 2'265 im Monat</em>.</p>
         <p class="fine" style="margin-top:12px;text-align:left">Gerundete Richtwerte, kein Kundenergebnis. Steuern und Kosten hängen von Kanton, Gemeinde und deiner Situation ab.</p>
       </div>
       <div class="calc reveal">
@@ -710,12 +704,10 @@ a.inline { color: var(--gold-hi); }
     <div class="wrap">
       <div class="reveal"><span class="eyebrow"><span class="dot"></span>Ganz ehrlich</span><h2 class="h2">Vielleicht denkst du gerade …</h2></div>
       <div class="objections">
-        <article class="reveal"><h3>«Die Schweiz ist doch viel zu teuer.»</h3><p>Entscheidend ist nicht allein, wie teuer ein Land ist, sondern was dir nach allen Ausgaben übrig bleibt. Lass uns herausfinden, wie deine Situation aussehen könnte.</p></article>
-        <article class="reveal"><h3>«Ich kenne dort niemanden.»</h3><p>Genau deshalb ist eine Gemeinschaft von Menschen, die denselben Weg gegangen sind, so wertvoll. Du musst ihn nicht alleine gehen.</p></article>
-        <article class="reveal"><h3>«Ich weiss nicht, ob ich überhaupt einen Job finde.»</h3><p>Finde zuerst heraus, welche Möglichkeiten dir deine heutige Qualifikation in der Schweiz bietet.</p></article>
-        <article class="reveal"><h3>«Ich bin noch gar nicht bereit auszuwandern.»</h3><p>Das musst du auch nicht sein. Es geht erst einmal darum, deine Möglichkeiten kennenzulernen.</p></article>
-        <article class="reveal"><h3>«Was ist mit meiner Familie?»</h3><p>Familie und Kinder haben im Fahrplan ein eigenes Kapitel: Schulen, Betreuung, Kosten. Und im persönlichen Gespräch schauen wir auf eure Situation als Familie.</p></article>
-        <article class="reveal"><h3>«Was, wenn ich eine falsche Entscheidung treffe?»</h3><p>Eine gute Entscheidung beginnt mit den richtigen Informationen, realistischen Erwartungen und einem Plan. Du musst nicht heute entscheiden. Aber du kannst heute anfangen.</p></article>
+        <article class="reveal"><h3>«Die Schweiz ist zu teuer.»</h3><p>Entscheidend ist, was am Monatsende übrig bleibt.</p></article>
+        <article class="reveal"><h3>«Ich finde keinen Job.»</h3><p>Finde zuerst heraus, was deine Qualifikation dort wert ist.</p></article>
+        <article class="reveal"><h3>«Ich kenne dort niemanden.»</h3><p>Du gehst den Weg nicht allein, sondern mit unserer Community.</p></article>
+        <article class="reveal"><h3>«Ich bin noch nicht bereit.»</h3><p>Musst du auch nicht. Erst mal Möglichkeiten kennenlernen.</p></article>
       </div>
     </div>
   </section>
@@ -829,7 +821,6 @@ a.inline { color: var(--gold-hi); }
     if (LP2.videoPoster) mv.poster = LP2.videoPoster;
     if (LP2.videoCaptions) { var tr = document.createElement("track"); tr.kind = "captions"; tr.srclang = "de"; tr.label = "Deutsch"; tr.src = LP2.videoCaptions; tr.default = true; mv.appendChild(tr); }
     mv.src = LP2.video; document.getElementById("vidBlock").hidden = false;
-    document.getElementById("sumEyebrow").textContent = "Keine Zeit für das Video?"; document.getElementById("sumTitle").textContent = "Hier ist das Wichtigste auf einen Blick.";
     mv.addEventListener("play", function () { track("video-start"); }, { once: true });
     mv.addEventListener("volumechange", function () { if (!mv.muted && !userSound) { userSound = true; snd.hidden = true; track("video-ton-an"); } });
     snd.addEventListener("click", function () { mv.muted = false; mv.currentTime = 0; mv.play(); });
