@@ -325,7 +325,7 @@ footer a:hover { color: var(--text); }
   var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
   function finish(msg) {
     survey.innerHTML = '<span class="step">Zugang freigeschaltet</span><h2>Alles klar!</h2><p>' + esc(msg) + '</p>' +
-      '<a class="btn btn-gold" href="' + LP.telegramBot + '" target="_blank" rel="noopener" style="justify-self:start">Jetzt der Community beitreten <span class="arr" aria-hidden="true">→</span></a>';
+      '<a class="btn btn-gold" href="' + LP.appUrl + '" target="_blank" rel="noopener" style="justify-self:start">Jetzt der Community beitreten <span class="arr" aria-hidden="true">→</span></a>';
   }
   var MSG = { ausgewandert: "Cool, dass du schon da bist! In der Community bekommst du Austausch mit anderen vor Ort, Live-Events in Zürich und mehr. Komm direkt rein:", other: "Wir schicken dir ab jetzt genau die Schritte, die für deine Situation zählen. Und der schnellste Weg zu echten Antworten ist die Community. Komm direkt rein:" };
   var pre = (p.get("p") || "").trim();

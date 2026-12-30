@@ -8,7 +8,8 @@
     // SMS-Bestätigung der Handynummer (Cloudflare Worker, Code in sms-verify/). Leer = aus, Formular wie bisher.
     // Gesetzt = Fahrplan-Formular auf der Startseite verlangt einen SMS-Code, erst dann geht der Kontakt an Brevo.
     verifyEndpoint: "",
-    telegramBot: "https://t.me/LEBENPLUS_BOT",
+    // Lebenplus-App (ersetzt seit 30.12.2026 die Telegram-Community und den Telegram-Bot)
+    appUrl: "https://app.lebenplus-community.ch/",
     // Nächstes Livewebinar (Schweizer Zeit). Startseite + Danke-Seite lesen es von hier.
     // Gleiches Datum auch in webinar/index.html (WEBINAR.start) und webinar/termin.ics eintragen.
     webinarStart: "2027-01-26T19:00:00+01:00",
