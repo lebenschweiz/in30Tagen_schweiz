@@ -12,9 +12,11 @@ Solange `verifyEndpoint` in `community/config.js` leer ist, läuft das Formular 
 ### 1. Brevo
 1. **SMS-Guthaben kaufen:** Brevo → Abrechnung → Nachrichten-Guthaben. 1 SMS kostet nach Brevo-Preisliste
    etwa 6 Credits (CH), 6,5 (AT), 9 (DE), 9,3 (LU); 100 Credits = 1 € + MwSt.
-2. **SMS-Absender registrieren:** Brevo → Einstellungen → SMS → Absender «Lebenplus» für Schweiz, Deutschland,
-   Österreich, Luxemburg (bei Konten ab März 2026 Pflicht pro Land).
-3. **Kontakt-Attribut anlegen:** Kontakte → Einstellungen → Attribute → neu: `TELEFON_BESTAETIGT`, Typ **Datum**.
+2. **SMS-Absender registrieren:** Brevo → Einstellungen → Kampagnen → SMS-Absender-ID → «Lebenplus».
+   Am 29.12.2026 für Schweiz, Deutschland, Luxemburg eingereicht. Österreich braucht einen eigenen Antrag mit
+   Firmenadresse und unterschriebenem «Letter of Authorization» (PDF) und dauert bis zu 20 Tage; bis dahin
+   können SMS an +43-Nummern scheitern.
+3. **Kontakt-Attribut** `TELEFON_BESTAETIGT` (Datum): am 29.12.2026 angelegt.
 4. **API-Schlüssel erstellen:** Einstellungen → SMTP & API → API-Schlüssel → «Lebenplus SMS-Worker».
    Den Schlüssel nirgends speichern ausser in Schritt 2.4 (Cloudflare-Secret).
 
@@ -25,7 +27,7 @@ Solange `verifyEndpoint` in `community/config.js` leer ist, läuft das Formular 
    `sms-verify/worker.js` komplett einfügen → Bereitstellen.
 4. Worker → **Einstellungen → Variablen und Secrets:**
    - `BREVO_API_KEY` (Typ Secret) = Brevo-API-Schlüssel
-   - `CODE_SECRET` (Typ Secret) = beliebiger langer Zufallstext
+   - optional `CODE_SECRET` (Typ Secret) = beliebiger langer Zufallstext (ohne wird der API-Schlüssel genutzt)
    - optional `MAX_SMS_PER_DAY` = 150 (Kostenbremse; danach bis Mitternacht UTC keine SMS mehr)
 5. Worker → **Einstellungen → Bindungen → KV-Namespace:** Variablenname `CODES`, Namespace `lebenplus-sms-codes`.
 6. Die Worker-Adresse kopieren, z. B. `https://lebenplus-sms.DEINNAME.workers.dev`.

@@ -945,6 +945,10 @@ a.inline { color: var(--gold-hi); }
   var cs = document.getElementById("codeStep"), cmsg = document.getElementById("codemsg"), cin = document.getElementById("smscode"),
       resend = document.getElementById("codeResend"), lead = null, timer = null;
   if (LP.verifyEndpoint) document.getElementById("smsHint").hidden = false;
+  else if (LP.whatsappVerify) {
+    var sh = document.getElementById("smsHint"); sh.textContent = "Deinen Fahrplan holst du dir gleich per WhatsApp an diese Nummer."; sh.hidden = false;
+    var el = document.querySelector('label[for="em"] span'); if (el) el.textContent = "(für Webinar-Termine und Infos)";
+  }
   function api(path, body) {
     return fetch(LP.verifyEndpoint.replace(/\/+$/, "") + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
