@@ -5,7 +5,7 @@ window.LP = {
   phone: "+41 78 321 01 65",
 
   // Brevo-Formular-URL für Partner-Anfragen (Brevo > Kontakte > Formulare > Formular teilen > "Formular-URL"/action).
-  // Felder: EMAIL, FIRSTNAME (Name), NACHRICHT (Textattribut). Leer = Anfrage öffnet stattdessen das E-Mail-Programm.
+  // Felder: EMAIL, FIRSTNAME (Name), TELEFON (Handynummer), NACHRICHT (Textattribut). Leer = Anfrage öffnet stattdessen das E-Mail-Programm.
   partnerFormEndpoint: "",
 
   // Brevo-Formular-URL für die Newsletter-Anmeldung auf den Blogseiten (Feld: EMAIL). Leer = Formular ausgeblendet.

@@ -101,8 +101,10 @@
       ev.preventDefault();
       if (pf.querySelector(".hp").value) return; // Spam-Falle
       var name = pf.elements.name.value.trim(), email = pf.elements.email.value.trim(), msg = pf.elements.message.value.trim();
+      var tel = pf.elements.phone; var c = window.LPPhone ? LPPhone.required(tel.value) : {ok:false,msg:"Die Nummernprüfung ist gerade nicht verfügbar. Bitte laden Sie die Seite neu."};
+      if (!c.ok) { status(pf, false, c.msg); tel.focus(); return; } tel.value = c.value;
       if (!LP.partnerFormEndpoint) {
-        var body = "Name: " + name + "\nE-Mail: " + email + "\n\n" + msg;
+        var body = "Name: " + name + "\nE-Mail: " + email + "\nHandynummer: " + c.value + "\n\n" + msg;
         window.location.href = "mailto:" + LP.email + "?subject=" + encodeURIComponent("Partner-Anfrage über lp-partners.ch") + "&body=" + encodeURIComponent(body);
         status(pf, true, "Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Falls nicht, schreiben Sie uns an " + LP.email + ".");
         return;
@@ -110,6 +112,7 @@
       var fd = new FormData();
       fd.append("EMAIL", email);
       fd.append("FIRSTNAME", name);
+      fd.append("TELEFON", c.value);
       fd.append("NACHRICHT", msg);
       fd.append("email_address_check", "");
       fd.append("locale", "de");

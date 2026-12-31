@@ -272,7 +272,7 @@
     step.querySelectorAll(".input[required]").forEach(function (inp) {
       var v = inp.value.trim();
       var min = +inp.getAttribute("minlength") || 1;
-      var valid = v.length >= min && (inp.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+      var valid = inp.type === "tel" ? !!(window.LPPhone && LPPhone.valid(v)) : v.length >= min && (inp.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
       if (!valid) { ok = false; inp.classList.add("invalid"); }
     });
     var err = step.querySelector(".form-error");

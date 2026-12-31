@@ -794,7 +794,8 @@ footer a:hover { color: var(--text); }
     var name = form.FIRSTNAME.value.trim(), mail = form.EMAIL.value.trim(), tel = form.SMS.value.trim();
     if (!name) { err.textContent = "Bitte gib deinen Vornamen ein."; form.FIRSTNAME.focus(); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = "Bitte prüfe deine E-Mail-Adresse."; form.EMAIL.focus(); return; }
-    if (tel.replace(/\D/g, "").length < 7) { err.textContent = "Bitte gib eine Telefonnummer an, unter der wir dich erreichen."; form.SMS.focus(); return; }
+    var c = window.LPPhone ? LPPhone.required(tel) : {ok:false,msg:"Die Nummernprüfung ist vorübergehend nicht verfügbar. Bitte lade die Seite neu."};
+    if (!c.ok) { err.textContent = c.msg; form.SMS.focus(); return; } tel = c.value; form.SMS.value = tel;
     if (!form.OPT_IN.checked) { err.textContent = "Bitte bestätige, dass wir dich zur Terminvereinbarung kontaktieren dürfen."; return; }
     var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     var done = function () {
@@ -807,7 +808,7 @@ footer a:hover { color: var(--text); }
       document.getElementById("formDone").hidden = false;
       store.set("lp-toast-off", "1"); toast.classList.remove("show");
     };
-    if (!C.formEndpoint) { console.info("Testmodus: LP_CONFIG.formEndpoint ist leer, Anfrage wird nicht gespeichert."); done(); return; }
+    if (!C.formEndpoint) { btn.disabled = false; err.textContent = "Dieses Formular ist nicht mehr aktiv. Bitte nutze die aktuelle Standortanalyse unter lebenplus-community.ch/90tage.html."; return; }
     var fd = new FormData(form); fd.append("email_address_check", ""); fd.append("locale", "de");
     fetch(C.formEndpoint, { method: "POST", body: fd, mode: "no-cors" }).then(done).catch(function () {
       btn.disabled = false; err.textContent = "Das Absenden hat nicht geklappt. Bitte versuch es in einer Minute nochmal.";
@@ -828,6 +829,7 @@ footer a:hover { color: var(--text); }
   document.getElementById("toastGo").addEventListener("click", function () { toast.classList.remove("show"); });
 })();
 </script>
+<script src="community/vendor/libphonenumber-mobile-1.13.19.js"></script>
 <script src="community/phone.js"></script>
 </body>
 </html>

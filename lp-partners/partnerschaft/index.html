@@ -74,11 +74,12 @@
       <form class="lp-form" id="partner-form" novalidate>
         <div><label for="f-name">Name</label><input id="f-name" name="name" type="text" placeholder="Name" autocomplete="name"></div>
         <div><label for="f-email">E-Mail<span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" placeholder="E-Mail" autocomplete="email" required></div>
+        <div><label for="f-phone">Handynummer<span class="req" aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" placeholder="+41 79 123 45 67" autocomplete="tel" required></div>
         <div><label for="f-msg">Nachricht</label><textarea id="f-msg" name="message" placeholder="Nachricht"></textarea></div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Kontaktanfrage</button>
         <p class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">Mit dem Absenden des Formulars stimmen Sie unseren <a href="../datenschutzrichtlinie/">Datenschutzbestimmungen</a> zu.</p>
+        <p class="form-note">Die Handynummer dient der Kontaktaufnahme zu Ihrer Anfrage. Mit dem Absenden des Formulars stimmen Sie unseren <a href="../datenschutzrichtlinie/">Datenschutzbestimmungen</a> zu.</p>
       </form>
     </section>
     <script>
@@ -113,6 +114,8 @@
   </footer>
 
   <script src="../assets/js/config.js"></script>
+  <script src="../../community/vendor/libphonenumber-mobile-1.13.19.js"></script>
+  <script src="../../community/phone.js"></script>
   <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

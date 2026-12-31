@@ -94,3 +94,43 @@ tr:last-child td { border-bottom: 0; }
   .end { break-inside: avoid; }
   a { text-decoration: none; }
 }
+
+/* Pack print chapters compactly without changing the mobile/web layout. */
+@media print {
+  body { font-size: 10.5pt; line-height: 1.43; }
+  .page { padding: 0 3mm; }
+  .toc { padding: 12px 16px; margin: 0 0 12px; border-radius: 10px; }
+  .toc h2 { font-size: 15pt; }
+  .toc ol { columns: 2; column-gap: 24px; }
+  .toc li { margin: 2px 0; }
+  .toc + section.ch { padding-top: 4mm; }
+  .ch h2 { font-size: 23pt; line-height: 1.13; margin: 4px 0 10px; break-after: avoid; }
+  .ch h3 { font-size: 14pt; margin: 12px 0 6px; break-after: avoid; }
+  .ch .num { break-after: avoid; }
+  .why { font-size: 11pt; margin-bottom: 9px; }
+  p { margin-bottom: 8px; }
+  .ch ul, .ch ol { margin-bottom: 9px; }
+  .ch li { margin: 3px 0; break-inside: avoid; }
+  .box, .duo, .tpl { padding: 12px 14px; margin: 10px 0; }
+  .duo { padding: 0; grid-template-columns: 1fr 1fr; }
+  .duo > div { font-size: 10pt; padding: 10px 12px; }
+  .tpl { font-size: 9.5pt; line-height: 1.45; }
+  table { margin: 10px 0; font-size: 10pt; }
+  th, td { padding: 7px 9px; }
+  th { font-size: 8.5pt; }
+  .check li { padding-left: 25px; margin: 4px 0; }
+  .check li::before { width: 14px; height: 14px; }
+  .end { margin: 16px 0 10px; padding: 18px 20px; }
+  .end h2 { font-size: 17pt; }
+  .fine { font-size: 8.5pt; margin: 8px 0 0; }
+  .sources a { overflow-wrap: anywhere; }
+  .cover .sub { font-size: 19px; }
+}
+
+/* Long German words and example filenames must wrap on narrow screens. */
+@media screen and (max-width: 640px) {
+  table { table-layout: fixed; font-size: 13.5px; }
+  th, td { padding: 8px 7px; overflow-wrap: anywhere; hyphens: auto; }
+  th { font-size: 10.5px; letter-spacing: .06em; }
+  code, .tpl, .sources a { overflow-wrap: anywhere; }
+}
