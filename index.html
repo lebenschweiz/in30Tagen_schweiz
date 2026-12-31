@@ -539,7 +539,7 @@ a.inline { color: var(--gold-hi); }
         <form id="lpform" novalidate>
           <fieldset class="phase-pick" data-phase-pick><legend>Wo stehst du gerade? <span style="color:var(--dim)">(1 Klick)</span></legend><div class="phase-opts"><label><input type="radio" name="phase" value="planung" required /><span>Will <b>konkret bald</b> auswandern</span></label><label><input type="radio" name="phase" value="gedanke" required /><span>Spiele <b>ernsthaft</b> mit dem Gedanken</span></label><label><input type="radio" name="phase" value="neugierig" required /><span>Informiere mich erst <b>unverbindlich</b></span></label><label><input type="radio" name="phase" value="ausgewandert" required /><span>Lebe <b>schon</b> in der Schweiz</span></label></div></fieldset>
           <div class="field"><label for="fn">Vorname</label><input id="fn" name="firstname" type="text" placeholder="Dein Vorname" autocomplete="given-name" /></div>
-          <div class="field"><label for="ph">Handynummer <span style="color:var(--dim)">(mit +49)</span></label><input id="ph" name="phone" type="tel" inputmode="tel" placeholder="+49 151 23456789" required autocomplete="tel" /><p class="sms-hint" id="smsHint" hidden>Du bekommst gleich einen Bestätigungscode per SMS.</p></div>
+          <div class="field"><label for="ph">Handynummer <span style="color:var(--dim)">(mit Ländervorwahl)</span></label><input id="ph" name="phone" type="tel" inputmode="tel" placeholder="+49 151 23456789" required autocomplete="tel" /><p class="sms-hint" id="smsHint" hidden>Du bekommst gleich einen Bestätigungscode per SMS.</p></div>
           <div class="field"><label for="em">E-Mail <span style="color:var(--dim)">(dahin kommt dein Fahrplan)</span></label><input id="em" name="email" type="email" placeholder="deine@email.ch" required autocomplete="email" /></div>
           <label class="consent" for="waok"><input id="waok" name="whatsapp_ok" type="checkbox" value="1" /><span>Ja, Lebenplus darf mich unter dieser Nummer per WhatsApp kontaktieren (z. B. Webinar-Erinnerungen und Terminabsprachen). Freiwillig, jederzeit mit „STOP“ widerrufbar. Keine Werbeanrufe.</span></label>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -748,6 +748,7 @@ a.inline { color: var(--gold-hi); }
   </div>
 </footer>
 <button class="song-dock" id="songDock" type="button" hidden aria-label="Lebenplus-Song pausieren"><span class="song-ic"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></span>Lebenplus-Song</button>
+<script src="community/vendor/libphonenumber-mobile-1.13.19.js"></script>
 <script src="community/phone.js"></script>
 <script>
 (function () {
@@ -894,7 +895,8 @@ a.inline { color: var(--gold-hi); }
     if (form.company.value) return; // Spam-Falle
     var mail = form.email.value.trim(), name = form.firstname.value.trim(), tel = form.phone.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { msg.textContent = "Bitte prüfe deine E-Mail-Adresse."; form.email.focus(); return; }
-    if (!/^\+[1-9]\d{7,14}$/.test(tel)) { msg.textContent = "Bitte gib deine Telefonnummer mit Ländervorwahl an, z. B. +49 151 23456789."; form.phone.focus(); return; }
+    var c = window.LPPhone ? LPPhone.required(tel) : {ok:false,msg:"Die Nummernprüfung ist vorübergehend nicht verfügbar. Bitte lade die Seite neu."};
+    if (!c.ok) { msg.textContent = c.msg; form.phone.focus(); return; } tel = c.value; form.phone.value = tel;
     var pick = form.querySelector("input[name=phase]:checked"), pp = form.querySelector("[data-phase-pick]");
     if (!pick) { pp.classList.add("err"); msg.textContent = "Bitte wähl kurz aus, wo du gerade stehst."; pp.scrollIntoView({ block: "center" }); return; }
     pp.classList.remove("err"); phase = pick.value;

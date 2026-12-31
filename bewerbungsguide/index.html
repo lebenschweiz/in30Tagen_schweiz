@@ -190,7 +190,7 @@ footer a:hover { color: var(--text); }
       <div class="hero-copy">
         <span class="eyebrow"><span class="dot"></span>Kostenlos · 2 Guides als PDF</span>
         <h1>Absage nach Absage, <span class="gold">obwohl du passt?</span></h1>
-        <p class="lead">Du bist qualifiziert, passt auf die Stelle und nutzt die richtigen Keywords. Trotzdem kommt nur «leider». Meistens fehlen Kleinigkeiten, die Schweizer Arbeitgeber erwarten, aber nie aussprechen. Unsere zwei Guides zeigen dir, welche.</p>
+        <p class="lead">Du bist qualifiziert, passt auf die Stelle und nutzt die richtigen Keywords. Trotzdem kommt nur «leider». Manchmal bleiben wichtige Fragen offen, die Schweizer Arbeitgeber bei der Auswahl berücksichtigen. Unsere zwei Guides zeigen dir, wie du deine Bewerbung und dein Profil gezielt verbessern kannst.</p>
         <ul class="gets">
           <li><span><b>Bewerbungsguide Schweiz:</b> Dossier, Lebenslauf, Motivationsschreiben, Zeugnisse und die stillen Absagegründe.</span></li>
           <li><span><b>LinkedIn-Guide:</b> So finden dich Schweizer Recruiter, mit Vorlagen für Headline, Info und Kontaktanfragen.</span></li>
@@ -211,11 +211,11 @@ footer a:hover { color: var(--text); }
           <form id="guideForm" novalidate>
             <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
-            <div class="field"><label for="f-tel">Handynummer <span style="color:var(--dim)">(optional)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" placeholder="+49 151 23456789" /></div>
-            <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ja, schickt mir die Guides und weitere Tipps rund um die Auswanderung in die Schweiz per E-Mail. Abmeldung jederzeit mit einem Klick. Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
+            <div class="field"><label for="f-tel">Handynummer <span style="color:var(--dim)">(Pflichtfeld)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" placeholder="+49 151 23456789" required /></div>
+            <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ja, schickt mir die Guides und weitere Tipps rund um die Auswanderung in die Schweiz per E-Mail. Die Handynummer dient der Kontaktaufnahme zu meiner Anfrage. Abmeldung jederzeit mit einem Klick. Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
             <p class="form-err" id="formErr" role="alert"></p>
             <button class="btn btn-gold" type="submit">Beide Guides holen <span class="arr" aria-hidden="true">→</span></button>
-            <p class="fine">Kostenlos. Deine Daten geben wir nicht weiter.</p>
+            <p class="fine">Kostenlos. Informationen zur Datenverarbeitung findest du in unserer Datenschutzerklärung.</p>
           </form>
         </div>
         <div id="doneWrap" hidden>
@@ -237,13 +237,13 @@ footer a:hover { color: var(--text); }
     <div class="wrap">
       <span class="eyebrow"><span class="dot"></span>Woran es oft scheitert</span>
       <h2 class="h2">Keywords bringen dich auf den Stapel. <span class="gold">Nicht ins Gespräch.</span></h2>
-      <p class="intro">Schweizer Recruiter lesen Bewerbungen aus dem Ausland mit drei stillen Fragen: Bleibt die Person wirklich? Wann kann sie anfangen? Passt sie zu uns? Diese Punkte entscheiden oft, nicht deine Fachkenntnis.</p>
+      <p class="intro">Bei Bewerbungen aus dem Ausland können neben Fachkenntnissen auch andere Fragen wichtig sein: Passt die Erfahrung zur Stelle? Wann ist ein Arbeitsbeginn möglich? Ist die Arbeitsberechtigung geklärt?</p>
       <div class="cards">
         <article><span class="n">01</span><h3>Aufenthalt und Umzug bleiben offen</h3><p>Kein Wort zu Bewilligung, Zielregion und Startdatum. Für den Arbeitgeber wirkt das kompliziert.</p></article>
         <article><span class="n">02</span><h3>Abschlüsse ohne Einordnung</h3><p>Was er nicht einordnen kann, bewertet ein Recruiter vorsichtig. Ein Halbsatz in Klammern hilft.</p></article>
-        <article><span class="n">03</span><h3>Zeugnisse fehlen</h3><p>In der Schweiz gehören Arbeitszeugnisse ins Dossier. Wer sie weglässt, wirft Fragen auf.</p></article>
+        <article><span class="n">03</span><h3>Zeugnisse fehlen</h3><p>Relevante Arbeitszeugnisse gehören je nach Vorgaben ins Dossier. Fehlen sie, erkläre dies kurz.</p></article>
         <article><span class="n">04</span><h3>Zu laut formuliert</h3><p>Superlative und Selbstlob wirken in der Schweiz schnell unpassend. Fakten überzeugen mehr.</p></article>
-        <article><span class="n">05</span><h3>Lohnwunsch daneben</h3><p>Euro oder ein umgerechnetes deutsches Gehalt zeigen: kennt den Markt nicht.</p></article>
+        <article><span class="n">05</span><h3>Lohnwunsch daneben</h3><p>Eine marktgerechte Lohnvorstellung in CHF hilft dem Arbeitgeber bei der Einordnung.</p></article>
         <article><span class="n">06</span><h3>LinkedIn passt nicht zum CV</h3><p>Recruiter schauen nach. Ein leeres oder widersprüchliches Profil kostet Vertrauen.</p></article>
       </div>
     </div>
@@ -369,7 +369,8 @@ footer a:hover { color: var(--text); }
     var name = form.VORNAME.value.trim(), mail = form.EMAIL.value.trim(), tel = form.TELEFON.value.trim();
     if (!name) { err.textContent = "Bitte gib deinen Vornamen ein."; form.VORNAME.focus(); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = "Bitte prüfe deine E-Mail-Adresse."; form.EMAIL.focus(); return; }
-    if (tel && window.LPPhone) { var c = LPPhone.check(tel); if (!c.ok) { err.textContent = c.msg; form.TELEFON.focus(); return; } tel = c.value; }
+    var c = window.LPPhone ? LPPhone.required(tel) : {ok:false,msg:"Die Nummernprüfung ist gerade nicht verfügbar. Bitte lade die Seite neu."};
+    if (!c.ok) { err.textContent = c.msg; form.TELEFON.focus(); return; } tel = c.value;
     if (!form.OPT_IN.checked) { err.textContent = "Bitte bestätige, dass wir dir die Guides per E-Mail schicken dürfen."; return; }
     var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     var done = function () {
@@ -380,7 +381,7 @@ footer a:hover { color: var(--text); }
     };
     if (!G.formEndpoint) { console.info("Testmodus: formEndpoint ist leer, Eintrag wird nicht gespeichert."); done(); return; }
     var fd = new FormData();
-    fd.append("EMAIL", mail); fd.append("VORNAME", name); if (tel) fd.append("TELEFON", tel);
+    fd.append("EMAIL", mail); fd.append("VORNAME", name); fd.append("TELEFON", tel);
     fd.append("FUNNEL", "bewerbungsguide");
     var src = "";
     try { var q = new URLSearchParams(location.search); ["source", "medium", "campaign", "content"].forEach(function (k) { var v = q.get("utm_" + k); if (v) { fd.append(k.toUpperCase(), v); if (k === "source") src = v; } }); } catch (e3) {}
@@ -404,6 +405,7 @@ footer a:hover { color: var(--text); }
   }
 })();
 </script>
+<script src="../community/vendor/libphonenumber-mobile-1.13.19.js"></script>
 <script src="../community/phone.js"></script>
 </body>
 </html>

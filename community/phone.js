@@ -1,77 +1,72 @@
-/* Handynummer prüfen (Johannes 2026-12-21): nur Schweiz, Deutschland, Österreich, Luxemburg,
-   und nur Handynummern mit richtiger Länge. Gespeichert wird immer im Format +41791234567.
-   Eingaben wie 0151…, 0041 79…, +49 (0)151…, 079 123 45 67 werden umgewandelt.
-   Gilt für alle input[type=tel] der Seite; window.LPPhone.check(wert) für eigene Prüfungen. */
+/* Required lead phone: mobile numbers from CH, DE, AT, LU only (existing policy).
+   Bundled libphonenumber-js/mobile metadata, version 1.13.19, MIT license.
+   Format/type checks cannot verify ownership or actual reachability. */
 (function(){
-  var PRE='+49 ';
-  // Ländervorwahl -> Muster für die Handynummer ohne führende 0 (nationale Nummer)
-  var LAND={
-    '41':{name:'Schweiz',re:/^7[5-9]\d{7}$/,pre:/^7[5-9]/,min:9,bsp:'+41 79 123 45 67'},
-    '49':{name:'Deutschland',re:/^1(5\d{9}|[67]\d{8,9})$/,pre:/^1[5-7]/,min:10,bsp:'+49 151 23456789'},
-    '43':{name:'Österreich',re:/^6[5-9]\d{7,11}$/,pre:/^6[5-9]/,min:10,bsp:'+43 664 1234567'},
-    '352':{name:'Luxemburg',re:/^6[2-9]1\d{6}$/,pre:/^6[2-9]1/,min:9,bsp:'+352 621 123 456'}
+  'use strict';
+  var COUNTRIES=['CH','DE','AT','LU'];
+  var EXAMPLE='+49 151 23456789';
+  var ALLOWED='Schweiz (+41), Deutschland (+49), Österreich (+43) oder Luxemburg (+352)';
+  var EMPTY='Bitte gib deine Handynummer mit Ländervorwahl an, z. B. '+EXAMPLE+'.';
+  function fail(msg){return {ok:false,value:'',msg:msg};}
+  function check(raw){
+    var v=String(raw == null ? '' : raw).trim();
+    if(!v || /^(?:\+|00)(?:41|49|43|352)?\s*$/.test(v)) return {ok:true,value:'',msg:''};
+    // Do not silently discard letters, extensions, extra + signs or arbitrary punctuation.
+    if(!/^\+?[\d\s().-]+$/.test(v)) return fail('Bitte prüfe die Telefonnummer: nur Ziffern und übliche Trennzeichen sind erlaubt.');
+    if(!window.libphonenumber) return fail('Die Nummernprüfung ist vorübergehend nicht verfügbar. Bitte lade die Seite neu.');
+    v=v.replace(/\(0\)/g,'');
+    var compact=v.replace(/[\s().-]/g,'');
+    if(compact.indexOf('00')===0) compact='+'+compact.slice(2);
+    var parse=window.libphonenumber.parsePhoneNumberFromString;
+    var numbers=[];
+    function add(p){
+      if(p && COUNTRIES.indexOf(p.country)!==-1 && p.isValid() && p.getType()==='MOBILE' && !/0{7,}$/.test(p.nationalNumber) && numbers.indexOf(p.number)===-1) numbers.push(p.number);
+    }
+    if(compact.charAt(0)==='+'){
+      // Accept an explicitly formatted national trunk zero after the calling code.
+      compact=compact.replace(/^\+(41|49|43|352)0/, '+$1');
+      add(parse(compact,{extract:false}));
+    } else {
+      COUNTRIES.forEach(function(c){add(parse(compact,{defaultCountry:c,extract:false}));});
+    }
+    if(numbers.length===1) return {ok:true,value:numbers[0],msg:''};
+    if(numbers.length>1) return fail('Bitte ergänze die Ländervorwahl, damit wir die Nummer eindeutig zuordnen können.');
+    return fail('Bitte gib eine gültige Handynummer aus '+ALLOWED+' an, z. B. '+EXAMPLE+'.');
+  }
+  window.LPPhone={
+    check:check,
+    normalize:function(v){var c=check(v);return c.ok?c.value:'';},
+    valid:function(v){var c=check(v);return c.ok&&!!c.value;},
+    required:function(v){var c=check(v);return c.ok&&c.value?c:fail(c.msg||EMPTY);}
   };
-  var ERLAUBT='Schweiz (+41), Deutschland (+49), Österreich (+43) oder Luxemburg (+352)';
-  function split(d){ // d = Ziffern nach dem +
-    if(d.indexOf('352')===0) return ['352',d.slice(3)];
-    var k=d.slice(0,2); if(LAND[k]) return [k,d.slice(2)];
-    return [null,d];
-  }
-  function norm(v){
-    v=(v||'').replace(/\(0\)/g,'').trim(); if(!v) return '';
-    var plus=/^(\+|00)/.test(v), d=v.replace(/\D/g,'');
-    if(!plus&&!d) return '';
-    if(v.indexOf('00')===0) d=d.slice(2);
-    if(!plus){
-      d=d.replace(/^0+/,'');
-      if(!d) return '';
-      // ohne Ländervorwahl: Schweizer (07x, 10 Ziffern) erkennen, sonst Deutschland
-      if(/^7[5-9]\d{7}$/.test(d)) d='41'+d;
-      else if(!split(d)[0]||d.length<9) d='49'+d;
-    }
-    var s=split(d); if(s[0]) d=s[0]+s[1].replace(/^0+/,'');
-    if(LAND[d]) return '';
-    return '+'+d;
-  }
-  // {ok, value, msg}; leer = ok (Pflicht prüft das Formular)
-  function check(v){
-    var n=norm(v); if(!n) return {ok:true,value:'',msg:''};
-    var s=split(n.slice(1));
-    if(!s[0]) return {ok:false,value:n,msg:'Bitte gib eine Handynummer aus der '+ERLAUBT+' an.'};
-    var L=LAND[s[0]];
-    if(!L.re.test(s[1])){
-      var why=!L.pre.test(s[1])?'Das ist keine Handynummer aus '+(s[0]==='41'?'der ':'')+L.name+'. ':(s[1].length<L.min?'Die Nummer ist zu kurz. ':'Die Nummer ist zu lang. ');
-      return {ok:false,value:n,msg:why+'Beispiel: '+L.bsp};
-    }
-    return {ok:true,value:n,msg:''};
-  }
-  window.LPPhone={normalize:norm,check:check,valid:function(v){var c=check(v);return c.ok&&!!c.value;}};
   function hint(inp,txt){
+    if(!inp.id) inp.id='lp-phone-'+Array.prototype.indexOf.call(document.querySelectorAll('input[type=tel]'),inp);
     var id=inp.id+'-hint', h=document.getElementById(id);
-    if(!h){ h=document.createElement('p'); h.id=id; h.setAttribute('role','alert');
-      h.style.cssText='font-size:13px;line-height:1.4;margin:6px 0 0;color:#EAD59A;display:none';
-      inp.insertAdjacentElement('afterend',h); }
-    h.textContent=txt||''; h.style.display=txt?'block':'none';
-    if(txt) inp.setAttribute('aria-invalid','true'); else inp.removeAttribute('aria-invalid');
+    if(!h){h=document.createElement('p');h.id=id;h.setAttribute('role','alert');
+      h.style.cssText='font-size:13px;line-height:1.4;margin:6px 0 0;color:inherit;display:none';
+      inp.insertAdjacentElement('afterend',h);
+      var desc=(inp.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+      if(desc.indexOf(id)===-1){desc.push(id);inp.setAttribute('aria-describedby',desc.join(' '));}
+    }
+    h.textContent=txt||'';h.style.display=txt?'block':'none';
+    if(txt){inp.setAttribute('aria-invalid','true');inp.setCustomValidity(txt);}
+    else{inp.removeAttribute('aria-invalid');inp.setCustomValidity('');}
   }
-  var tels=document.querySelectorAll('input[type=tel]');
-  tels.forEach(function(inp,i){
-    if(!inp.id) inp.id='tel'+i;
-    inp.placeholder='+49 151 23456789';
-    inp.setAttribute('inputmode','tel');
-    if(!inp.value) inp.value=PRE;
-    inp.addEventListener('focus',function(){ if(!inp.value.trim()) inp.value=PRE; });
-    inp.addEventListener('input',function(){ if(inp.getAttribute('aria-invalid')){ var c=check(inp.value); if(c.ok) hint(inp,''); } });
-    inp.addEventListener('blur',function(){ var c=check(inp.value); if(c.value){ inp.value=c.value; hint(inp,c.msg); } else hint(inp,''); });
-  });
+  function init(inp){
+    inp.placeholder=EXAMPLE;inp.setAttribute('inputmode','tel');inp.setAttribute('autocomplete','tel');
+    inp.addEventListener('input',function(){inp.setCustomValidity('');if(inp.hasAttribute('aria-invalid')) hint(inp,'');});
+    inp.addEventListener('blur',function(){var c=inp.required?window.LPPhone.required(inp.value):check(inp.value);if(c.ok&&c.value) inp.value=c.value;hint(inp,c.msg);});
+  }
+  document.querySelectorAll('input[type=tel]').forEach(init);
+  // Capture before any existing form handler; invalid/empty required numbers cannot be submitted.
   document.addEventListener('submit',function(e){
+    if(!e.target || !e.target.querySelectorAll) return;
     var bad=null;
     e.target.querySelectorAll('input[type=tel]').forEach(function(inp){
-      var c=check(inp.value); inp.value=c.value;
-      if(inp.required&&!c.value){ bad=bad||inp; hint(inp,'Bitte gib deine Handynummer an, z. B. +49 151 23456789.'); }
-      else if(!c.ok){ bad=bad||inp; hint(inp,c.msg); }
-      else hint(inp,'');
+      var c=inp.required?window.LPPhone.required(inp.value):check(inp.value);
+      if(c.ok){if(c.value) inp.value=c.value;hint(inp,'');}
+      else{bad=bad||inp;hint(inp,c.msg);}
     });
-    if(bad){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); if(!bad.value) bad.value=PRE; bad.focus(); }
+    if(bad){e.preventDefault();e.stopImmediatePropagation();bad.focus();}
   },true);
 })();

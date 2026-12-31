@@ -475,7 +475,8 @@ footer a:hover { color: var(--text); }
     var name = form.VORNAME.value.trim(), mail = form.EMAIL.value.trim(), tel = form.TELEFON.value.trim();
     if (!name) { err.textContent = "Bitte gib deinen Vornamen ein."; form.VORNAME.focus(); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = "Bitte prüfe deine E-Mail-Adresse."; form.EMAIL.focus(); return; }
-    if (tel.replace(/\D/g, "").length < 7) { err.textContent = "Bitte gib eine Telefonnummer an, unter der wir dich erreichen."; form.TELEFON.focus(); return; }
+    var c = window.LPPhone ? LPPhone.required(tel) : {ok:false,msg:"Die Nummernprüfung ist vorübergehend nicht verfügbar. Bitte lade die Seite neu."};
+    if (!c.ok) { err.textContent = c.msg; form.TELEFON.focus(); return; } tel = c.value; form.TELEFON.value = tel;
     if (!form.OPT_IN.checked) { err.textContent = "Bitte bestätige, dass wir dich zur Terminvereinbarung kontaktieren dürfen."; return; }
     var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     var done = function () {
@@ -498,6 +499,7 @@ footer a:hover { color: var(--text); }
   });
 })();
 </script>
+<script src="../community/vendor/libphonenumber-mobile-1.13.19.js"></script>
 <script src="../community/phone.js"></script>
 <script>
 (function () {

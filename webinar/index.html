@@ -1264,6 +1264,8 @@ a.inline { color: var(--gold-hi); }
       var name = f.VORNAME.value.trim(), mail = f.EMAIL.value.trim();
       if (!name) { errEl.textContent = "Bitte gib deinen Vornamen ein."; f.VORNAME.focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { errEl.textContent = "Bitte prüfe deine E-Mail-Adresse."; f.EMAIL.focus(); return; }
+      var tel = f.elements.TELEFON; var c = window.LPPhone ? LPPhone.required(tel.value) : {ok:false,msg:"Die Nummernprüfung ist gerade nicht verfügbar. Bitte lade die Seite neu."};
+      if (!c.ok) { errEl.textContent = c.msg; tel.focus(); return; } tel.value = c.value;
       var pick = f.querySelector("input[name=phase]:checked"), pp = f.querySelector("[data-phase-pick]");
       if (!pick) { pp.classList.add("err"); errEl.textContent = "Bitte wähl kurz aus, wo du gerade stehst."; return; }
       pp.classList.remove("err");
@@ -1378,6 +1380,7 @@ a.inline { color: var(--gold-hi); }
   }
 })();
 </script>
+<script src="../community/vendor/libphonenumber-mobile-1.13.19.js"></script>
 <script src="../community/phone.js"></script>
 </body>
 </html>
