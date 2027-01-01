@@ -207,26 +207,22 @@ footer a:hover { color: var(--text); }
       <div class="form-card" id="guide">
         <div id="formWrap">
           <h2>Guides kostenlos holen</h2>
-          <p class="sub">Trag dich ein und lade beide Guides sofort herunter.</p>
+          <p class="sub">Trag dich ein, dann schicken wir dir beide Guides per E-Mail.</p>
           <form id="guideForm" novalidate>
             <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
             <div class="field"><label for="f-tel">Handynummer <span style="color:var(--dim)">(Pflichtfeld)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" placeholder="+49 151 23456789" required /></div>
             <label class="consent" for="f-ok"><input id="f-ok" name="OPT_IN" type="checkbox" value="1" required /><span>Ja, schickt mir die Guides und weitere Tipps rund um die Auswanderung in die Schweiz per E-Mail. Die Handynummer dient der Kontaktaufnahme zu meiner Anfrage. Abmeldung jederzeit mit einem Klick. Details in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
             <p class="form-err" id="formErr" role="alert"></p>
-            <button class="btn btn-gold" type="submit">Beide Guides holen <span class="arr" aria-hidden="true">→</span></button>
+            <button class="btn btn-gold" type="submit">Guides per E-Mail erhalten <span class="arr" aria-hidden="true">→</span></button>
             <p class="fine">Kostenlos. Informationen zur Datenverarbeitung findest du in unserer Datenschutzerklärung.</p>
           </form>
         </div>
         <div id="doneWrap" hidden>
           <div class="done-ok" aria-hidden="true">✓</div>
-          <h2>Viel Erfolg, <span id="doneName">du</span>!</h2>
-          <p class="sub">Hier sind deine beiden Guides:</p>
-          <div class="dl">
-            <a href="Lebenplus_Bewerbungsguide_Schweiz.pdf" download data-ev="bewerbungsguide-pdf"><span class="ic">PDF</span><span><b>Bewerbungsguide Schweiz</b><span>10 Kapitel + Checkliste</span></span><em>↓</em></a>
-            <a href="Lebenplus_LinkedIn-Guide_Schweiz.pdf" download data-ev="linkedinguide-pdf"><span class="ic">PDF</span><span><b>LinkedIn-Guide Schweiz</b><span>10 Kapitel + Vorlagen</span></span><em>↓</em></a>
-          </div>
-          <p class="online">Lieber am Handy lesen? <a href="bewerbung.html">Bewerbungsguide online</a> · <a href="linkedin.html">LinkedIn-Guide online</a></p>
+          <h2>Danke, <span id="doneName">du</span>!</h2>
+          <p class="sub">Schau in dein Postfach: Wir haben dir beide Guides per E-Mail geschickt. Das dauert meist nur ein bis zwei Minuten.</p>
+          <p class="online">Keine Mail da? Schau bitte auch im Spam- oder Werbung-Ordner nach. Absender ist <b>team@lebenplus-community.ch</b>.</p>
           <p class="app-note">Neu: Bewerbungen, Jobs, Wohnungen und Chatgruppen an einem Ort in der <a href="../app/?utm_source=bewerbungsguide&amp;utm_medium=danke" data-ev="bewerbungsguide-app-danke">Lebenplus-App</a>.</p>
         </div>
       </div>
@@ -333,7 +329,7 @@ footer a:hover { color: var(--text); }
       </div>
 
       <div class="faq">
-        <details><summary>Was kosten die Guides?</summary><p>Nichts. Du bekommst beide Guides als PDF und kannst sie auch online lesen.</p></details>
+        <details><summary>Was kosten die Guides?</summary><p>Nichts. Du bekommst beide Guides kostenlos per E-Mail, als PDF und zum Online-Lesen.</p></details>
         <details><summary>Für wen sind die Guides?</summary><p>Für alle, die sich aus Deutschland, Österreich oder einem anderen EU-Land auf Stellen in der Deutschschweiz bewerben. Vieles gilt auch für die Romandie und das Tessin.</p></details>
         <details><summary>Garantieren die Guides eine Stelle?</summary><p>Nein. Eine Stelle kann niemand garantieren. Die Guides helfen dir, die typischen Fehler zu vermeiden, an denen gute Bewerbungen in der Schweiz oft scheitern.</p></details>
         <details><summary>Was passiert mit meinen Daten?</summary><p>Wir nutzen deine E-Mail-Adresse, um dir die Guides und weitere Tipps zur Auswanderung zu schicken. Du kannst dich jederzeit abmelden. Mehr in der <a href="../datenschutz.html" style="color:var(--gold-hi)">Datenschutzerklärung</a>.</p></details>
@@ -360,7 +356,7 @@ footer a:hover { color: var(--text); }
     document.getElementById("doneWrap").hidden = false;
     if (name) document.getElementById("doneName").textContent = name;
   }
-  // Wer sich schon eingetragen hat, sieht beim nächsten Besuch direkt die Downloads.
+  // Wer sich schon eingetragen hat, sieht beim nächsten Besuch den Hinweis aufs Postfach.
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) showDone(saved.n); } catch (e) {}
 
   var form = document.getElementById("guideForm"), err = document.getElementById("formErr");
