@@ -5,7 +5,7 @@
   'use strict';
   var COUNTRIES=['CH','DE','AT','LU'];
   var EXAMPLE='+49 151 23456789';
-  var ALLOWED='Schweiz (+41), Deutschland (+49), Österreich (+43) oder Luxemburg (+352)';
+  var ALLOWED='der Schweiz (+41), Deutschland (+49), Österreich (+43) oder Luxemburg (+352)';
   var EMPTY='Bitte gib deine Handynummer mit Ländervorwahl an, z. B. '+EXAMPLE+'.';
   function fail(msg){return {ok:false,value:'',msg:msg};}
   function check(raw){
@@ -61,6 +61,7 @@
   // Capture before any existing form handler; invalid/empty required numbers cannot be submitted.
   document.addEventListener('submit',function(e){
     if(!e.target || !e.target.querySelectorAll) return;
+    if(e.target.hasAttribute && e.target.hasAttribute('data-phone-self')) return; // Formular prüft selbst in Feldreihenfolge
     var bad=null;
     e.target.querySelectorAll('input[type=tel]').forEach(function(inp){
       var c=inp.required?window.LPPhone.required(inp.value):check(inp.value);
