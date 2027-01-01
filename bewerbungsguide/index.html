@@ -208,7 +208,7 @@ footer a:hover { color: var(--text); }
         <div id="formWrap">
           <h2>Guides kostenlos holen</h2>
           <p class="sub">Trag dich ein, dann schicken wir dir beide Guides per E-Mail.</p>
-          <form id="guideForm" novalidate>
+          <form id="guideForm" novalidate data-phone-self>
             <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="VORNAME" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="EMAIL" type="email" autocomplete="email" required /></div>
             <div class="field"><label for="f-tel">Handynummer <span style="color:var(--dim)">(Pflichtfeld)</span></label><input id="f-tel" name="TELEFON" type="tel" autocomplete="tel" placeholder="+49 151 23456789" required /></div>
@@ -356,10 +356,15 @@ footer a:hover { color: var(--text); }
     document.getElementById("doneWrap").hidden = false;
     if (name) document.getElementById("doneName").textContent = name;
   }
+  function scrollToDone() {
+    var el = document.getElementById("guide");
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   // Wer sich schon eingetragen hat, sieht beim nächsten Besuch den Hinweis aufs Postfach.
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) showDone(saved.n); } catch (e) {}
 
   var form = document.getElementById("guideForm"), err = document.getElementById("formErr");
+  form.addEventListener("input", function () { err.textContent = ""; });
   form.addEventListener("submit", function (e) {
     e.preventDefault(); err.textContent = "";
     var name = form.VORNAME.value.trim(), mail = form.EMAIL.value.trim(), tel = form.TELEFON.value.trim();
@@ -371,7 +376,7 @@ footer a:hover { color: var(--text); }
     var btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     var done = function () {
       try { localStorage.setItem(KEY, JSON.stringify({ n: name })); } catch (e1) {}
-      showDone(name);
+      showDone(name); scrollToDone();
       track("bewerbungsguide-anmeldung");
       try { if (window.fbq) fbq("track", "Lead"); } catch (e2) {}
     };
