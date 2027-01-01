@@ -134,3 +134,48 @@ tr:last-child td { border-bottom: 0; }
   th { font-size: 10.5px; letter-spacing: .06em; }
   code, .tpl, .sources a { overflow-wrap: anywhere; }
 }
+
+/* ===== Design 2027: Titelseite mit Bergsee, klarere Kapitel (passend zur Guide-Mail) ===== */
+.cover { background: linear-gradient(180deg, rgba(11,11,12,.6) 0%, rgba(11,11,12,.2) 20%, rgba(11,11,12,.55) 50%, rgba(11,11,12,.96) 78%, #0b0b0c 100%), url(../media/hero_bergsee.jpg) center 40% / cover no-repeat #0b0b0c; padding: 120px 0 56px; }
+.cover::after { display: none; }
+.cover .logo { display: block; width: 130px; height: auto; margin-bottom: 70px; }
+.cover .kicker { display: inline-block; font-family: var(--f-body); font-weight: 700; font-size: 11px; letter-spacing: .18em; color: #0b0b0c; background: var(--gold-grad); border-radius: 999px; padding: 6px 14px; }
+.cover .sub { color: #e6e1d6; }
+.cover .draft { background: transparent; color: #cba65c; border: 1px solid rgba(203,166,92,.6); border-radius: 999px; padding: 5px 12px; }
+.cover .contents { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; max-width: 640px; }
+.cover .contents span { font-size: 12.5px; color: #e6e1d6; border: 1px solid rgba(255,255,255,.18); background: rgba(11,11,12,.45); border-radius: 999px; padding: 4px 11px; }
+
+.ch .num { display: flex; align-items: center; gap: 12px; }
+.ch .num::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(203,166,92,0)); }
+.ch h2 { position: relative; }
+.why { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 0 14px 14px 0; padding: 12px 16px; }
+.box.tip { background: #fffaf0; }
+.box.warn { background: #fff6f3; }
+th { background: #1a160f; color: #e0bf74; }
+table { border: 1px solid var(--line); }
+.tpl { background: #fffaf0; border: 1px solid #e4d6b8; border-left: 4px solid var(--gold); }
+
+.end { display: grid; grid-template-columns: 96px 1fr; gap: 0 22px; align-items: start; border: 1px solid #cba65c; background: linear-gradient(160deg, #262013, #0f0d0a) #0b0b0c; }
+.end > img { grid-row: span 4; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid #cba65c; }
+.end .kick { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #cba65c; text-transform: uppercase; margin-bottom: 6px; }
+@media (max-width: 560px) { .end { grid-template-columns: 1fr; } .end > img { grid-row: auto; width: 72px; height: 72px; margin-bottom: 14px; } }
+
+@media print {
+  .cover { background: linear-gradient(180deg, rgba(11,11,12,.6) 0%, rgba(11,11,12,.05) 14%, rgba(11,11,12,.35) 40%, rgba(11,11,12,.93) 64%, #0b0b0c 80%), url(../media/hero_bergsee_portrait.jpg) center top / cover no-repeat #0b0b0c; padding: 18mm 0 0; display: flex !important; flex-direction: column; }
+  .cover .page { display: flex; flex-direction: column; height: 100%; padding: 0 18mm 16mm; }
+  .cover .logo { width: 38mm; margin-bottom: auto; }
+  .cover h1 { font-size: 40pt; margin: 8mm 0 5mm; }
+  .cover .sub { font-size: 14pt; }
+  .cover .contents span { font-size: 8.5pt; }
+  .cover .meta { font-size: 8pt; }
+  .ch .num { font-size: 9pt; }
+  .ch .num b { font-family: var(--f-display); font-size: 30pt; letter-spacing: -.02em; color: var(--gold); }
+  .why, .tpl, .box, .end, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .end { grid-template-columns: 70px 1fr; gap: 0 16px; }
+  .end > img { width: 70px; height: 70px; }
+}
+.end > :not(img) { grid-column: 2; }
+.end > img { grid-row: 1 / span 6; }
+@media (max-width: 560px) { .end > :not(img) { grid-column: 1; } .end > img { grid-row: auto; } }
+@media print { .cover .kicker, .cover .draft { align-self: flex-start; } }
+@media screen { .cover .logo { display: none; } .cover { padding-top: 90px; } }
